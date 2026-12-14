@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAtUtc": "2026-12-14T03:07:22Z",
-  "generatedAtTaipei": "2026-12-14 11:07:22 UTC+8",
+  "generatedAtUtc": "2026-12-14T03:15:23Z",
+  "generatedAtTaipei": "2026-12-14 11:15:23 UTC+8",
   "pipelineStatus": "partial",
   "pipelineNote": "部分數據來源已更新，未能取得之項目已標示「無數據」與具體原因。",
   "sources": {
