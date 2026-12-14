@@ -11,15 +11,21 @@ import {
   statusLabel,
   statusTextClass,
 } from '../utils/format';
+import {
+  evaluateLongTrackItem,
+  summarizeLongTrack,
+  type LongPrimaryCategory,
+  type LongTrackEvaluation,
+} from '../utils/longTrackStatus';
 
 interface LongTrackViewProps {
   track: MarketDataPayload['longTrack'];
 }
 
-type VerdictFilter = 'all' | 'qualified' | 'watch' | 'not_qualified' | 'no_data';
+type CategoryFilter = 'all' | LongPrimaryCategory;
 type LongSortKey =
   | 'default'
-  | 'verdict'
+  | 'status'
   | 'symbol_asc'
   | 'dev_asc'
   | 'dev_desc'
@@ -28,11 +34,12 @@ type LongSortKey =
   | 'price_desc';
 type PageSizeOption = 25 | 50 | 100 | 0; // 0 = show all
 
-const VERDICT_RANK: Record<LongTrackItem['signalVerdict'], number> = {
-  qualified: 0,
-  watch: 1,
-  not_qualified: 2,
-  no_data: 3,
+const CATEGORY_RANK: Record<LongPrimaryCategory, number> = {
+  retest_zone: 0,
+  above_sma47: 1,
+  below_sma47: 2,
+  not_qualified: 3,
+  no_data: 4,
 };
 
 function compareNullableNum(a: number | null, b: number | null, desc: boolean): number {
@@ -42,64 +49,34 @@ function compareNullableNum(a: number | null, b: number | null, desc: boolean): 
   return desc ? b - a : a - b;
 }
 
-function verdictText(verdict: LongTrackItem['signalVerdict']): { label: string; className: string } {
-  switch (verdict) {
-    case 'qualified':
-      return { label: '符合左側布局', className: 'text-emerald-700 font-semibold' };
-    case 'watch':
-      return { label: '基本面通過 · 待回測', className: 'text-sky-800 font-medium' };
-    case 'not_qualified':
-      return { label: '未通過篩選', className: 'text-slate-600' };
-    default:
-      return { label: '無數據', className: 'text-rose-700 font-medium' };
-  }
-}
-
-function zoneLabel(zone: LongTrackItem['leftSideZone']): string {
-  switch (zone) {
-    case 'in_zone':
-      return '47日線左側區 (-8%~+2%)';
-    case 'above_sma47':
-      return '高於 47日線 (+2% 以上)';
-    case 'deep_below':
-      return '低於 47日線逾 8%';
-    default:
-      return '無數據';
-  }
+interface EvaluatedRow {
+  item: LongTrackItem;
+  evalResult: LongTrackEvaluation;
 }
 
 export function LongTrackView({ track }: LongTrackViewProps) {
   const [search, setSearch] = useState('');
-  const [filter, setFilter] = useState<VerdictFilter>('all');
-  const [sortBy, setSortBy] = useState<LongSortKey>('verdict');
+  const [filter, setFilter] = useState<CategoryFilter>('all');
+  const [sortBy, setSortBy] = useState<LongSortKey>('status');
   const [pageSize, setPageSize] = useState<PageSizeOption>(25);
   const [page, setPage] = useState(1);
   const [expandedSymbol, setExpandedSymbol] = useState<string | null>(null);
 
-  const counts = useMemo(() => {
-    let qualified = 0;
-    let watch = 0;
-    let notQualified = 0;
-    let noData = 0;
-    for (const item of track.items) {
-      if (item.signalVerdict === 'qualified') qualified += 1;
-      else if (item.signalVerdict === 'watch') watch += 1;
-      else if (item.signalVerdict === 'not_qualified') notQualified += 1;
-      else noData += 1;
-    }
-    return {
-      all: track.items.length,
-      qualified,
-      watch,
-      not_qualified: notQualified,
-      no_data: noData,
-    };
-  }, [track.items]);
+  const evaluatedRows = useMemo<EvaluatedRow[]>(
+    () =>
+      track.items.map((item) => ({
+        item,
+        evalResult: evaluateLongTrackItem(item),
+      })),
+    [track.items],
+  );
 
-  const filteredAndSortedItems = useMemo(() => {
+  const summary = useMemo(() => summarizeLongTrack(track.items), [track.items]);
+
+  const filteredAndSortedRows = useMemo(() => {
     const q = search.trim().toLowerCase();
-    const filtered = track.items.filter((item) => {
-      if (filter !== 'all' && item.signalVerdict !== filter) return false;
+    const filtered = evaluatedRows.filter(({ item, evalResult }) => {
+      if (filter !== 'all' && evalResult.primaryCategory !== filter) return false;
       if (!q) return true;
       return (
         item.symbol.toLowerCase().includes(q) ||
@@ -112,49 +89,72 @@ export function LongTrackView({ track }: LongTrackViewProps) {
 
     return [...filtered].sort((a, b) => {
       switch (sortBy) {
-        case 'verdict': {
-          const rankDiff = VERDICT_RANK[a.signalVerdict] - VERDICT_RANK[b.signalVerdict];
+        case 'status': {
+          const rankDiff =
+            CATEGORY_RANK[a.evalResult.primaryCategory] -
+            CATEGORY_RANK[b.evalResult.primaryCategory];
           if (rankDiff !== 0) return rankDiff;
-          return compareNullableNum(a.deviationFromSma47Pct, b.deviationFromSma47Pct, false);
+          return compareNullableNum(
+            a.item.deviationFromSma47Pct,
+            b.item.deviationFromSma47Pct,
+            true,
+          );
         }
         case 'symbol_asc':
-          return a.symbol.localeCompare(b.symbol);
+          return a.item.symbol.localeCompare(b.item.symbol);
         case 'dev_asc':
-          return compareNullableNum(a.deviationFromSma47Pct, b.deviationFromSma47Pct, false);
+          return compareNullableNum(
+            a.item.deviationFromSma47Pct,
+            b.item.deviationFromSma47Pct,
+            false,
+          );
         case 'dev_desc':
-          return compareNullableNum(a.deviationFromSma47Pct, b.deviationFromSma47Pct, true);
+          return compareNullableNum(
+            a.item.deviationFromSma47Pct,
+            b.item.deviationFromSma47Pct,
+            true,
+          );
         case 'roe_desc':
-          return compareNullableNum(a.fundamentals.roePct, b.fundamentals.roePct, true);
+          return compareNullableNum(
+            a.item.fundamentals.roePct,
+            b.item.fundamentals.roePct,
+            true,
+          );
         case 'pe_asc':
-          return compareNullableNum(a.fundamentals.forwardPe, b.fundamentals.forwardPe, false);
+          return compareNullableNum(
+            a.item.fundamentals.forwardPe,
+            b.item.fundamentals.forwardPe,
+            false,
+          );
         case 'price_desc':
-          return compareNullableNum(a.price, b.price, true);
+          return compareNullableNum(a.item.price, b.item.price, true);
         default:
           return 0;
       }
     });
-  }, [track.items, search, filter, sortBy]);
+  }, [evaluatedRows, search, filter, sortBy]);
 
   useEffect(() => {
     setPage(1);
   }, [search, filter, sortBy, pageSize, track.items.length]);
 
-  const totalFiltered = filteredAndSortedItems.length;
+  const totalFiltered = filteredAndSortedRows.length;
   const totalPages = pageSize === 0 ? 1 : Math.max(1, Math.ceil(totalFiltered / pageSize));
   const safePage = Math.min(page, totalPages);
   const startIdx = pageSize === 0 ? 0 : (safePage - 1) * pageSize;
   const endIdx = pageSize === 0 ? totalFiltered : Math.min(totalFiltered, startIdx + pageSize);
-  const visibleItems = filteredAndSortedItems.slice(startIdx, endIdx);
+  const visibleRows = filteredAndSortedRows.slice(startIdx, endIdx);
 
-  const filterOptions: { key: VerdictFilter; label: string; count: number }[] = [
-    { key: 'all', label: '全部標的', count: counts.all },
-    { key: 'qualified', label: '符合左側布局', count: counts.qualified },
-    { key: 'watch', label: '基本面通過', count: counts.watch },
-    { key: 'not_qualified', label: '未通過', count: counts.not_qualified },
-    { key: 'no_data', label: '無數據', count: counts.no_data },
+  const filterOptions: { key: CategoryFilter; label: string; count: number }[] = [
+    { key: 'all', label: '全部標的', count: summary.total },
+    { key: 'retest_zone', label: '待回測 47 日線 (±2%)', count: summary.retestZone },
+    { key: 'below_sma47', label: '跌破47日線・等待止跌', count: summary.belowSma47 },
+    { key: 'above_sma47', label: '站上47日線 (>+2%)', count: summary.aboveSma47 },
+    { key: 'not_qualified', label: '基本面未通過', count: summary.notQualified },
+    { key: 'no_data', label: '無數據', count: summary.noData },
   ];
 
-  const renderExpandedDetail = (item: LongTrackItem) => (
+  const renderExpandedDetail = ({ item, evalResult }: EvaluatedRow) => (
     <div className="border-t border-slate-100 bg-slate-50/70 px-4 py-4 md:px-6 space-y-4">
       {item.status === 'no_data' && item.reason && (
         <div className="text-xs text-rose-700">無數據原因：{item.reason}</div>
@@ -162,24 +162,29 @@ export function LongTrackView({ track }: LongTrackViewProps) {
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3 text-xs">
         <div className="space-y-1.5">
-          <div className="font-semibold text-slate-900">47 日線左側位置與訊號依據</div>
+          <div className="font-semibold text-slate-900">47 日線位階判讀（嚴格 ±2% 門檻）</div>
           <div className="text-slate-600">持有期間規範：{track.holdingPeriod}</div>
-          <div className="text-slate-600">左側區間判斷：{zoneLabel(item.leftSideZone)}</div>
-          <div className="text-slate-600 font-mono-tabular">
-            47 日線近 5 日斜率：{fmtPercent(item.sma47Slope5dPct)}
+          <div className={evalResult.positionClassName}>
+            目前位階：{evalResult.positionLabel}
           </div>
-          <ul className="list-disc pl-4 space-y-0.5 text-slate-700 pt-1">
-            {item.signalBasis.length > 0 ? (
-              item.signalBasis.map((b) => <li key={b}>{b}</li>)
-            ) : (
-              <li>無訊號依據數據</li>
-            )}
-          </ul>
+          <div className="text-slate-600 font-mono-tabular">
+            47 日線偏離度：{fmtPercent(item.deviationFromSma47Pct)} · 近 5 日斜率：{fmtPercent(item.sma47Slope5dPct)}
+          </div>
+          <p className="text-slate-700 leading-relaxed pt-1">{evalResult.positionDetailNote}</p>
         </div>
 
         <div className="space-y-1.5">
-          <div className="font-semibold text-slate-900">基本面篩選細項（來源：yfinance）</div>
-          <div className="grid grid-cols-2 gap-y-1 text-slate-700 font-mono-tabular">
+          <div className="font-semibold text-slate-900">基本面與資料完整度（來源：yfinance）</div>
+          <div className={evalResult.fundamentalClassName}>
+            驗證結果：{evalResult.fundamentalLabel}
+          </div>
+          <div className="text-slate-700">
+            已驗證欄位：{evalResult.verifiedFields.length > 0 ? evalResult.verifiedFields.join('、') : '無'}
+          </div>
+          <div className={evalResult.missingFields.length > 0 ? 'text-amber-800' : 'text-slate-600'}>
+            缺失項目：{evalResult.missingFields.length > 0 ? evalResult.missingFields.join('、') : '無缺漏'}
+          </div>
+          <div className="grid grid-cols-2 gap-y-1 text-slate-700 font-mono-tabular pt-1 border-t border-slate-200/70">
             <span className="text-slate-500">市值</span>
             <span>{fmtCompactUsd(item.fundamentals.marketCapUsd)}</span>
             <span className="text-slate-500">營收年增率</span>
@@ -197,7 +202,7 @@ export function LongTrackView({ track }: LongTrackViewProps) {
           </div>
           {item.fundamentals.filterReasons.length > 0 && (
             <div className="pt-1 text-slate-600">
-              篩選說明：{item.fundamentals.filterReasons.join('；')}
+              yfinance 條件明細：{item.fundamentals.filterReasons.join('；')}
             </div>
           )}
         </div>
@@ -231,7 +236,7 @@ export function LongTrackView({ track }: LongTrackViewProps) {
               )}
             </div>
           ) : (
-            <div className="text-rose-700">
+            <div className="text-rose-700 leading-relaxed">
               無數據：{item.secFiling.reason ?? '查無申報紀錄'}
             </div>
           )}
@@ -254,13 +259,15 @@ export function LongTrackView({ track }: LongTrackViewProps) {
           <div className="text-xs text-slate-600 font-mono-tabular">
             狀態：<span className={`font-semibold ${statusTextClass(track.status)}`}>{statusLabel(track.status)}</span>
             <span className="mx-2" aria-hidden="true">·</span>
-            目前資料：<span className="font-semibold text-slate-900">{track.items.length}</span> 檔（預設池 {DEFAULT_LONG_TRACK_TICKERS.length} 檔）
+            目前資料：<span className="font-semibold text-slate-900">{track.items.length}</span> 檔（預設池 {DEFAULT_LONG_TRACK_TICKERS.length} 檔 · SEC 已驗 {summary.secVerified}/{summary.total}）
             <span className="mx-2" aria-hidden="true">·</span>
             更新日期：{fmtDate(track.updatedAt)}
           </div>
         </div>
 
-        <p className="text-sm leading-relaxed text-slate-700">{track.signalDefinition}</p>
+        <p className="text-sm leading-relaxed text-slate-700">
+          47 日線位階採嚴格 ±2% 門檻：偏離 ±2% 內標「待回測 47 日線」（目前無止跌確認欄位，尚未完成止跌確認）；偏離小於 -2% 標「跌破47日線・等待止跌」；偏離大於 +2% 標「站上47日線」。基本面需同時驗證 yfinance 指標（ROE、營收年增、Fwd P/E）與 SEC 申報，缺漏任一項皆誠實標示為部分通過與缺失項目。
+        </p>
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 pt-1 border-t border-slate-100">
           <span>股價與基本面來源：yfinance</span>
@@ -271,7 +278,7 @@ export function LongTrackView({ track }: LongTrackViewProps) {
         </div>
       </section>
 
-      {/* Toolbar: Search, Sort & Verdict Filters */}
+      {/* Toolbar: Search, Sort & Category Filters */}
       <section className="space-y-3">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center flex-1">
@@ -295,7 +302,7 @@ export function LongTrackView({ track }: LongTrackViewProps) {
                 aria-label="長線軌排序方式"
                 className="border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 focus:border-slate-900 focus:outline-none"
               >
-                <option value="verdict">排序：訊號優先（左側布局在前）</option>
+                <option value="status">排序：位階分類（待回測 ±2% 在前）</option>
                 <option value="default">排序：預設清單順序</option>
                 <option value="symbol_asc">排序：代碼 A → Z</option>
                 <option value="dev_asc">排序：47D 偏離度（低 → 高）</option>
@@ -338,7 +345,7 @@ export function LongTrackView({ track }: LongTrackViewProps) {
             預設長線軌已內建 {DEFAULT_LONG_TRACK_TICKERS.length} 檔美股代碼。請於 GitHub Actions 執行「Daily US Stock Data Pipeline (06:00 TST)」，或於本機執行 scripts/fetch_usstock_data.py 後透過上方「載入本地 JSON」檢視。
           </p>
         </section>
-      ) : filteredAndSortedItems.length === 0 ? (
+      ) : filteredAndSortedRows.length === 0 ? (
         <section className="border border-slate-200 bg-white p-8 text-center text-sm text-slate-600">
           目前篩選條件下無符合之長線軌標的。
         </section>
@@ -356,19 +363,19 @@ export function LongTrackView({ track }: LongTrackViewProps) {
                   <th className="px-3 py-3 text-right">47D 偏離度</th>
                   <th className="px-3 py-3 text-right">ROE</th>
                   <th className="px-3 py-3 text-right">Fwd P/E</th>
-                  <th className="px-3 py-3">訊號判定</th>
+                  <th className="px-3 py-3">47 日線位階 / 基本面驗證</th>
                   <th className="px-3 py-3">SEC EDGAR 最新申報</th>
                   <th className="px-3 py-3">更新日期</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
-                {visibleItems.map((item) => {
+                {visibleRows.map((row) => {
+                  const { item, evalResult } = row;
                   const isExpanded = expandedSymbol === item.symbol;
-                  const verdict = verdictText(item.signalVerdict);
                   return (
                     <tr key={item.symbol} className="group">
                       <td colSpan={10} className="p-0">
-                        <div className="grid min-w-[980px] grid-cols-[40px_1.4fr_0.9fr_0.9fr_0.95fr_0.75fr_0.75fr_1.2fr_1.3fr_0.95fr] items-center hover:bg-slate-50/70">
+                        <div className="grid min-w-[1060px] grid-cols-[40px_1.3fr_0.85fr_0.85fr_0.9fr_0.7fr_0.7fr_1.85fr_1.15fr_0.9fr] items-center hover:bg-slate-50/70">
                           <div className="px-3 py-3">
                             <button
                               type="button"
@@ -387,7 +394,7 @@ export function LongTrackView({ track }: LongTrackViewProps) {
 
                           <div className="px-3 py-3">
                             <div className="font-mono-tabular font-semibold text-slate-900">{item.symbol}</div>
-                            <div className="truncate max-w-[180px] text-xs text-slate-500">
+                            <div className="truncate max-w-[170px] text-xs text-slate-500">
                               {item.companyName ?? '無數據'}
                             </div>
                           </div>
@@ -402,10 +409,12 @@ export function LongTrackView({ track }: LongTrackViewProps) {
 
                           <div
                             className={`px-3 py-3 text-right font-mono-tabular ${
-                              item.deviationFromSma47Pct === null
-                                ? 'text-slate-500'
-                                : item.leftSideZone === 'in_zone'
-                                  ? 'text-emerald-700 font-medium'
+                              evalResult.positionStatus === 'retest_zone'
+                                ? 'text-sky-800 font-medium'
+                                : evalResult.positionStatus === 'below_sma47'
+                                  ? evalResult.isDeepBelow
+                                    ? 'text-rose-700 font-medium'
+                                    : 'text-amber-800 font-medium'
                                   : 'text-slate-700'
                             }`}
                           >
@@ -422,8 +431,13 @@ export function LongTrackView({ track }: LongTrackViewProps) {
                               : '無數據'}
                           </div>
 
-                          <div className={`px-3 py-3 text-xs ${verdict.className}`}>
-                            {verdict.label}
+                          <div className="px-3 py-3 text-xs space-y-0.5">
+                            <div className={evalResult.positionClassName}>
+                              {evalResult.positionLabel}
+                            </div>
+                            <div className={evalResult.fundamentalClassName}>
+                              {evalResult.fundamentalLabel}
+                            </div>
                           </div>
 
                           <div className="px-3 py-3 text-xs text-slate-700">
@@ -457,7 +471,7 @@ export function LongTrackView({ track }: LongTrackViewProps) {
                           </div>
                         </div>
 
-                        {isExpanded && renderExpandedDetail(item)}
+                        {isExpanded && renderExpandedDetail(row)}
                       </td>
                     </tr>
                   );
@@ -468,9 +482,9 @@ export function LongTrackView({ track }: LongTrackViewProps) {
 
           {/* Mobile Readable List */}
           <section className="md:hidden border border-slate-200 bg-white divide-y divide-slate-200">
-            {visibleItems.map((item) => {
+            {visibleRows.map((row) => {
+              const { item, evalResult } = row;
               const isExpanded = expandedSymbol === item.symbol;
-              const verdict = verdictText(item.signalVerdict);
               return (
                 <div key={item.symbol}>
                   <button
@@ -480,15 +494,20 @@ export function LongTrackView({ track }: LongTrackViewProps) {
                     className="w-full text-left p-4 space-y-2.5 hover:bg-slate-50/70"
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2">
+                      <div className="min-w-0 space-y-0.5">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                           <span className="font-mono-tabular text-sm font-semibold text-slate-900">
                             {item.symbol}
                           </span>
                           <span className="text-slate-300" aria-hidden="true">·</span>
-                          <span className={`text-xs ${verdict.className}`}>{verdict.label}</span>
+                          <span className={`text-xs ${evalResult.positionClassName}`}>
+                            {evalResult.positionLabel}
+                          </span>
                         </div>
-                        <div className="truncate text-xs text-slate-500 mt-0.5">
+                        <div className={`text-xs ${evalResult.fundamentalClassName}`}>
+                          {evalResult.fundamentalLabel}
+                        </div>
+                        <div className="truncate text-xs text-slate-500">
                           {item.companyName ?? '無數據'}
                         </div>
                       </div>
@@ -507,7 +526,13 @@ export function LongTrackView({ track }: LongTrackViewProps) {
                         <span className="text-slate-500 block">47D 偏離</span>
                         <span
                           className={`font-mono-tabular ${
-                            item.leftSideZone === 'in_zone' ? 'text-emerald-700 font-medium' : 'text-slate-800'
+                            evalResult.positionStatus === 'retest_zone'
+                              ? 'text-sky-800 font-medium'
+                              : evalResult.positionStatus === 'below_sma47'
+                                ? evalResult.isDeepBelow
+                                  ? 'text-rose-700 font-medium'
+                                  : 'text-amber-800 font-medium'
+                                : 'text-slate-800'
                           }`}
                         >
                           {fmtPercent(item.deviationFromSma47Pct)}
@@ -524,7 +549,11 @@ export function LongTrackView({ track }: LongTrackViewProps) {
                       </div>
                       <div>
                         <span className="text-slate-500 block">SEC 申報</span>
-                        <span className="font-mono-tabular text-slate-800">
+                        <span
+                          className={`font-mono-tabular ${
+                            item.secFiling.status === 'ok' ? 'text-slate-800' : 'text-rose-700'
+                          }`}
+                        >
                           {item.secFiling.status === 'ok'
                             ? `${item.secFiling.latestForm} ${fmtDate(item.secFiling.filingDate)}`
                             : '無數據'}
@@ -533,7 +562,7 @@ export function LongTrackView({ track }: LongTrackViewProps) {
                     </div>
                   </button>
 
-                  {isExpanded && renderExpandedDetail(item)}
+                  {isExpanded && renderExpandedDetail(row)}
                 </div>
               );
             })}

@@ -5,6 +5,7 @@ import {
 } from '../data/defaultTickers';
 import type { MarketDataPayload } from '../types/market';
 import { fmtDate, fmtNumber, statusLabel, statusTextClass } from '../utils/format';
+import { summarizeLongTrack } from '../utils/longTrackStatus';
 
 interface OverviewViewProps {
   data: MarketDataPayload;
@@ -12,9 +13,7 @@ interface OverviewViewProps {
 }
 
 export function OverviewView({ data, onNavigate }: OverviewViewProps) {
-  const longQualified = data.longTrack.items.filter((i) => i.signalVerdict === 'qualified').length;
-  const longWatch = data.longTrack.items.filter((i) => i.signalVerdict === 'watch').length;
-  const longOk = data.longTrack.items.filter((i) => i.status === 'ok').length;
+  const longSummary = summarizeLongTrack(data.longTrack.items);
 
   const shortInflow = data.shortTrack.items.filter((i) => i.signalVerdict === 'inflow_signal').length;
   const shortOutflow = data.shortTrack.items.filter((i) => i.signalVerdict === 'outflow_warning').length;
@@ -176,32 +175,40 @@ export function OverviewView({ data, onNavigate }: OverviewViewProps) {
               </div>
 
               <div className="space-y-1.5 text-sm text-slate-700">
-                <div className="text-xs font-medium text-slate-500">訊號依據</div>
-                <p className="leading-relaxed">{data.longTrack.signalDefinition}</p>
+                <div className="text-xs font-medium text-slate-500">訊號依據與誠實判讀</div>
+                <p className="leading-relaxed">
+                  47 日線嚴格以 ±2% 劃分：±2% 內標「待回測 47 日線」（尚無止跌確認欄位）、小於 -2% 標「跌破47日線・等待止跌」、大於 +2% 標「站上47日線」。SEC 或基本面欄位缺漏時誠實標示為部分通過。
+                </p>
               </div>
 
-              <div className="grid grid-cols-3 gap-4 border-y border-slate-100 py-4">
+              <div className="grid grid-cols-2 gap-4 border-y border-slate-100 py-4 sm:grid-cols-4">
                 <div>
-                  <div className="text-xs text-slate-500">符合左側布局</div>
-                  <div className="mt-1 font-mono-tabular text-xl font-semibold text-slate-900">
-                    {data.longTrack.status === 'no_data' ? '無數據' : longQualified}
+                  <div className="text-xs text-slate-500">待回測 47 日線 (±2%)</div>
+                  <div className="mt-1 font-mono-tabular text-xl font-semibold text-sky-900">
+                    {data.longTrack.status === 'no_data' ? '無數據' : longSummary.retestZone}
                   </div>
                 </div>
                 <div>
-                  <div className="text-xs text-slate-500">基本面通過待回測</div>
-                  <div className="mt-1 font-mono-tabular text-xl font-semibold text-slate-900">
-                    {data.longTrack.status === 'no_data' ? '無數據' : longWatch}
+                  <div className="text-xs text-slate-500">跌破47日線・等止跌</div>
+                  <div className="mt-1 font-mono-tabular text-xl font-semibold text-rose-700">
+                    {data.longTrack.status === 'no_data' ? '無數據' : longSummary.belowSma47}
                   </div>
                 </div>
                 <div>
-                  <div className="text-xs text-slate-500">有效抓取標的</div>
+                  <div className="text-xs text-slate-500">站上47日線 (&gt;+2%)</div>
+                  <div className="mt-1 font-mono-tabular text-xl font-semibold text-slate-900">
+                    {data.longTrack.status === 'no_data' ? '無數據' : longSummary.aboveSma47}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-xs text-slate-500">有效抓取 / SEC 已驗</div>
                   <div className="mt-1 font-mono-tabular text-xl font-semibold text-slate-900">
                     {data.longTrack.status === 'no_data'
                       ? '無數據'
-                      : `${longOk} / ${data.longTrack.items.length}`}
+                      : `${longSummary.ok} / ${longSummary.total}`}
                   </div>
                   <div className="mt-0.5 font-mono-tabular text-[11px] text-slate-500">
-                    預設池 {DEFAULT_LONG_TRACK_TICKERS.length} 檔
+                    SEC 已驗 {longSummary.secVerified}/{longSummary.total} · 預設池 {DEFAULT_LONG_TRACK_TICKERS.length} 檔
                   </div>
                 </div>
               </div>

@@ -746,17 +746,55 @@ def build_long_track_item(
         else:
             passes_filter = checks_passed >= max(1, checks_available - 1) and (roe_pct is None or roe_pct >= 10.0)
 
+        verified_fields: list[str] = []
+        missing_fields: list[str] = []
+        if roe_pct is not None:
+            verified_fields.append(f"ROE ({roe_pct:.1f}%)")
+        else:
+            missing_fields.append("ROE")
+        if rev_growth_pct is not None:
+            verified_fields.append(f"營收年增 ({rev_growth_pct:+.1f}%)")
+        else:
+            missing_fields.append("營收年增")
+        if forward_pe is not None:
+            verified_fields.append(f"Fwd P/E ({forward_pe:.1f}x)")
+        else:
+            missing_fields.append("Fwd P/E")
+
+        sec_ok = sec_filing.get("status") == "ok"
+        if sec_ok:
+            verified_fields.append(f"SEC 申報 ({sec_filing.get('latestForm') or '已取得'})")
+        else:
+            missing_fields.append("SEC 申報")
+
         signal_basis: list[str] = []
         if deviation_pct is not None:
-            signal_basis.append(f"收盤相對 47 日線偏離 {deviation_pct:+.2f}%")
+            if deviation_pct < -2.0:
+                pos_note = "跌破47日線・等待止跌（目前無止跌確認欄位）"
+            elif deviation_pct > 2.0:
+                pos_note = "站上47日線（非 47 日線回測區間）"
+            else:
+                pos_note = "待回測 47 日線（±2% 區間，目前無止跌確認欄位）"
+            signal_basis.append(f"收盤相對 47 日線偏離 {deviation_pct:+.2f}%：{pos_note}")
         if slope_5d_pct is not None:
             signal_basis.append(f"47 日線近 5 日斜率 {slope_5d_pct:+.2f}%")
+
         if passes_filter is True:
-            signal_basis.append("基本面條件通過")
+            if sec_ok and len(missing_fields) == 0:
+                signal_basis.append(f"基本面通過（已驗證：{'、'.join(verified_fields)}）")
+            elif not sec_ok and len(missing_fields) == 1:
+                signal_basis.append(
+                    f"基本面部分通過・SEC 無數據（已驗證：{'、'.join(verified_fields)}；缺失：SEC 申報）"
+                )
+            else:
+                signal_basis.append(
+                    f"基本面部分通過・缺 {'、'.join(missing_fields)}（已驗證：{'、'.join(verified_fields)}）"
+                )
         elif passes_filter is False:
-            signal_basis.append("基本面條件未通過")
+            suffix = "" if sec_ok else "・SEC 無數據"
+            signal_basis.append(f"基本面未通過{suffix}")
         else:
-            signal_basis.append("基本面欄位不足")
+            signal_basis.append("基本面無數據（yfinance 與 SEC 皆無可用驗證欄位）")
 
         if passes_filter is True and left_zone == "in_zone":
             verdict = "qualified"
@@ -1120,7 +1158,7 @@ def main() -> None:
             "trackId": "long_term",
             "trackName": "長線軌：基本面篩選 × 47 日線左側布局",
             "holdingPeriod": "持有 ≥ 15 日",
-            "signalDefinition": "基本面條件（ROE ≥ 12%、營收年增 ≥ 0%、Forward P/E 合理）結合 47 日均線（SMA47）左側回測區間（收盤偏離度 -8% 至 +2%），與短線軌完全分離管理。",
+            "signalDefinition": "47 日線位階採嚴格 ±2% 劃分：±2% 內標「待回測 47 日線」（目前無止跌確認欄位，尚未完成止跌確認）、小於 -2% 標「跌破47日線・等待止跌」、大於 +2% 標「站上47日線」。基本面需驗證 yfinance 指標（ROE、營收年增、Fwd P/E）與 SEC 申報，任一缺漏即誠實標為部分通過並註明缺失項目。",
             "updatedAt": now_date if long_ok > 0 else None,
             "status": long_status,
             "reason": long_reason,
