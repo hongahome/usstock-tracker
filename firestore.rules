@@ -1,0 +1,61 @@
+rules_version = '2';
+
+// =============================================================================
+// usstock-tracker Private Collection Security Rules
+// Merge the `usstock_private` match block into your existing Taiwan Stock
+// Firebase project's firestore.rules. Never expose this collection publicly.
+// =============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidTrack(track) {
+      return track == 'long_term' || track == 'short_term';
+    }
+
+    function isValidPrivateNote(data, userId) {
+      return data.keys().hasOnly([
+          'uid',
+          'track',
+          'symbol',
+          'holdingRule',
+          'memo',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.uid == userId
+        && isValidTrack(data.track)
+        && data.symbol is string
+        && data.symbol.size() >= 1
+        && data.symbol.size() <= 16
+        && data.holdingRule is string
+        && data.holdingRule.size() <= 64
+        && data.memo is string
+        && data.memo.size() <= 2000;
+    }
+
+    // Strict private namespace per authenticated user
+    match /usstock_private/{userId}/notes/{noteId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidPrivateNote(request.resource.data, userId);
+      allow update: if isOwner(userId)
+        && isValidPrivateNote(request.resource.data, userId)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner(userId);
+    }
+
+    // Default deny for any unmatched path
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

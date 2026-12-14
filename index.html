@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>usstock-tracker — 美股雙軌策略追蹤</title>
+    <meta
+      name="description"
+      content="美股雙軌策略追蹤系統：分離長線 47 日線左側布局（持有 ≥15 日）與短線資金流訊號（持有 1–5 日），整合 FRED、yfinance、SEC EDGAR、OCC PCR 與 Firebase 私密集合。"
+    />
+    <meta property="og:title" content="usstock-tracker — 美股雙軌策略追蹤" />
+    <meta
+      property="og:description"
+      content="美股雙軌策略追蹤系統：分離長線 47 日線左側布局與短線資金流訊號，每日台灣時間 06:00 自動更新。"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-white text-slate-900 antialiased selection:bg-slate-200 selection:text-slate-900">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "usstock-tracker",
+  "description": "美股雙軌策略追蹤系統：分離長線 47 日線左側布局（持有 ≥15 日）與短線資金流訊號（持有 1–5 日），整合 FRED、yfinance、SEC EDGAR、OCC PCR 與 Firebase 私密集合。",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
