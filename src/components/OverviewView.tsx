@@ -1,4 +1,8 @@
 import { ArrowRight } from 'lucide-react';
+import {
+  DEFAULT_LONG_TRACK_TICKERS,
+  DEFAULT_SHORT_TRACK_TICKERS,
+} from '../data/defaultTickers';
 import type { MarketDataPayload } from '../types/market';
 import { fmtDate, fmtNumber, statusLabel, statusTextClass } from '../utils/format';
 
@@ -196,6 +200,9 @@ export function OverviewView({ data, onNavigate }: OverviewViewProps) {
                       ? '無數據'
                       : `${longOk} / ${data.longTrack.items.length}`}
                   </div>
+                  <div className="mt-0.5 font-mono-tabular text-[11px] text-slate-500">
+                    預設池 {DEFAULT_LONG_TRACK_TICKERS.length} 檔
+                  </div>
                 </div>
               </div>
 
@@ -262,6 +269,9 @@ export function OverviewView({ data, onNavigate }: OverviewViewProps) {
                     {data.shortTrack.status === 'no_data'
                       ? '無數據'
                       : `${shortOk} / ${data.shortTrack.items.length}`}
+                  </div>
+                  <div className="mt-0.5 font-mono-tabular text-[11px] text-slate-500">
+                    預設池 {DEFAULT_SHORT_TRACK_TICKERS.length} 檔
                   </div>
                 </div>
               </div>

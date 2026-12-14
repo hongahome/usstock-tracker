@@ -35,10 +35,12 @@ git push -u origin main
 | `VITE_FIREBASE_APP_ID` | 既有台股專案 Firebase App ID | 同上 |
 | `VITE_FIREBASE_DATABASE_ID` | （選填）若非 `(default)` 資料庫才需填入 | Firebase Console → Firestore |
 
-### Variables（選填：自訂每日掃描清單）
+### Variables（選填：覆寫每日掃描清單）
 
-- `LONG_TRACK_TICKERS`：逗號分隔的美股代碼（長線軌），例如 `AAPL,MSFT,GOOGL,AMZN,META,NVDA,AVGO,COST`
-- `SHORT_TRACK_TICKERS`：逗號分隔的美股代碼（短線軌），例如 `NVDA,TSLA,AMD,PLTR,META,AMZN,SPY,QQQ`
+未設定或留空時，腳本會自動使用內建的擴大預設池（長線軌 200 檔、短線軌 200 檔），不需手動填入。僅在需要覆寫清單時才設定：
+
+- `LONG_TRACK_TICKERS`：逗號分隔的美股代碼（覆寫長線軌預設 200 檔清單）
+- `SHORT_TRACK_TICKERS`：逗號分隔的美股代碼（覆寫短線軌預設 200 檔清單）
 
 ---
 

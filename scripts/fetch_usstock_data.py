@@ -7,6 +7,14 @@ Fetches real data from:
   3. SEC EDGAR (latest 10-K / 10-Q / 8-K filings)
   4. OCC (Options Clearing Corporation Put/Call Ratio)
 
+Scale & Reliability Architecture (~200 Long + ~200 Short tickers):
+  - Deduplicates overlapping symbols across tracks before downloading.
+  - Downloads 6-month daily OHLCV via chunked yf.download() batches with retry/backoff
+    and per-symbol fallback so one failing ticker never interrupts the batch.
+  - Fetches yfinance fundamentals/info with bounded concurrency + retry/backoff + cache.
+  - Uses a persistent SEC EDGAR HTTP session with monotonic rate throttling (<= 6 req/s),
+    single-fetch CIK map cache, and exponential backoff on 429/5xx.
+
 Strict Data Integrity Policy:
   - Never fabricate or estimate missing numbers.
   - Missing or unreachable data sources are recorded as status="no_data" with an explicit reason.
@@ -19,7 +27,10 @@ import io
 import json
 import math
 import os
+import random
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -31,14 +42,94 @@ import yfinance as yf
 
 TAIPEI_TZ = timezone(timedelta(hours=8))
 
-DEFAULT_LONG_TICKERS = [
-    "AAPL", "MSFT", "GOOGL", "AMZN", "META", "NVDA",
-    "BRK-B", "JPM", "UNH", "LLY", "AVGO", "COST", "V", "MA",
+# 200 liquid, sector-diversified large/mid-cap US equities (Hold >= 15 days)
+# Kept strictly synchronized with src/data/defaultTickers.ts
+DEFAULT_LONG_TICKERS: list[str] = [
+    # Preserved original 14 tickers
+    "AAPL", "MSFT", "GOOGL", "AMZN", "META", "NVDA", "BRK-B",
+    "JPM", "UNH", "LLY", "AVGO", "COST", "V", "MA",
+    # Information Technology & Semiconductors (32)
+    "ORCL", "CRM", "ADBE", "ACN", "CSCO", "IBM", "INTU", "NOW",
+    "TXN", "QCOM", "AMAT", "LRCX", "KLAC", "ADI", "MU", "AMD",
+    "SNPS", "CDNS", "PANW", "CRWD", "FTNT", "ANET", "APH", "MSI",
+    "ROP", "FICO", "IT", "ADSK", "WDAY", "TEAM", "DDOG", "CTSH",
+    # Health Care (26)
+    "JNJ", "ABBV", "MRK", "TMO", "ABT", "DHR", "AMGN", "PFE",
+    "ISRG", "SYK", "BSX", "VRTX", "REGN", "GILD", "BMY", "CI",
+    "ELV", "HCA", "CVS", "MCK", "COR", "ZTS", "IDXX", "EW",
+    "BDX", "A",
+    # Financials (26)
+    "BAC", "WFC", "GS", "MS", "BLK", "SCHW", "AXP", "SPGI",
+    "MCO", "ICE", "CME", "CB", "PGR", "TRV", "AFL", "ALL",
+    "MMC", "AON", "AJG", "USB", "PNC", "TFC", "COF", "BK",
+    "MET", "PRU",
+    # Industrials & Aerospace/Defense (28)
+    "GE", "CAT", "RTX", "HON", "UNP", "UPS", "DE", "LMT",
+    "NOC", "GD", "ETN", "ITW", "EMR", "PH", "TDG", "WM",
+    "RSG", "CSX", "NSC", "FDX", "CTAS", "PCAR", "GWW", "FAST",
+    "URI", "ODFL", "TT", "CARR",
+    # Consumer Discretionary (20)
+    "HD", "LOW", "MCD", "SBUX", "NKE", "TJX", "BKNG", "MAR",
+    "HLT", "CMG", "ORLY", "AZO", "ROST", "DHI", "LEN", "NVR",
+    "GM", "F", "TSLA", "YUM",
+    # Consumer Staples (16)
+    "WMT", "PG", "KO", "PEP", "PM", "MO", "MDLZ", "CL",
+    "TGT", "KR", "SYY", "GIS", "HSY", "KMB", "STZ", "MNST",
+    # Communication Services (8)
+    "NFLX", "DIS", "CMCSA", "TMUS", "VZ", "T", "CHTR", "TTWO",
+    # Energy (10)
+    "XOM", "CVX", "COP", "EOG", "SLB", "MPC", "PSX", "VLO",
+    "WMB", "KMI",
+    # Materials (7)
+    "LIN", "SHW", "APD", "ECL", "FCX", "NEM", "VMC",
+    # Utilities (7)
+    "NEE", "SO", "DUK", "CEG", "AEP", "SRE", "D",
+    # Real Estate / REITs (6)
+    "PLD", "AMT", "EQIX", "WELL", "SPG", "O",
 ]
 
-DEFAULT_SHORT_TICKERS = [
-    "NVDA", "TSLA", "AMD", "PLTR", "META", "AMZN",
-    "COIN", "NFLX", "ARM", "MU", "AVGO", "MSFT", "SPY", "QQQ",
+# 200 high-volume, options-active equities & standard 1x non-leveraged ETFs (Hold 1-5 days)
+# Kept strictly synchronized with src/data/defaultTickers.ts
+DEFAULT_SHORT_TICKERS: list[str] = [
+    # Preserved original 14 tickers
+    "NVDA", "TSLA", "AMD", "PLTR", "META", "AMZN", "COIN",
+    "NFLX", "ARM", "MU", "AVGO", "MSFT", "SPY", "QQQ",
+    # Standard 1x Non-Leveraged Benchmark & Sector ETFs (18)
+    "IWM", "DIA", "SMH", "XLK", "XLF", "XLE", "XLV", "XLI",
+    "XLY", "XLP", "XLU", "XLC", "XLB", "XBI", "KRE", "TLT",
+    "GLD", "SLV",
+    # Mega-Cap Tech, AI, Semiconductors & Hardware (28)
+    "AAPL", "GOOGL", "ORCL", "CRM", "ADBE", "CSCO", "INTC", "QCOM",
+    "TXN", "AMAT", "LRCX", "KLAC", "MRVL", "ON", "MCHP", "ADI",
+    "NXPI", "TSM", "ASML", "DELL", "HPE", "SMCI", "ANET", "VRT",
+    "VST", "CEG", "IBM", "HPQ",
+    # Cloud, Cybersecurity, SaaS & High-Beta Software (24)
+    "CRWD", "PANW", "FTNT", "ZS", "NET", "SNOW", "DDOG", "MDB",
+    "SHOP", "NOW", "WDAY", "INTU", "ADSK", "TEAM", "APP", "TTD",
+    "U", "RBLX", "PATH", "DOCU", "TWLO", "OKTA", "GTLB", "CFLT",
+    # Fintech, Crypto-Linked & High-Volume Financials (22)
+    "JPM", "BAC", "WFC", "C", "GS", "MS", "SCHW", "V",
+    "MA", "AXP", "PYPL", "XYZ", "HOOD", "SOFI", "AFRM", "UPST",
+    "MSTR", "MARA", "RIOT", "CLSK", "NU", "BLK",
+    # Consumer, Internet Platforms, Retail & Mobility/Travel (28)
+    "UBER", "LYFT", "DASH", "ABNB", "BKNG", "EXPE", "DIS", "SPOT",
+    "ROKU", "SNAP", "PINS", "RDDT", "DKNG", "WMT", "COST", "TGT",
+    "HD", "LOW", "NKE", "LULU", "SBUX", "MCD", "CMG", "CVNA",
+    "GM", "F", "RIVN", "ONON",
+    # Airlines, Cruise, Industrials, Defense & Momentum (18)
+    "BA", "GE", "CAT", "DE", "LMT", "RTX", "HON", "UPS",
+    "FDX", "UNP", "DAL", "UAL", "RCL", "CCL", "RKLB", "AXON",
+    "ETN", "URI",
+    # Health Care & High-Beta Biotech (18)
+    "LLY", "UNH", "NVO", "JNJ", "ABBV", "MRK", "PFE", "BMY",
+    "AMGN", "GILD", "ISRG", "VRTX", "REGN", "MRNA", "HIMS", "VKTX",
+    "CVS", "TMO",
+    # Energy, Power/Nuclear, Metals & Materials (16)
+    "XOM", "CVX", "COP", "SLB", "HAL", "OXY", "EOG", "MPC",
+    "VLO", "FCX", "NEM", "NUE", "AA", "CCJ", "FSLR", "ENPH",
+    # Global Liquid ADRs & Telecom/Media Flow Leaders (14)
+    "BABA", "PDD", "JD", "BIDU", "FUTU", "SE", "MELI", "CPNG",
+    "T", "VZ", "TMUS", "CMCSA", "WBD", "TTWO",
 ]
 
 FRED_SERIES = [
@@ -48,6 +139,13 @@ FRED_SERIES = [
     {"seriesId": "T10Y2Y", "label": "美債 10Y-2Y 殖利率利差", "unit": "%"},
     {"seriesId": "FEDFUNDS", "label": "聯邦基金有效利率", "unit": "%"},
 ]
+
+YF_BATCH_SIZE = 40
+YF_BATCH_RETRIES = 3
+YF_INFO_WORKERS = 6
+YF_INFO_RETRIES = 2
+SEC_MIN_INTERVAL_SEC = 0.17  # <= 6 req/s (SEC Fair Access cap is 10 req/s)
+SEC_MAX_RETRIES = 3
 
 
 def safe_float(value: Any, decimals: int = 4) -> float | None:
@@ -62,17 +160,25 @@ def safe_float(value: Any, decimals: int = 4) -> float | None:
         return None
 
 
+def dedupe_preserve_order(symbols: list[str]) -> list[str]:
+    return list(dict.fromkeys(symbols))
+
+
 def parse_tickers(env_name: str, defaults: list[str]) -> list[str]:
     raw = os.getenv(env_name, "").strip()
     if not raw:
-        return defaults
+        return dedupe_preserve_order(defaults)
     parsed = [t.strip().upper() for t in raw.split(",") if t.strip()]
-    return parsed if parsed else defaults
+    return dedupe_preserve_order(parsed) if parsed else dedupe_preserve_order(defaults)
+
+
+def sleep_backoff(attempt: int, base: float = 1.5, cap: float = 12.0) -> None:
+    delay = min(cap, base * (2 ** attempt)) + random.uniform(0.1, 0.5)
+    time.sleep(delay)
 
 
 def fetch_fred_series(series_id: str, label: str, unit: str, api_key: str, now_date: str) -> dict[str, Any]:
     """Fetch latest valid observation from FRED API (or public CSV fallback)."""
-    # Primary: Official FRED JSON API if key is configured
     if api_key:
         try:
             resp = requests.get(
@@ -128,7 +234,6 @@ def fetch_fred_series(series_id: str, label: str, unit: str, api_key: str, now_d
     else:
         api_err = "未設定 FRED_API_KEY"
 
-    # Secondary: Official public FRED CSV graph endpoint (no key required)
     try:
         csv_resp = requests.get(
             "https://fred.stlouisfed.org/graph/fredgraph.csv",
@@ -137,7 +242,7 @@ def fetch_fred_series(series_id: str, label: str, unit: str, api_key: str, now_d
         )
         if csv_resp.status_code == 200:
             reader = csv.reader(io.StringIO(csv_resp.text))
-            next(reader, None)  # skip header
+            next(reader, None)
             valid_rows: list[tuple[str, float]] = []
             for row in reader:
                 if len(row) >= 2 and row[1] not in ("", "."):
@@ -198,7 +303,6 @@ def fetch_occ_pcr(now_date: str) -> dict[str, Any]:
         "Accept": "application/json",
     }
 
-    # OCC daily volume totals endpoint (returns recent business days)
     try:
         resp = requests.get(
             "https://marketdata.theocc.com/mdapi/daily-volume-totals",
@@ -216,7 +320,6 @@ def fetch_occ_pcr(now_date: str) -> dict[str, Any]:
             base_result["reason"] = "OCC 回傳格式不含 total_volume 欄位，無法計算 Put/Call Ratio"
             return base_result
 
-        # Parse equity / index / total call & put volumes if provided in payload
         latest = rows[0] if isinstance(rows[0], dict) else {}
         trade_date = latest.get("business_date") or latest.get("trade_date")
 
@@ -252,120 +355,295 @@ def fetch_occ_pcr(now_date: str) -> dict[str, Any]:
         return base_result
 
 
-def load_sec_cik_map(user_agent: str) -> tuple[dict[str, str], str | None]:
-    """Load official SEC ticker-to-CIK map with required Fair Access User-Agent."""
-    if not user_agent or "example.com" in user_agent:
-        return {}, "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）"
-    try:
-        resp = requests.get(
-            "https://www.sec.gov/files/company_tickers.json",
-            headers={"User-Agent": user_agent, "Accept-Encoding": "gzip, deflate"},
-            timeout=20,
+class SecEdgarClient:
+    """Rate-limited SEC EDGAR client with CIK map and submission caching."""
+
+    def __init__(self, user_agent: str) -> None:
+        self.user_agent = user_agent
+        self.session = requests.Session()
+        self.session.headers.update(
+            {
+                "User-Agent": user_agent or "usstock-tracker",
+                "Accept-Encoding": "gzip, deflate",
+            }
         )
-        if resp.status_code != 200:
-            return {}, f"SEC company_tickers.json 回應 HTTP {resp.status_code}"
-        data = resp.json()
-        cik_map: dict[str, str] = {}
-        for item in data.values():
-            ticker = str(item.get("ticker", "")).upper().strip()
-            cik_num = item.get("cik_str")
-            if ticker and cik_num is not None:
-                cik_map[ticker] = str(cik_num).zfill(10)
-        return cik_map, None
-    except Exception as exc:
-        return {}, f"SEC EDGAR CIK 對照表抓取失敗：{exc}"
+        self._last_request_ts = 0.0
+        self.cik_map: dict[str, str] = {}
+        self.map_error: str | None = None
+        self.filing_cache: dict[str, dict[str, Any]] = {}
+        self._load_cik_map()
 
+    def _throttle(self) -> None:
+        elapsed = time.monotonic() - self._last_request_ts
+        if elapsed < SEC_MIN_INTERVAL_SEC:
+            time.sleep(SEC_MIN_INTERVAL_SEC - elapsed)
+        self._last_request_ts = time.monotonic()
 
-def fetch_sec_latest_filing(symbol: str, cik_map: dict[str, str], user_agent: str, map_error: str | None) -> dict[str, Any]:
-    """Fetch latest 10-K / 10-Q / 8-K filing from SEC EDGAR submissions API."""
-    empty = {
-        "status": "no_data",
-        "reason": None,
-        "cik": None,
-        "latestForm": None,
-        "filingDate": None,
-        "reportDate": None,
-        "documentUrl": None,
-        "source": "SEC EDGAR",
-    }
-    if map_error:
-        empty["reason"] = map_error
-        return empty
+    def _get_with_retry(self, url: str, timeout: int = 20) -> requests.Response:
+        last_exc: Exception | None = None
+        for attempt in range(SEC_MAX_RETRIES):
+            self._throttle()
+            try:
+                resp = self.session.get(url, timeout=timeout)
+                if resp.status_code in (429, 500, 502, 503, 504) and attempt < SEC_MAX_RETRIES - 1:
+                    sleep_backoff(attempt, base=1.0, cap=8.0)
+                    continue
+                return resp
+            except Exception as exc:
+                last_exc = exc
+                if attempt < SEC_MAX_RETRIES - 1:
+                    sleep_backoff(attempt, base=1.0, cap=8.0)
+        assert last_exc is not None
+        raise last_exc
 
-    normalized = symbol.replace("-", ".")
-    cik = cik_map.get(symbol) or cik_map.get(normalized)
-    if not cik:
-        empty["reason"] = f"SEC EDGAR 查無 {symbol} 對應的 CIK（可能為 ETF 或非美股本土申報主體）"
-        return empty
+    def _load_cik_map(self) -> None:
+        if not self.user_agent or "example.com" in self.user_agent:
+            self.map_error = "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）"
+            return
+        try:
+            resp = self._get_with_retry("https://www.sec.gov/files/company_tickers.json", timeout=20)
+            if resp.status_code != 200:
+                self.map_error = f"SEC company_tickers.json 回應 HTTP {resp.status_code}"
+                return
+            data = resp.json()
+            for item in data.values():
+                ticker = str(item.get("ticker", "")).upper().strip()
+                cik_num = item.get("cik_str")
+                if ticker and cik_num is not None:
+                    self.cik_map[ticker] = str(cik_num).zfill(10)
+        except Exception as exc:
+            self.map_error = f"SEC EDGAR CIK 對照表抓取失敗：{exc}"
 
-    try:
-        time.sleep(0.15)  # Respect SEC Fair Access rate limit (<= 10 req/s)
-        resp = requests.get(
-            f"https://data.sec.gov/submissions/CIK{cik}.json",
-            headers={"User-Agent": user_agent, "Accept-Encoding": "gzip, deflate"},
-            timeout=20,
-        )
-        if resp.status_code != 200:
-            empty["cik"] = cik
-            empty["reason"] = f"SEC submissions API 回應 HTTP {resp.status_code}"
+    def fetch_latest_filing(self, symbol: str) -> dict[str, Any]:
+        if symbol in self.filing_cache:
+            return self.filing_cache[symbol]
+
+        empty = {
+            "status": "no_data",
+            "reason": None,
+            "cik": None,
+            "latestForm": None,
+            "filingDate": None,
+            "reportDate": None,
+            "documentUrl": None,
+            "source": "SEC EDGAR",
+        }
+        if self.map_error:
+            empty["reason"] = self.map_error
+            self.filing_cache[symbol] = empty
             return empty
 
-        recent = resp.json().get("filings", {}).get("recent", {})
-        forms = recent.get("form", [])
-        filing_dates = recent.get("filingDate", [])
-        report_dates = recent.get("reportDate", [])
-        accession_numbers = recent.get("accessionNumber", [])
-        primary_docs = recent.get("primaryDocument", [])
+        normalized = symbol.replace("-", ".")
+        cik = self.cik_map.get(symbol) or self.cik_map.get(normalized)
+        if not cik:
+            empty["reason"] = f"SEC EDGAR 查無 {symbol} 對應的 CIK（可能為 ETF 或非美股本土申報主體）"
+            self.filing_cache[symbol] = empty
+            return empty
 
-        for idx, form in enumerate(forms):
-            if form in ("10-K", "10-Q", "20-F", "8-K"):
-                acc_clean = str(accession_numbers[idx]).replace("-", "") if idx < len(accession_numbers) else ""
-                primary_doc = primary_docs[idx] if idx < len(primary_docs) else ""
-                cik_int = str(int(cik))
-                doc_url = (
-                    f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{acc_clean}/{primary_doc}"
-                    if acc_clean and primary_doc
-                    else None
+        try:
+            resp = self._get_with_retry(f"https://data.sec.gov/submissions/CIK{cik}.json", timeout=20)
+            if resp.status_code != 200:
+                empty["cik"] = cik
+                empty["reason"] = f"SEC submissions API 回應 HTTP {resp.status_code}"
+                self.filing_cache[symbol] = empty
+                return empty
+
+            recent = resp.json().get("filings", {}).get("recent", {})
+            forms = recent.get("form", [])
+            filing_dates = recent.get("filingDate", [])
+            report_dates = recent.get("reportDate", [])
+            accession_numbers = recent.get("accessionNumber", [])
+            primary_docs = recent.get("primaryDocument", [])
+
+            for idx, form in enumerate(forms):
+                if form in ("10-K", "10-Q", "20-F", "8-K"):
+                    acc_clean = str(accession_numbers[idx]).replace("-", "") if idx < len(accession_numbers) else ""
+                    primary_doc = primary_docs[idx] if idx < len(primary_docs) else ""
+                    cik_int = str(int(cik))
+                    doc_url = (
+                        f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{acc_clean}/{primary_doc}"
+                        if acc_clean and primary_doc
+                        else None
+                    )
+                    result = {
+                        "status": "ok",
+                        "reason": None,
+                        "cik": cik,
+                        "latestForm": form,
+                        "filingDate": filing_dates[idx] if idx < len(filing_dates) else None,
+                        "reportDate": report_dates[idx] if idx < len(report_dates) and report_dates[idx] else None,
+                        "documentUrl": doc_url,
+                        "source": "SEC EDGAR",
+                    }
+                    self.filing_cache[symbol] = result
+                    return result
+
+            empty["cik"] = cik
+            empty["reason"] = "近期申報紀錄中查無 10-K / 10-Q / 20-F / 8-K 表單"
+            self.filing_cache[symbol] = empty
+            return empty
+        except Exception as exc:
+            empty["cik"] = cik
+            empty["reason"] = f"SEC EDGAR 連線失敗：{exc}"
+            self.filing_cache[symbol] = empty
+            return empty
+
+
+def extract_symbol_df(batch_df: pd.DataFrame, symbol: str, chunk_len: int) -> pd.DataFrame | None:
+    """Safely extract a single symbol OHLCV DataFrame from yf.download output."""
+    if batch_df is None or batch_df.empty:
+        return None
+    try:
+        if isinstance(batch_df.columns, pd.MultiIndex):
+            level0 = batch_df.columns.get_level_values(0)
+            if symbol in level0:
+                sub = batch_df[symbol].copy()
+            else:
+                level1 = batch_df.columns.get_level_values(1)
+                if symbol in level1:
+                    sub = batch_df.xs(symbol, axis=1, level=1).copy()
+                else:
+                    return None
+        elif chunk_len == 1:
+            sub = batch_df.copy()
+        else:
+            return None
+
+        if "Close" not in sub.columns:
+            return None
+        sub = sub.dropna(subset=["Close"])
+        return sub if not sub.empty else None
+    except Exception:
+        return None
+
+
+def download_history_batches(symbols: list[str]) -> tuple[dict[str, pd.DataFrame], dict[str, str]]:
+    """
+    Download 6-month daily adjusted OHLCV in chunked batches with exponential backoff
+    and single-symbol fallback so one failure never aborts the batch.
+    """
+    history_cache: dict[str, pd.DataFrame] = {}
+    error_cache: dict[str, str] = {}
+
+    unique_symbols = dedupe_preserve_order(symbols)
+    total_chunks = math.ceil(len(unique_symbols) / YF_BATCH_SIZE)
+
+    for chunk_idx in range(total_chunks):
+        chunk = unique_symbols[chunk_idx * YF_BATCH_SIZE : (chunk_idx + 1) * YF_BATCH_SIZE]
+        batch_df: pd.DataFrame | None = None
+        last_err: str | None = None
+
+        for attempt in range(YF_BATCH_RETRIES):
+            try:
+                batch_df = yf.download(
+                    tickers=chunk if len(chunk) > 1 else chunk[0],
+                    period="6mo",
+                    interval="1d",
+                    auto_adjust=True,
+                    group_by="ticker",
+                    threads=True,
+                    progress=False,
                 )
-                return {
-                    "status": "ok",
-                    "reason": None,
-                    "cik": cik,
-                    "latestForm": form,
-                    "filingDate": filing_dates[idx] if idx < len(filing_dates) else None,
-                    "reportDate": report_dates[idx] if idx < len(report_dates) and report_dates[idx] else None,
-                    "documentUrl": doc_url,
-                    "source": "SEC EDGAR",
-                }
+                if batch_df is not None and not batch_df.empty:
+                    break
+                last_err = "yfinance 批次下載回傳空資料"
+            except Exception as exc:
+                last_err = f"yfinance 批次下載失敗：{exc}"
+            if attempt < YF_BATCH_RETRIES - 1:
+                sleep_backoff(attempt, base=2.0, cap=12.0)
 
-        empty["cik"] = cik
-        empty["reason"] = "近期申報紀錄中查無 10-K / 10-Q / 20-F / 8-K 表單"
-        return empty
-    except Exception as exc:
-        empty["cik"] = cik
-        empty["reason"] = f"SEC EDGAR 連線失敗：{exc}"
-        return empty
+        missing_in_chunk: list[str] = []
+        for sym in chunk:
+            sub = extract_symbol_df(batch_df, sym, len(chunk)) if batch_df is not None else None
+            if sub is not None and not sub.empty:
+                history_cache[sym] = sub
+            else:
+                missing_in_chunk.append(sym)
+
+        # Single-symbol fallback retry for any missing ticker in the chunk
+        for sym in missing_in_chunk:
+            recovered = False
+            sym_err = last_err or "yfinance 查無歷史價格數據"
+            for attempt in range(2):
+                try:
+                    single = yf.Ticker(sym).history(period="6mo", interval="1d", auto_adjust=True)
+                    if single is not None and not single.empty and "Close" in single.columns:
+                        cleaned = single.dropna(subset=["Close"])
+                        if not cleaned.empty:
+                            history_cache[sym] = cleaned
+                            recovered = True
+                            break
+                    sym_err = "yfinance 單檔重試仍無有效歷史日線"
+                except Exception as exc:
+                    sym_err = f"yfinance 抓取失敗：{exc}"
+                if attempt == 0:
+                    sleep_backoff(0, base=1.0, cap=4.0)
+            if not recovered:
+                error_cache[sym] = sym_err
+
+        # Brief pause between batches to be gentle on Yahoo endpoints
+        if chunk_idx < total_chunks - 1:
+            time.sleep(0.5)
+
+    return history_cache, error_cache
+
+
+def fetch_single_info(symbol: str) -> tuple[str, dict[str, Any]]:
+    """Fetch yfinance Ticker.info for one symbol with retry/backoff; never raises."""
+    for attempt in range(YF_INFO_RETRIES):
+        try:
+            info = yf.Ticker(symbol).info
+            if isinstance(info, dict) and info:
+                return symbol, info
+        except Exception:
+            pass
+        if attempt < YF_INFO_RETRIES - 1:
+            sleep_backoff(attempt, base=1.2, cap=6.0)
+    return symbol, {}
+
+
+def fetch_info_concurrently(symbols: list[str]) -> dict[str, dict[str, Any]]:
+    """Fetch yfinance Ticker.info across unique symbols with bounded concurrency."""
+    unique_symbols = dedupe_preserve_order(symbols)
+    info_cache: dict[str, dict[str, Any]] = {}
+    lock = threading.Lock()
+
+    with ThreadPoolExecutor(max_workers=YF_INFO_WORKERS) as executor:
+        futures = {executor.submit(fetch_single_info, sym): sym for sym in unique_symbols}
+        for future in as_completed(futures):
+            sym = futures[future]
+            try:
+                _, info = future.result()
+            except Exception:
+                info = {}
+            with lock:
+                info_cache[sym] = info
+
+    return info_cache
 
 
 def build_long_track_item(
     symbol: str,
-    cik_map: dict[str, str],
-    sec_ua: str,
-    sec_map_error: str | None,
+    hist: pd.DataFrame | None,
+    hist_error: str | None,
+    info: dict[str, Any],
+    sec_filing: dict[str, Any],
     now_date: str,
 ) -> dict[str, Any]:
     """Evaluate a symbol for Long-Term Track: Fundamental screen + 47-day SMA left-side zone (Hold >= 15 days)."""
-    sec_filing = fetch_sec_latest_filing(symbol, cik_map, sec_ua, sec_map_error)
     try:
-        ticker = yf.Ticker(symbol)
-        hist = ticker.history(period="6mo", interval="1d", auto_adjust=True)
         if hist is None or hist.empty or len(hist) < 47:
+            reason = (
+                hist_error
+                if hist is None and hist_error
+                else "yfinance 歷史日線不足 47 個交易日，無法計算 47 日均線"
+            )
             return {
                 "symbol": symbol,
-                "companyName": None,
-                "sector": None,
+                "companyName": info.get("shortName") or info.get("longName"),
+                "sector": info.get("sector"),
                 "status": "no_data",
-                "reason": "yfinance 歷史日線不足 47 個交易日，無法計算 47 日均線",
+                "reason": reason,
                 "price": None,
                 "priceDate": None,
                 "sma47": None,
@@ -391,6 +669,9 @@ def build_long_track_item(
             }
 
         closes = hist["Close"].dropna()
+        if len(closes) < 47:
+            raise ValueError("有效收盤價筆數不足 47 筆")
+
         sma47_series = closes.rolling(window=47).mean()
         latest_close = safe_float(closes.iloc[-1], 2)
         latest_sma47 = safe_float(sma47_series.iloc[-1], 2)
@@ -408,7 +689,7 @@ def build_long_track_item(
             else None
         )
 
-        # Left-side pullback zone around 47-day SMA (-8% to +2%)
+        # Left-side pullback zone around 47-day SMA (-8% to +2%) — strategy rule unchanged
         if deviation_pct is None:
             left_zone = "no_data"
         elif -8.0 <= deviation_pct <= 2.0:
@@ -417,12 +698,6 @@ def build_long_track_item(
             left_zone = "above_sma47"
         else:
             left_zone = "deep_below"
-
-        info: dict[str, Any] = {}
-        try:
-            info = ticker.info or {}
-        except Exception:
-            info = {}
 
         company_name = info.get("shortName") or info.get("longName")
         sector = info.get("sector")
@@ -527,7 +802,7 @@ def build_long_track_item(
             "companyName": None,
             "sector": None,
             "status": "no_data",
-            "reason": f"yfinance 抓取失敗：{exc}",
+            "reason": f"長線軌計算失敗：{exc}",
             "price": None,
             "priceDate": None,
             "sma47": None,
@@ -553,17 +828,26 @@ def build_long_track_item(
         }
 
 
-def build_short_track_item(symbol: str, now_date: str) -> dict[str, Any]:
-    """Evaluate a symbol for Short-Term Track: Capital flow signals (Hold 1–5 days)."""
+def build_short_track_item(
+    symbol: str,
+    hist: pd.DataFrame | None,
+    hist_error: str | None,
+    info: dict[str, Any],
+    now_date: str,
+) -> dict[str, Any]:
+    """Evaluate a symbol for Short-Term Track: Capital flow signals (Hold 1-5 days)."""
     try:
-        ticker = yf.Ticker(symbol)
-        hist = ticker.history(period="3mo", interval="1d", auto_adjust=True)
         if hist is None or hist.empty or len(hist) < 22:
+            reason = (
+                hist_error
+                if hist is None and hist_error
+                else "yfinance 歷史日線不足 22 個交易日，無法計算資金流指標"
+            )
             return {
                 "symbol": symbol,
-                "companyName": None,
+                "companyName": info.get("shortName") or info.get("longName"),
                 "status": "no_data",
-                "reason": "yfinance 歷史日線不足 22 個交易日，無法計算資金流指標",
+                "reason": reason,
                 "price": None,
                 "change1dPct": None,
                 "change5dPct": None,
@@ -599,7 +883,7 @@ def build_short_track_item(symbol: str, now_date: str) -> dict[str, Any]:
         rvol = safe_float(vol / avg_vol_20, 2) if vol is not None and avg_vol_20 and avg_vol_20 > 0 else None
         dollar_vol = safe_float(price * vol, 0) if price is not None and vol is not None else None
 
-        # Chaikin Money Flow (20-day)
+        # Chaikin Money Flow (20-day) — strategy rule unchanged
         hl_range = (df["High"] - df["Low"]).replace(0, np.nan)
         mfm = ((df["Close"] - df["Low"]) - (df["High"] - df["Close"])) / hl_range
         mfm = mfm.fillna(0.0)
@@ -608,7 +892,7 @@ def build_short_track_item(symbol: str, now_date: str) -> dict[str, Any]:
         cmf20 = safe_float(mfv.iloc[-20:].sum() / vol_sum_20, 4) if vol_sum_20 > 0 else None
         clv_latest = safe_float(mfm.iloc[-1], 3)
 
-        # OBV 5-day trend
+        # OBV 5-day trend — strategy rule unchanged
         direction = np.sign(df["Close"].diff().fillna(0.0))
         obv = (direction * df["Volume"]).cumsum()
         obv_diff_5d = float(obv.iloc[-1] - obv.iloc[-6])
@@ -619,12 +903,7 @@ def build_short_track_item(symbol: str, now_date: str) -> dict[str, Any]:
         else:
             obv_trend = "flat"
 
-        company_name = None
-        try:
-            info = ticker.info or {}
-            company_name = info.get("shortName") or info.get("longName")
-        except Exception:
-            company_name = None
+        company_name = info.get("shortName") or info.get("longName")
 
         signal_basis: list[str] = []
         if rvol is not None:
@@ -678,7 +957,7 @@ def build_short_track_item(symbol: str, now_date: str) -> dict[str, Any]:
             "symbol": symbol,
             "companyName": None,
             "status": "no_data",
-            "reason": f"yfinance 抓取失敗：{exc}",
+            "reason": f"短線軌計算失敗：{exc}",
             "price": None,
             "change1dPct": None,
             "change5dPct": None,
@@ -708,6 +987,7 @@ def summarize_source_status(ok_count: int, total_count: int, fallback_reason: st
 
 
 def main() -> None:
+    started_at = time.monotonic()
     now_utc = datetime.now(timezone.utc)
     now_taipei = now_utc.astimezone(TAIPEI_TZ)
     now_date = now_taipei.strftime("%Y-%m-%d")
@@ -716,6 +996,12 @@ def main() -> None:
     sec_user_agent = os.getenv("SEC_USER_AGENT", "").strip()
     long_tickers = parse_tickers("LONG_TRACK_TICKERS", DEFAULT_LONG_TICKERS)
     short_tickers = parse_tickers("SHORT_TRACK_TICKERS", DEFAULT_SHORT_TICKERS)
+    all_unique_tickers = dedupe_preserve_order(long_tickers + short_tickers)
+
+    print(
+        f"Starting fetch: long={len(long_tickers)}, short={len(short_tickers)}, "
+        f"unique={len(all_unique_tickers)}"
+    )
 
     # 1. FRED Macro
     macro_items = [
@@ -732,12 +1018,25 @@ def main() -> None:
     # 2. OCC Put/Call Ratio
     occ_pcr = fetch_occ_pcr(now_date)
 
-    # 3. SEC EDGAR CIK map
-    cik_map, sec_map_error = load_sec_cik_map(sec_user_agent)
+    # 3. Batch-download yfinance OHLCV once across all unique tickers
+    history_cache, history_errors = download_history_batches(all_unique_tickers)
 
-    # 4. Long-Term Track (Fundamental + 47-day SMA left-side pullback, hold >= 15 days)
+    # 4. Concurrent bounded fetch of yfinance Ticker.info once across all unique tickers
+    info_cache = fetch_info_concurrently(all_unique_tickers)
+
+    # 5. SEC EDGAR throttled client (Long-Term Track filings)
+    sec_client = SecEdgarClient(sec_user_agent)
+
+    # 6. Long-Term Track (Fundamental + 47-day SMA left-side pullback, hold >= 15 days)
     long_items = [
-        build_long_track_item(sym, cik_map, sec_user_agent, sec_map_error, now_date)
+        build_long_track_item(
+            symbol=sym,
+            hist=history_cache.get(sym),
+            hist_error=history_errors.get(sym),
+            info=info_cache.get(sym, {}),
+            sec_filing=sec_client.fetch_latest_filing(sym),
+            now_date=now_date,
+        )
         for sym in long_tickers
     ]
     long_ok = sum(1 for i in long_items if i["status"] == "ok")
@@ -747,11 +1046,20 @@ def main() -> None:
     sec_status, sec_reason = summarize_source_status(
         sec_ok,
         len(long_items),
-        sec_map_error or "SEC EDGAR 查無可用申報紀錄",
+        sec_client.map_error or "SEC EDGAR 查無可用申報紀錄",
     )
 
-    # 5. Short-Term Track (Capital flow signals, hold 1-5 days)
-    short_items = [build_short_track_item(sym, now_date) for sym in short_tickers]
+    # 7. Short-Term Track (Capital flow signals, hold 1-5 days)
+    short_items = [
+        build_short_track_item(
+            symbol=sym,
+            hist=history_cache.get(sym),
+            hist_error=history_errors.get(sym),
+            info=info_cache.get(sym, {}),
+            now_date=now_date,
+        )
+        for sym in short_tickers
+    ]
     short_ok = sum(1 for i in short_items if i["status"] == "ok")
     short_status, short_reason = summarize_source_status(short_ok, len(short_items), "yfinance 短線軌全數抓取失敗")
 
@@ -833,7 +1141,12 @@ def main() -> None:
     output_path = Path(__file__).resolve().parent.parent / "public" / "data" / "latest.json"
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {output_path} (pipelineStatus={pipeline_status})")
+    elapsed = time.monotonic() - started_at
+    print(
+        f"Wrote {output_path} in {elapsed:.1f}s "
+        f"(pipelineStatus={pipeline_status}, long={long_ok}/{len(long_items)}, "
+        f"short={short_ok}/{len(short_items)}, sec={sec_ok}/{len(long_items)})"
+    )
 
 
 if __name__ == "__main__":

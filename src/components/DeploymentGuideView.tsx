@@ -2,7 +2,8 @@ export function DeploymentGuideView() {
   const repoFiles = [
     { path: '.github/workflows/daily-data.yml', role: '每日台灣時間 06:00（UTC 22:00）執行 Python 抓取並更新 JSON，完成後觸發 Pages 部署' },
     { path: '.github/workflows/deploy-pages.yml', role: '建置靜態前端（base: /usstock-tracker/）並發布至 GitHub Pages' },
-    { path: 'scripts/fetch_usstock_data.py', role: '串接 FRED、yfinance、SEC EDGAR、OCC PCR，產出 public/data/latest.json' },
+    { path: 'scripts/fetch_usstock_data.py', role: '串接 FRED、yfinance（批次下載）、SEC EDGAR（節流）、OCC PCR，預設掃描長線 200 檔與短線 200 檔，產出 public/data/latest.json' },
+    { path: 'src/data/defaultTickers.ts', role: '與抓取腳本同步之預設股票池定義（長線軌 200 檔、短線軌 200 檔）' },
     { path: 'scripts/requirements.txt', role: 'Python 執行環境套件清單（yfinance, requests, pandas, numpy）' },
     { path: 'public/data/latest.json', role: '前端讀取的靜態 JSON 數據檔（初始為無數據狀態，絕無假資料）' },
     { path: 'firestore.rules', role: 'usstock_private/{userId}/notes 私密集合安全規則（合併至既有台股 Firebase 專案）' },
@@ -42,7 +43,7 @@ export function DeploymentGuideView() {
             於 GitHub 建立名為 <span className="font-mono-tabular font-semibold text-slate-900">usstock-tracker</span> 的 repository，並將本專案全部檔案推送至 <span className="font-mono-tabular">main</span> 分支。
           </li>
           <li>
-            前往 <span className="font-medium text-slate-900">Settings → Secrets and variables → Actions</span>，逐一填入下方所列的 Repository Secrets（必要時可於 Variables 自訂 <span className="font-mono-tabular">LONG_TRACK_TICKERS</span> 與 <span className="font-mono-tabular">SHORT_TRACK_TICKERS</span>）。
+            前往 <span className="font-medium text-slate-900">Settings → Secrets and variables → Actions</span>，逐一填入下方所列的 Repository Secrets（<span className="font-mono-tabular">LONG_TRACK_TICKERS</span> 與 <span className="font-mono-tabular">SHORT_TRACK_TICKERS</span> 留空時會自動使用內建的長線 200 檔與短線 200 檔預設池）。
           </li>
           <li>
             前往 <span className="font-medium text-slate-900">Settings → Pages</span>，將 Build and deployment Source 切換為 <span className="font-medium text-slate-900">GitHub Actions</span>。
