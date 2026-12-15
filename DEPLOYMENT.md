@@ -49,7 +49,7 @@ git push -u origin main
 1. 前往 repo 的 **Settings → Pages**。
 2. 在 **Build and deployment → Source** 選擇 **GitHub Actions**。
 3. 前往 **Actions** 頁籤，確認 `Deploy usstock-tracker to GitHub Pages` 與 `Daily US Stock Data Pipeline (06:00 TST)` 皆已啟用。
-4. 可於 **Actions → Daily US Stock Data Pipeline (06:00 TST) → Run workflow** 手動執行第一次抓取，完成後會自動更新 `public/data/latest.json` 並部署至：
+4. 可於 **Actions → Daily US Stock Data Pipeline (06:00 TST) → Run workflow** 手動執行抓取，完成後會自動更新 `public/data/latest.json` 與 `public/data/options-history.json`（短線池免費 Yahoo 選擇權鏈盤後快照，無需額外 API Key；依美股交易日累積，滿 21 交易日顯示參考 IV Rank、滿 252 交易日為完整一年）並部署至：
    `https://<你的GitHub帳號>.github.io/usstock-tracker/`
 
 ---

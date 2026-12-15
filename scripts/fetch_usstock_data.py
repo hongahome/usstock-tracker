@@ -30,6 +30,7 @@ import os
 import random
 import threading
 import time
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -39,6 +40,17 @@ import numpy as np
 import pandas as pd
 import requests
 import yfinance as yf
+
+from options_pipeline import (
+    OPTIONS_SOURCE_NAME,
+    OPTIONS_SOURCE_URL,
+    build_aggregate_options_metrics,
+    build_options_summary,
+    compute_symbol_iv_rank,
+    fetch_short_track_options,
+    load_options_history,
+    upsert_options_snapshot,
+)
 
 TAIPEI_TZ = timezone(timedelta(hours=8))
 
@@ -1053,8 +1065,19 @@ def main() -> None:
         macro_items[0]["reason"] if macro_items else "FRED 無項目",
     )
 
-    # 2. OCC Put/Call Ratio
-    occ_pcr = fetch_occ_pcr(now_date)
+    # 2. OCC Put/Call Ratio (retained honestly for audit only; OCC consistently returns HTTP 406)
+    occ_pcr = {
+        "status": "no_data",
+        "reason": "OCC 端點長期回傳 HTTP 406（官方防爬限制），已改以免費 Yahoo 選擇權鏈（yfinance option_chain）盤後累積取代",
+        "source": "OCC (Options Clearing Corporation)",
+        "tradeDate": None,
+        "updatedAt": None,
+        "equityPutCallRatio": None,
+        "indexPutCallRatio": None,
+        "totalPutCallRatio": None,
+        "totalCallsVolume": None,
+        "totalPutsVolume": None,
+    }
 
     # 3. Batch-download yfinance OHLCV once across all unique tickers
     history_cache, history_errors = download_history_batches(all_unique_tickers)
@@ -1101,11 +1124,102 @@ def main() -> None:
     short_ok = sum(1 for i in short_items if i["status"] == "ok")
     short_status, short_reason = summarize_source_status(short_ok, len(short_items), "yfinance 短線軌全數抓取失敗")
 
+    # 8. Free Yahoo Options Chain for Short-Term Track (display-only, never alters signalVerdict)
+    trade_date_counts = Counter(
+        item["priceDate"] for item in short_items if item.get("status") == "ok" and item.get("priceDate")
+    )
+    us_trade_date = trade_date_counts.most_common(1)[0][0] if trade_date_counts else None
+    short_spot_prices = {item["symbol"]: item.get("price") for item in short_items}
+
+    options_items_map, options_coverage = fetch_short_track_options(
+        symbols=short_tickers,
+        spot_prices=short_spot_prices,
+        trade_date=us_trade_date,
+    )
+    options_aggregate = build_aggregate_options_metrics(options_items_map)
+
+    generated_at_utc = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+    generated_at_taipei = now_taipei.strftime("%Y-%m-%d %H:%M:%S UTC+8")
+
+    data_dir = Path(__file__).resolve().parent.parent / "public" / "data"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    history_path = data_dir / "options-history.json"
+
+    loaded_history, history_error = load_options_history(history_path)
+    updated_history: dict[str, Any] | None = None
+    if loaded_history is not None and history_error is None:
+        if us_trade_date:
+            updated_history = upsert_options_snapshot(
+                history=loaded_history,
+                snapshot_date=us_trade_date,
+                generated_at_utc=generated_at_utc,
+                generated_at_taipei=generated_at_taipei,
+                coverage=options_coverage,
+                aggregate=options_aggregate,
+                items=options_items_map,
+            )
+            history_path.write_text(
+                json.dumps(updated_history, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
+        else:
+            updated_history = loaded_history
+    else:
+        print(f"WARNING: {history_error}")
+
+    snapshots_for_rank = (updated_history or {}).get("snapshots", [])
+
+    # Attach display-only options + IV Rank onto each short-track item (does NOT alter signalVerdict)
+    for item in short_items:
+        sym = item["symbol"]
+        opt = options_items_map.get(sym)
+        if opt is None:
+            continue
+        iv_rank_info = compute_symbol_iv_rank(
+            symbol=sym,
+            current_iv_pct=opt.get("approxIvPct"),
+            snapshots=snapshots_for_rank,
+        )
+        item["options"] = {
+            "status": opt["status"],
+            "reason": opt["reason"],
+            "expirationDate": opt["expirationDate"],
+            "callVolume": opt["callVolume"],
+            "putVolume": opt["putVolume"],
+            "putCallVolumeRatio": opt["putCallVolumeRatio"],
+            "callOpenInterest": opt["callOpenInterest"],
+            "putOpenInterest": opt["putOpenInterest"],
+            "putCallOiRatio": opt["putCallOiRatio"],
+            "approxIvPct": opt["approxIvPct"],
+            "approxIvNote": opt["approxIvNote"],
+            "callWall": opt["callWall"],
+            "putWall": opt["putWall"],
+            "ivRank": iv_rank_info["ivRank"],
+            "ivRankStatus": iv_rank_info["ivRankStatus"],
+            "ivHistoryDays": iv_rank_info["ivHistoryDays"],
+            "daysToReference": iv_rank_info["daysToReference"],
+            "daysToFullYear": iv_rank_info["daysToFullYear"],
+            "ivLowPct": iv_rank_info["ivLowPct"],
+            "ivHighPct": iv_rank_info["ivHighPct"],
+            "source": OPTIONS_SOURCE_NAME,
+            "snapshotDate": us_trade_date,
+        }
+
+    options_summary = build_options_summary(
+        history=updated_history,
+        history_error=history_error,
+        latest_coverage=options_coverage,
+        latest_aggregate=options_aggregate,
+        latest_trade_date=us_trade_date,
+        now_date=now_date,
+    )
+
     yf_ok = long_ok + short_ok
     yf_total = len(long_items) + len(short_items)
     yf_status, yf_reason = summarize_source_status(yf_ok, yf_total, "yfinance 連線失敗")
 
-    source_statuses = [fred_status, yf_status, sec_status, occ_pcr["status"]]
+    # Active sources determine pipelineStatus (deprecated OCC 406 does not degrade site status)
+    source_statuses = [fred_status, yf_status, sec_status, options_summary["status"]]
     if all(s == "ok" for s in source_statuses):
         pipeline_status = "ready"
         pipeline_note = "四大數據來源已完成每日更新。"
@@ -1118,8 +1232,8 @@ def main() -> None:
 
     payload = {
         "schemaVersion": "1.0.0",
-        "generatedAtUtc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "generatedAtTaipei": now_taipei.strftime("%Y-%m-%d %H:%M:%S UTC+8"),
+        "generatedAtUtc": generated_at_utc,
+        "generatedAtTaipei": generated_at_taipei,
         "pipelineStatus": pipeline_status,
         "pipelineNote": pipeline_note,
         "sources": {
@@ -1144,8 +1258,15 @@ def main() -> None:
                 "reason": sec_reason,
                 "url": "https://www.sec.gov/edgar/",
             },
+            "yahooOptions": {
+                "name": OPTIONS_SOURCE_NAME,
+                "status": options_summary["status"],
+                "updatedAt": options_summary["updatedAt"],
+                "reason": options_summary["reason"],
+                "url": OPTIONS_SOURCE_URL,
+            },
             "occPcr": {
-                "name": "OCC (Options Clearing Corporation)",
+                "name": "OCC (Options Clearing Corporation，已停用備註)",
                 "status": occ_pcr["status"],
                 "updatedAt": occ_pcr["updatedAt"],
                 "reason": occ_pcr["reason"],
@@ -1154,6 +1275,7 @@ def main() -> None:
         },
         "macro": macro_items,
         "occPcr": occ_pcr,
+        "optionsSummary": options_summary,
         "longTrack": {
             "trackId": "long_term",
             "trackName": "長線軌：基本面篩選 × 47 日線左側布局",
@@ -1176,14 +1298,15 @@ def main() -> None:
         },
     }
 
-    output_path = Path(__file__).resolve().parent.parent / "public" / "data" / "latest.json"
-    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path = data_dir / "latest.json"
     output_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     elapsed = time.monotonic() - started_at
     print(
         f"Wrote {output_path} in {elapsed:.1f}s "
         f"(pipelineStatus={pipeline_status}, long={long_ok}/{len(long_items)}, "
-        f"short={short_ok}/{len(short_items)}, sec={sec_ok}/{len(long_items)})"
+        f"short={short_ok}/{len(short_items)}, sec={sec_ok}/{len(long_items)}, "
+        f"options={options_coverage['succeeded']}/{options_coverage['attempted']} "
+        f"in {options_coverage['elapsedSeconds']}s, accDays={options_summary['accumulatedDays']})"
     )
 
 

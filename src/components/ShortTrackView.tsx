@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpDown, ChevronDown, ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import { DEFAULT_SHORT_TRACK_TICKERS } from '../data/defaultTickers';
-import type { MarketDataPayload, ShortTrackItem } from '../types/market';
+import type { MarketDataPayload, OptionsSummary, ShortTrackItem } from '../types/market';
 import {
   fmtCompactInt,
   fmtCompactUsd,
@@ -12,10 +12,11 @@ import {
   statusLabel,
   statusTextClass,
 } from '../utils/format';
+import { formatIvRankDisplay, formatWallDisplay } from '../utils/optionsMetrics';
 
 interface ShortTrackViewProps {
   track: MarketDataPayload['shortTrack'];
-  occPcr: MarketDataPayload['occPcr'];
+  optionsSummary: OptionsSummary;
 }
 
 type ShortFilter = 'all' | 'inflow_signal' | 'neutral' | 'outflow_warning' | 'no_data';
@@ -64,7 +65,7 @@ function obvLabel(trend: ShortTrackItem['obvTrend5d']): string {
   return '無數據';
 }
 
-export function ShortTrackView({ track, occPcr }: ShortTrackViewProps) {
+export function ShortTrackView({ track, optionsSummary }: ShortTrackViewProps) {
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<ShortFilter>('all');
   const [sortBy, setSortBy] = useState<ShortSortKey>('verdict');
@@ -149,40 +150,122 @@ export function ShortTrackView({ track, occPcr }: ShortTrackViewProps) {
     { key: 'no_data', label: '無數據', count: counts.no_data },
   ];
 
-  const renderExpandedDetail = (item: ShortTrackItem) => (
-    <div className="border-t border-slate-100 bg-slate-50/70 px-4 py-4 md:px-6 space-y-3 text-xs">
-      {item.status === 'no_data' && item.reason && (
-        <div className="text-rose-700">無數據原因：{item.reason}</div>
-      )}
+  const renderExpandedDetail = (item: ShortTrackItem) => {
+    const opt = item.options;
+    const ivRankDisplay = formatIvRankDisplay(opt);
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div className="space-y-1.5">
-          <div className="font-semibold text-slate-900">短線資金流訊號依據（持有 1–5 日）</div>
-          <ul className="list-disc pl-4 space-y-0.5 text-slate-700">
-            {item.signalBasis.length > 0 ? (
-              item.signalBasis.map((b) => <li key={b}>{b}</li>)
-            ) : (
-              <li>無資金流訊號數據</li>
-            )}
-          </ul>
-        </div>
+    return (
+      <div className="border-t border-slate-100 bg-slate-50/70 px-4 py-4 md:px-6 space-y-4 text-xs">
+        {item.status === 'no_data' && item.reason && (
+          <div className="text-rose-700">無數據原因：{item.reason}</div>
+        )}
 
-        <div className="space-y-1.5">
-          <div className="font-semibold text-slate-900">成交量能明細（來源：{item.source}）</div>
-          <div className="grid grid-cols-2 gap-y-1 font-mono-tabular text-slate-700">
-            <span className="text-slate-500">當日成交股數</span>
-            <span>{fmtCompactInt(item.volume)}</span>
-            <span className="text-slate-500">20日均量</span>
-            <span>{fmtCompactInt(item.avgVolume20d)}</span>
-            <span className="text-slate-500">當日成交金額</span>
-            <span>{fmtCompactUsd(item.dollarVolumeUsd)}</span>
-            <span className="text-slate-500">當日收盤位階 (CLV)</span>
-            <span>{item.closeLocationValue !== null ? item.closeLocationValue.toFixed(2) : '無數據'}</span>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="space-y-1.5">
+            <div className="font-semibold text-slate-900">短線資金流訊號依據（持有 1–5 日）</div>
+            <ul className="list-disc pl-4 space-y-0.5 text-slate-700">
+              {item.signalBasis.length > 0 ? (
+                item.signalBasis.map((b) => <li key={b}>{b}</li>)
+              ) : (
+                <li>無資金流訊號數據</li>
+              )}
+            </ul>
+          </div>
+
+          <div className="space-y-1.5">
+            <div className="font-semibold text-slate-900">成交量能明細（來源：{item.source}）</div>
+            <div className="grid grid-cols-2 gap-y-1 font-mono-tabular text-slate-700">
+              <span className="text-slate-500">當日成交股數</span>
+              <span>{fmtCompactInt(item.volume)}</span>
+              <span className="text-slate-500">20日均量</span>
+              <span>{fmtCompactInt(item.avgVolume20d)}</span>
+              <span className="text-slate-500">當日成交金額</span>
+              <span>{fmtCompactUsd(item.dollarVolumeUsd)}</span>
+              <span className="text-slate-500">當日收盤位階 (CLV)</span>
+              <span>{item.closeLocationValue !== null ? item.closeLocationValue.toFixed(2) : '無數據'}</span>
+            </div>
           </div>
         </div>
+
+        {/* Display-only Yahoo Options Chain Snapshot */}
+        <div className="border-t border-slate-200/80 pt-3 space-y-2">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div className="font-semibold text-slate-900">
+              Yahoo 選擇權鏈盤後快照（僅供顯示參考 · 不進入短線訊號評分）
+            </div>
+            <div className="font-mono-tabular text-[11px] text-slate-500">
+              {opt?.status === 'ok'
+                ? `最近到期日 ${fmtDate(opt.expirationDate)} · 快照交易日 ${fmtDate(opt.snapshotDate)}`
+                : `全池累積 ${optionsSummary.accumulatedDays} 個美股交易日`}
+            </div>
+          </div>
+
+          {!opt || opt.status !== 'ok' ? (
+            <div className="text-slate-600">
+              無數據：
+              {opt?.reason ??
+                '本份 latest.json 尚未包含此標的之 Yahoo 選擇權鏈快照（待每日盤後排程執行後自動更新）'}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-x-8 gap-y-1.5 md:grid-cols-2 font-mono-tabular text-slate-700">
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="text-slate-500 font-sans">Put / Call 成交量 · 量比</span>
+                <span className="text-right">
+                  P {fmtCompactInt(opt.putVolume)} / C {fmtCompactInt(opt.callVolume)} ·{' '}
+                  <strong className="text-slate-900">
+                    {opt.putCallVolumeRatio !== null ? fmtNumber(opt.putCallVolumeRatio, 3) : '無數據'}
+                  </strong>
+                </span>
+              </div>
+
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="text-slate-500 font-sans">Put / Call 未平倉 (OI) · OI 比</span>
+                <span className="text-right">
+                  P {fmtCompactInt(opt.putOpenInterest)} / C {fmtCompactInt(opt.callOpenInterest)} ·{' '}
+                  <strong className="text-slate-900">
+                    {opt.putCallOiRatio !== null ? fmtNumber(opt.putCallOiRatio, 3) : '無數據'}
+                  </strong>
+                </span>
+              </div>
+
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="text-slate-500 font-sans">概略 ATM IV（非官方 IV）</span>
+                <span className="text-right">
+                  <strong className="text-slate-900">
+                    {opt.approxIvPct !== null ? `${fmtNumber(opt.approxIvPct, 2)}%` : '無數據'}
+                  </strong>
+                  {opt.approxIvNote && (
+                    <span className="ml-1.5 font-sans text-[11px] text-slate-500">
+                      ({opt.approxIvNote})
+                    </span>
+                  )}
+                </span>
+              </div>
+
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="text-slate-500 font-sans">IV Rank（21日參考 / 252日一年）</span>
+                <span className={`text-right ${ivRankDisplay.toneClass}`}>{ivRankDisplay.text}</span>
+              </div>
+
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="text-slate-500 font-sans">Call Wall（最大 OI 履約價）</span>
+                <span className="text-right text-slate-900">{formatWallDisplay(opt.callWall)}</span>
+              </div>
+
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="text-slate-500 font-sans">Put Wall（最大 OI 履約價）</span>
+                <span className="text-right text-slate-900">{formatWallDisplay(opt.putWall)}</span>
+              </div>
+
+              <div className="md:col-span-2 pt-1 font-sans text-[11px] text-slate-500">
+                IV Rank 說明：{ivRankDisplay.detail}
+              </div>
+            </div>
+          )}
+        </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   return (
     <div className="space-y-6">
@@ -206,29 +289,84 @@ export function ShortTrackView({ track, occPcr }: ShortTrackViewProps) {
 
         <p className="text-sm leading-relaxed text-slate-700">{track.signalDefinition}</p>
 
-        {/* Short-term OCC PCR Context Bar */}
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-slate-100 pt-3 text-xs text-slate-600">
-          <span>
-            OCC 總 Put/Call Ratio：
-            <strong className="ml-1 font-mono-tabular text-slate-900">
-              {occPcr.status === 'ok' && occPcr.totalPutCallRatio !== null
-                ? fmtNumber(occPcr.totalPutCallRatio, 3)
-                : '無數據'}
-            </strong>
-          </span>
-          <span>
-            OCC Equity PCR：
-            <strong className="ml-1 font-mono-tabular text-slate-900">
-              {occPcr.status === 'ok' && occPcr.equityPutCallRatio !== null
-                ? fmtNumber(occPcr.equityPutCallRatio, 3)
-                : '無數據'}
-            </strong>
-          </span>
-          <span>
-            來源：{occPcr.source} · 更新日期：{fmtDate(occPcr.tradeDate)}
-          </span>
-          {occPcr.status !== 'ok' && occPcr.reason && (
-            <span className="text-rose-700">OCC 無數據原因：{occPcr.reason}</span>
+        {/* Short-term Yahoo Options Chain Post-Market Accumulation Context Bar */}
+        <div className="border-t border-slate-100 pt-3 space-y-1.5 text-xs text-slate-600">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5">
+            <span>
+              Yahoo 選擇權累積：
+              <strong className="ml-1 font-mono-tabular text-slate-900">
+                {optionsSummary.accumulatedDays} 美股交易日
+              </strong>
+              <span className="ml-1.5 font-mono-tabular text-slate-500">
+                （首日 {fmtDate(optionsSummary.firstSnapshotDate)} · 最新 {fmtDate(optionsSummary.latestSnapshotDate)}）
+              </span>
+            </span>
+            <span>
+              IV Rank 進度：
+              <strong
+                className={`ml-1 font-mono-tabular ${
+                  optionsSummary.accumulatedDays >= optionsSummary.fullYearDays
+                    ? 'text-emerald-700'
+                    : optionsSummary.accumulatedDays >= optionsSummary.referenceMinDays
+                      ? 'text-sky-900'
+                      : 'text-amber-800'
+                }`}
+              >
+                {optionsSummary.accumulatedDays >= optionsSummary.fullYearDays
+                  ? '已滿 252 日（完整一年）'
+                  : optionsSummary.accumulatedDays >= optionsSummary.referenceMinDays
+                    ? `參考值階段（距 252 日還差 ${optionsSummary.daysToFullYear} 日）`
+                    : `累積中（未滿 21 日不顯示數值 · 距 21 日還差 ${optionsSummary.daysToReference} 日 · 距 252 日還差 ${optionsSummary.daysToFullYear} 日）`}
+              </strong>
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5">
+            <span>
+              短線池 P/C 量比：
+              <strong className="ml-1 font-mono-tabular text-slate-900">
+                {optionsSummary.aggregate.putCallVolumeRatio !== null
+                  ? fmtNumber(optionsSummary.aggregate.putCallVolumeRatio, 3)
+                  : '無數據'}
+              </strong>
+            </span>
+            <span>
+              短線池 P/C OI 比：
+              <strong className="ml-1 font-mono-tabular text-slate-900">
+                {optionsSummary.aggregate.putCallOiRatio !== null
+                  ? fmtNumber(optionsSummary.aggregate.putCallOiRatio, 3)
+                  : '無數據'}
+              </strong>
+            </span>
+            <span>
+              中位概略 ATM IV（非官方）：
+              <strong className="ml-1 font-mono-tabular text-slate-900">
+                {optionsSummary.aggregate.medianApproxIvPct !== null
+                  ? `${fmtNumber(optionsSummary.aggregate.medianApproxIvPct, 2)}%`
+                  : '無數據'}
+              </strong>
+            </span>
+            <span>
+              快照覆蓋：
+              <strong className="ml-1 font-mono-tabular text-slate-900">
+                {optionsSummary.coverage.attempted > 0
+                  ? `${optionsSummary.coverage.succeeded}/${optionsSummary.coverage.attempted}`
+                  : '尚無快照'}
+              </strong>
+              {optionsSummary.coverage.elapsedSeconds !== null && (
+                <span className="ml-1 font-mono-tabular text-slate-500">
+                  （耗時 {fmtNumber(optionsSummary.coverage.elapsedSeconds, 1)}s）
+                </span>
+              )}
+            </span>
+          </div>
+
+          <div className="text-[11px] text-slate-500">
+            展開任一標的列即可查看最近到期日（&gt;= 美股交易日）之 Put/Call 量與 OI、概略 ATM IV、IV Rank 與 Call/Put Wall（僅顯示參考，不影響短線資金流評分；原 OCC 端點因 HTTP 406 已停用）。
+          </div>
+
+          {optionsSummary.historyError && (
+            <div className="text-rose-700">選擇權歷史檔警示：{optionsSummary.historyError}</div>
           )}
         </div>
       </section>

@@ -3,16 +3,18 @@ import {
   DEFAULT_LONG_TRACK_TICKERS,
   DEFAULT_SHORT_TRACK_TICKERS,
 } from '../data/defaultTickers';
-import type { MarketDataPayload } from '../types/market';
+import type { MarketDataPayload, OptionsSummary } from '../types/market';
 import { fmtDate, fmtNumber, statusLabel, statusTextClass } from '../utils/format';
 import { summarizeLongTrack } from '../utils/longTrackStatus';
+import { resolveYahooOptionsSource } from '../utils/optionsMetrics';
 
 interface OverviewViewProps {
   data: MarketDataPayload;
+  optionsSummary: OptionsSummary;
   onNavigate: (view: 'long' | 'short' | 'macro' | 'private' | 'deploy') => void;
 }
 
-export function OverviewView({ data, onNavigate }: OverviewViewProps) {
+export function OverviewView({ data, optionsSummary, onNavigate }: OverviewViewProps) {
   const longSummary = summarizeLongTrack(data.longTrack.items);
 
   const shortInflow = data.shortTrack.items.filter((i) => i.signalVerdict === 'inflow_signal').length;
@@ -23,10 +25,13 @@ export function OverviewView({ data, onNavigate }: OverviewViewProps) {
   const dgs10Metric = data.macro.find((m) => m.seriesId === 'DGS10');
   const spreadMetric = data.macro.find((m) => m.seriesId === 'T10Y2Y');
 
+  const yahooOptionsSource = resolveYahooOptionsSource(data, optionsSummary);
+
   const sourceList = [
     data.sources.fred,
     data.sources.yfinance,
     data.sources.secEdgar,
+    yahooOptionsSource,
     data.sources.occPcr,
   ];
 
@@ -64,9 +69,9 @@ export function OverviewView({ data, onNavigate }: OverviewViewProps) {
       <section className="space-y-3">
         <div className="flex items-baseline justify-between gap-4 border-b border-slate-200 pb-2">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">總經波動與選擇權籌碼摘要</h2>
+            <h2 className="text-base font-semibold text-slate-900">總經波動與選擇權盤後摘要</h2>
             <p className="text-xs text-slate-500">
-              資料來源：FRED 與 OCC PCR · 僅顯示實際抓取之數值，無數據則如實標註原因
+              資料來源：FRED 與 Yahoo 選擇權鏈（免費盤後累積）· 僅顯示實際抓取之數值，無數據則如實標註原因
             </p>
           </div>
           <button
@@ -127,20 +132,30 @@ export function OverviewView({ data, onNavigate }: OverviewViewProps) {
             </div>
           </div>
 
-          {/* OCC Put/Call Ratio */}
+          {/* Yahoo Options Chain Post-Market Accumulation */}
           <div className="bg-white p-5 space-y-2">
-            <div className="text-xs font-medium text-slate-500">OCC 總 Put/Call Ratio</div>
+            <div className="text-xs font-medium text-slate-500">短線選擇權盤後累積（Yahoo）</div>
             <div className="font-mono-tabular text-2xl font-semibold text-slate-900">
-              {data.occPcr.status === 'ok' && data.occPcr.totalPutCallRatio !== null
-                ? fmtNumber(data.occPcr.totalPutCallRatio, 3)
-                : '無數據'}
+              {optionsSummary.aggregate.putCallVolumeRatio !== null
+                ? `P/C ${fmtNumber(optionsSummary.aggregate.putCallVolumeRatio, 3)}`
+                : optionsSummary.accumulatedDays > 0
+                  ? `${optionsSummary.accumulatedDays} 交易日`
+                  : '0 日累積中'}
             </div>
             <div className="text-xs text-slate-500 space-y-0.5">
-              <div>
-                來源：OCC PCR · 更新：{fmtDate(data.occPcr.tradeDate)}
+              <div className="font-mono-tabular">
+                已累積 {optionsSummary.accumulatedDays} 美股交易日 · 距 21 日參考還差 {optionsSummary.daysToReference} 日 · 距 252 日還差 {optionsSummary.daysToFullYear} 日
               </div>
-              {data.occPcr.status !== 'ok' && data.occPcr.reason && (
-                <div className="text-rose-700">原因：{data.occPcr.reason}</div>
+              <div>
+                來源：Yahoo 選擇權鏈 · 最新快照：{fmtDate(optionsSummary.latestSnapshotDate)}
+              </div>
+              {optionsSummary.accumulatedDays < optionsSummary.referenceMinDays && (
+                <div className="text-amber-800">
+                  IV Rank 累積滿 {optionsSummary.referenceMinDays} 日前不顯示數值（原 OCC 端點 HTTP 406 已停用）
+                </div>
+              )}
+              {optionsSummary.historyError && (
+                <div className="text-rose-700">歷史檔警示：{optionsSummary.historyError}</div>
               )}
             </div>
           </div>
@@ -285,7 +300,7 @@ export function OverviewView({ data, onNavigate }: OverviewViewProps) {
 
               <div className="text-xs text-slate-500 space-y-1">
                 <div>
-                  資料來源：yfinance（價量/CMF/OBV）· OCC PCR（選擇權情緒）· 更新日期：{fmtDate(data.shortTrack.updatedAt)}
+                  資料來源：yfinance（價量/CMF/OBV）· Yahoo 選擇權鏈（盤後快照，僅顯示不進訊號）· 更新日期：{fmtDate(data.shortTrack.updatedAt)}
                 </div>
                 {data.shortTrack.reason && (
                   <div className="text-rose-700">說明：{data.shortTrack.reason}</div>
@@ -307,11 +322,11 @@ export function OverviewView({ data, onNavigate }: OverviewViewProps) {
         </div>
       </section>
 
-      {/* Four Data Sources Audit Table */}
+      {/* Data Sources Audit Table */}
       <section className="space-y-3">
         <div className="border-b border-slate-200 pb-2">
-          <h2 className="text-base font-semibold text-slate-900">四大外部數據來源狀態查核</h2>
-          <p className="text-xs text-slate-500">每項來源皆標示實際更新日期；無法抓取時顯示「無數據」與原因。</p>
+          <h2 className="text-base font-semibold text-slate-900">外部數據來源狀態查核</h2>
+          <p className="text-xs text-slate-500">每項來源皆標示實際更新日期；無法抓取時顯示「無數據」與原因（原 OCC HTTP 406 僅保留查核紀錄，不拖累整體狀態）。</p>
         </div>
 
         <div className="overflow-x-auto border border-slate-200">

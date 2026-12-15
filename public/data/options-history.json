@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0",
+  "source": "Yahoo Finance (yfinance option_chain)",
+  "approxIvMethod": "最近到期日（>= 美股交易日）中，最接近現價（偏離 <= 15%）之 ATM Call 與 Put impliedVolatility 平均（過濾 IV < 0.5% 或 > 500% 之異常值）；此為概略值，非官方 IV。",
+  "wallTieBreakRule": "同一到期日最大未平倉量（OI > 0）→ 成交量較高 → 履約價距離現價較近 → Call 取較高履約價 / Put 取較低履約價。",
+  "ivRankThresholds": {
+    "referenceMinDays": 21,
+    "fullYearDays": 252,
+    "countingBasis": "以有成功選擇權快照之美股交易日計（非台北產出日）；同一交易日或週末重跑採 upsert 覆蓋，不重複計天。"
+  },
+  "updatedAtUtc": null,
+  "updatedAtTaipei": null,
+  "snapshotDates": [],
+  "snapshots": []
+}

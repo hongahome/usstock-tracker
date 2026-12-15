@@ -11,8 +11,9 @@ import { MacroSourcesView } from './components/MacroSourcesView';
 import { OverviewView } from './components/OverviewView';
 import { PrivateNotesView } from './components/PrivateNotesView';
 import { ShortTrackView } from './components/ShortTrackView';
-import type { MarketDataPayload } from './types/market';
+import type { MarketDataPayload, OptionsHistoryFile } from './types/market';
 import { fmtDate } from './utils/format';
+import { isValidOptionsHistoryFile, resolveOptionsSummary } from './utils/optionsMetrics';
 
 type NavKey = 'overview' | 'long' | 'short' | 'macro' | 'private' | 'deploy';
 
@@ -20,7 +21,7 @@ const NAV_ITEMS: { key: NavKey; label: string; sub: string }[] = [
   { key: 'overview', label: '雙軌總覽', sub: '策略分離摘要' },
   { key: 'long', label: '長線軌 · 47日線左側', sub: '基本面 · 持有 ≥ 15 日' },
   { key: 'short', label: '短線軌 · 資金流訊號', sub: '量能資金 · 持有 1–5 日' },
-  { key: 'macro', label: '總經與數據來源', sub: 'FRED · SEC · OCC' },
+  { key: 'macro', label: '總經與數據來源', sub: 'FRED · SEC · Yahoo 選擇權' },
   { key: 'private', label: '私密筆記集合', sub: 'Firebase 私有空間' },
   { key: 'deploy', label: '上架與排程清單', sub: 'Pages · 06:00 Actions' },
 ];
@@ -112,6 +113,8 @@ export default function App() {
   const [activeNav, setActiveNav] = useState<NavKey>('overview');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [data, setData] = useState<MarketDataPayload | null>(null);
+  const [optionsHistory, setOptionsHistory] = useState<OptionsHistoryFile | null>(null);
+  const [optionsHistoryError, setOptionsHistoryError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadNotice, setLoadNotice] = useState<string | null>(null);
   const [dataOrigin, setDataOrigin] = useState<'remote' | 'local_file'>('remote');
@@ -120,13 +123,49 @@ export default function App() {
   const loadRemoteData = useCallback(async () => {
     setLoading(true);
     setLoadNotice(null);
+    setOptionsHistoryError(null);
+    const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+      ? import.meta.env.BASE_URL
+      : `${import.meta.env.BASE_URL}/`;
+    const cacheBust = Date.now();
+
+    const historyPromise = fetch(`${baseUrl}data/options-history.json?t=${cacheBust}`, {
+      cache: 'no-store',
+    })
+      .then(async (resp) => {
+        if (resp.status === 404) {
+          return { history: null as OptionsHistoryFile | null, error: null as string | null };
+        }
+        if (!resp.ok) {
+          return {
+            history: null as OptionsHistoryFile | null,
+            error: `讀取 data/options-history.json 失敗（HTTP ${resp.status}）`,
+          };
+        }
+        const parsed: unknown = await resp.json();
+        if (!isValidOptionsHistoryFile(parsed)) {
+          return {
+            history: null as OptionsHistoryFile | null,
+            error: 'data/options-history.json 結構不符預期，已改以無歷史狀態顯示',
+          };
+        }
+        return { history: parsed, error: null as string | null };
+      })
+      .catch(() => ({
+        history: null as OptionsHistoryFile | null,
+        error: null as string | null,
+      }));
+
     try {
-      const baseUrl = import.meta.env.BASE_URL.endsWith('/')
-        ? import.meta.env.BASE_URL
-        : `${import.meta.env.BASE_URL}/`;
-      const resp = await fetch(`${baseUrl}data/latest.json?t=${Date.now()}`, {
-        cache: 'no-store',
-      });
+      const [resp, historyRes] = await Promise.all([
+        fetch(`${baseUrl}data/latest.json?t=${cacheBust}`, {
+          cache: 'no-store',
+        }),
+        historyPromise,
+      ]);
+      setOptionsHistory(historyRes.history);
+      setOptionsHistoryError(historyRes.error);
+
       if (!resp.ok) {
         throw new Error(`HTTP ${resp.status}`);
       }
@@ -176,6 +215,11 @@ export default function App() {
 
   const currentNavItem = NAV_ITEMS.find((n) => n.key === activeNav) ?? NAV_ITEMS[0];
   const resolvedData = data ?? FALLBACK_EMPTY_PAYLOAD;
+  const resolvedOptionsSummary = resolveOptionsSummary(
+    resolvedData,
+    optionsHistory,
+    optionsHistoryError,
+  );
 
   return (
     <div className="min-h-screen bg-white text-slate-900 flex flex-col lg:flex-row">
@@ -345,13 +389,22 @@ export default function App() {
           ) : (
             <>
               {activeNav === 'overview' && (
-                <OverviewView data={resolvedData} onNavigate={setActiveNav} />
+                <OverviewView
+                  data={resolvedData}
+                  optionsSummary={resolvedOptionsSummary}
+                  onNavigate={setActiveNav}
+                />
               )}
               {activeNav === 'long' && <LongTrackView track={resolvedData.longTrack} />}
               {activeNav === 'short' && (
-                <ShortTrackView track={resolvedData.shortTrack} occPcr={resolvedData.occPcr} />
+                <ShortTrackView
+                  track={resolvedData.shortTrack}
+                  optionsSummary={resolvedOptionsSummary}
+                />
               )}
-              {activeNav === 'macro' && <MacroSourcesView data={resolvedData} />}
+              {activeNav === 'macro' && (
+                <MacroSourcesView data={resolvedData} optionsSummary={resolvedOptionsSummary} />
+              )}
               {activeNav === 'private' && <PrivateNotesView />}
               {activeNav === 'deploy' && <DeploymentGuideView />}
             </>

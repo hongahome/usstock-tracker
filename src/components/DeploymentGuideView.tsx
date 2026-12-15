@@ -1,11 +1,13 @@
 export function DeploymentGuideView() {
   const repoFiles = [
-    { path: '.github/workflows/daily-data.yml', role: '每日台灣時間 06:00（UTC 22:00）執行 Python 抓取並更新 JSON，完成後觸發 Pages 部署' },
-    { path: '.github/workflows/deploy-pages.yml', role: '建置靜態前端（base: /usstock-tracker/）並發布至 GitHub Pages' },
-    { path: 'scripts/fetch_usstock_data.py', role: '串接 FRED、yfinance（批次下載）、SEC EDGAR（節流）、OCC PCR，預設掃描長線 200 檔與短線 200 檔，產出 public/data/latest.json' },
+    { path: '.github/workflows/daily-data.yml', role: '每日台灣時間 06:00（UTC 22:00）執行 Python 抓取並更新 latest.json 與 options-history.json，完成後觸發 Pages 部署' },
+    { path: '.github/workflows/deploy-pages.yml', role: '建置靜態前端（base: /usstock-tracker/，checkout ref: main）並發布至 GitHub Pages' },
+    { path: 'scripts/fetch_usstock_data.py', role: '串接 FRED、yfinance（批次下載）、SEC EDGAR（節流）與免費 Yahoo 選擇權鏈，預設掃描長線 200 檔與短線 200 檔，產出 public/data/latest.json' },
+    { path: 'scripts/options_pipeline.py', role: '免費 Yahoo 選擇權鏈（yfinance option_chain）盤後抓取、Call/Put Wall、概略 ATM IV、歷史快照 upsert 與 IV Rank（21日參考 / 252日一年）計算模組（無需付費金鑰）' },
     { path: 'src/data/defaultTickers.ts', role: '與抓取腳本同步之預設股票池定義（長線軌 200 檔、短線軌 200 檔）' },
     { path: 'scripts/requirements.txt', role: 'Python 執行環境套件清單（yfinance, requests, pandas, numpy）' },
-    { path: 'public/data/latest.json', role: '前端讀取的靜態 JSON 數據檔（初始為無數據狀態，絕無假資料）' },
+    { path: 'public/data/latest.json', role: '前端讀取的每日最新靜態 JSON 數據檔（不編造假資料）' },
+    { path: 'public/data/options-history.json', role: '短線軌選擇權每日盤後快照歷史檔（依美股交易日 upsert 累積，供 IV Rank 計算；損壞時不自動覆寫）' },
     { path: 'firestore.rules', role: 'usstock_private/{userId}/notes 私密集合安全規則（合併至既有台股 Firebase 專案）' },
     { path: '.env.example', role: '列出所有必要環境變數名稱範本，不含任何真實金鑰' },
     { path: 'DEPLOYMENT.md', role: '完整手動建置 GitHub repo、啟用 Pages 與 Actions 的操作手冊' },
