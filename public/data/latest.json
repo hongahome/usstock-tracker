@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAtUtc": "2026-12-14T23:05:29Z",
-  "generatedAtTaipei": "2026-12-15 07:05:29 UTC+8",
+  "generatedAtUtc": "2026-12-15T00:53:14Z",
+  "generatedAtTaipei": "2026-12-15 08:53:14 UTC+8",
   "pipelineStatus": "partial",
   "pipelineNote": "部分數據來源已更新，未能取得之項目已標示「無數據」與具體原因。",
   "sources": {
@@ -23,7 +23,7 @@
       "name": "SEC EDGAR",
       "status": "no_data",
       "updatedAt": null,
-      "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+      "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
       "url": "https://www.sec.gov/edgar/"
     },
     "occPcr": {
@@ -42,7 +42,7 @@
       "value": 23.25,
       "change": -2.98,
       "observationDate": "2026-12-11",
-      "source": "FRED (Public CSV)",
+      "source": "FRED",
       "updatedAt": "2026-12-15",
       "status": "ok",
       "reason": null
@@ -54,7 +54,7 @@
       "value": 4.88,
       "change": -0.05,
       "observationDate": "2026-12-11",
-      "source": "FRED (Public CSV)",
+      "source": "FRED",
       "updatedAt": "2026-12-15",
       "status": "ok",
       "reason": null
@@ -66,7 +66,7 @@
       "value": 4.74,
       "change": -0.04,
       "observationDate": "2026-12-11",
-      "source": "FRED (Public CSV)",
+      "source": "FRED",
       "updatedAt": "2026-12-15",
       "status": "ok",
       "reason": null
@@ -78,7 +78,7 @@
       "value": 0.14,
       "change": 0.0,
       "observationDate": "2026-12-14",
-      "source": "FRED (Public CSV)",
+      "source": "FRED",
       "updatedAt": "2026-12-15",
       "status": "ok",
       "reason": null
@@ -90,7 +90,7 @@
       "value": 3.88,
       "change": 0.0,
       "observationDate": "2026-11-01",
-      "source": "FRED (Public CSV)",
+      "source": "FRED",
       "updatedAt": "2026-12-15",
       "status": "ok",
       "reason": null
@@ -152,7 +152,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -176,7 +176,7 @@
         "sma47Slope5dPct": -1.51,
         "leftSideZone": "deep_below",
         "fundamentals": {
-          "forwardPe": 17.67,
+          "forwardPe": 17.69,
           "trailingPe": 22.35,
           "roePct": 34.22,
           "revenueGrowthPct": 18.8,
@@ -198,7 +198,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -244,7 +244,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -290,7 +290,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -336,7 +336,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -382,7 +382,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -428,7 +428,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -474,7 +474,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -520,7 +520,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -566,7 +566,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -590,7 +590,7 @@
         "sma47Slope5dPct": -1.04,
         "leftSideZone": "above_sma47",
         "fundamentals": {
-          "forwardPe": 11.33,
+          "forwardPe": 11.34,
           "trailingPe": 37.39,
           "roePct": 46.93,
           "revenueGrowthPct": 96.7,
@@ -612,7 +612,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -636,8 +636,8 @@
         "sma47Slope5dPct": 1.72,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 41.37,
-          "trailingPe": 49.93,
+          "forwardPe": 41.31,
+          "trailingPe": 47.29,
           "roePct": 35.96,
           "revenueGrowthPct": 12.6,
           "grossMarginPct": 12.73,
@@ -647,18 +647,18 @@
           "filterReasons": [
             "ROE 36.0% ≥ 12%",
             "營收年增 +12.6%（正向成長）",
-            "Forward P/E 41.4x 處於合理區間"
+            "Forward P/E 41.3x 處於合理區間"
           ]
         },
         "signalVerdict": "qualified",
         "signalBasis": [
           "收盤相對 47 日線偏離 +1.07%：待回測 47 日線（±2% 區間，目前無止跌確認欄位）",
           "47 日線近 5 日斜率 +1.72%",
-          "基本面部分通過・SEC 無數據（已驗證：ROE (36.0%)、營收年增 (+12.6%)、Fwd P/E (41.4x)；缺失：SEC 申報）"
+          "基本面部分通過・SEC 無數據（已驗證：ROE (36.0%)、營收年增 (+12.6%)、Fwd P/E (41.3x)；缺失：SEC 申報）"
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -682,7 +682,7 @@
         "sma47Slope5dPct": 1.75,
         "leftSideZone": "above_sma47",
         "fundamentals": {
-          "forwardPe": 25.01,
+          "forwardPe": 25.02,
           "trailingPe": 34.8,
           "roePct": 63.51,
           "revenueGrowthPct": 13.2,
@@ -704,7 +704,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -728,7 +728,7 @@
         "sma47Slope5dPct": 1.81,
         "leftSideZone": "above_sma47",
         "fundamentals": {
-          "forwardPe": 28.35,
+          "forwardPe": 28.32,
           "trailingPe": 34.36,
           "roePct": 231.37,
           "revenueGrowthPct": 14.0,
@@ -739,18 +739,18 @@
           "filterReasons": [
             "ROE 231.4% ≥ 12%",
             "營收年增 +14.0%（正向成長）",
-            "Forward P/E 28.4x 處於合理區間"
+            "Forward P/E 28.3x 處於合理區間"
           ]
         },
         "signalVerdict": "watch",
         "signalBasis": [
           "收盤相對 47 日線偏離 +2.35%：站上47日線（非 47 日線回測區間）",
           "47 日線近 5 日斜率 +1.81%",
-          "基本面部分通過・SEC 無數據（已驗證：ROE (231.4%)、營收年增 (+14.0%)、Fwd P/E (28.4x)；缺失：SEC 申報）"
+          "基本面部分通過・SEC 無數據（已驗證：ROE (231.4%)、營收年增 (+14.0%)、Fwd P/E (28.3x)；缺失：SEC 申報）"
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -796,7 +796,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -842,7 +842,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -888,7 +888,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -934,7 +934,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -980,7 +980,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -1026,7 +1026,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -1072,7 +1072,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -1118,7 +1118,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -1164,7 +1164,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -1210,7 +1210,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -1256,7 +1256,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -1280,7 +1280,7 @@
         "sma47Slope5dPct": -6.8,
         "leftSideZone": "deep_below",
         "fundamentals": {
-          "forwardPe": 14.24,
+          "forwardPe": 14.22,
           "trailingPe": 26.0,
           "roePct": 70.12,
           "revenueGrowthPct": 54.4,
@@ -1302,7 +1302,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -1326,8 +1326,8 @@
         "sma47Slope5dPct": -4.13,
         "leftSideZone": "deep_below",
         "fundamentals": {
-          "forwardPe": 19.03,
-          "trailingPe": 33.99,
+          "forwardPe": 19.08,
+          "trailingPe": 33.91,
           "roePct": 91.38,
           "revenueGrowthPct": 28.9,
           "grossMarginPct": 61.47,
@@ -1337,18 +1337,18 @@
           "filterReasons": [
             "ROE 91.4% ≥ 12%",
             "營收年增 +28.9%（正向成長）",
-            "Forward P/E 19.0x 處於合理區間"
+            "Forward P/E 19.1x 處於合理區間"
           ]
         },
         "signalVerdict": "watch",
         "signalBasis": [
           "收盤相對 47 日線偏離 -11.59%：跌破47日線・等待止跌（目前無止跌確認欄位）",
           "47 日線近 5 日斜率 -4.13%",
-          "基本面部分通過・SEC 無數據（已驗證：ROE (91.4%)、營收年增 (+28.9%)、Fwd P/E (19.0x)；缺失：SEC 申報）"
+          "基本面部分通過・SEC 無數據（已驗證：ROE (91.4%)、營收年增 (+28.9%)、Fwd P/E (19.1x)；缺失：SEC 申報）"
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -1394,7 +1394,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -1440,7 +1440,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -1486,7 +1486,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -1532,7 +1532,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -1578,7 +1578,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -1624,7 +1624,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -1670,7 +1670,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -1695,7 +1695,7 @@
         "leftSideZone": "above_sma47",
         "fundamentals": {
           "forwardPe": 43.16,
-          "trailingPe": 55.02,
+          "trailingPe": 52.78,
           "roePct": 153.08,
           "revenueGrowthPct": 20.5,
           "grossMarginPct": 79.75,
@@ -1716,7 +1716,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -1762,7 +1762,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -1808,7 +1808,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -1854,7 +1854,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -1900,7 +1900,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -1945,7 +1945,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -1991,7 +1991,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -2037,7 +2037,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -2062,7 +2062,7 @@
         "leftSideZone": "deep_below",
         "fundamentals": {
           "forwardPe": 12.4,
-          "trailingPe": 33.02,
+          "trailingPe": 33.5,
           "roePct": 16.31,
           "revenueGrowthPct": 11.2,
           "grossMarginPct": 75.9,
@@ -2083,7 +2083,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -2129,7 +2129,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -2153,7 +2153,7 @@
         "sma47Slope5dPct": -4.7,
         "leftSideZone": "deep_below",
         "fundamentals": {
-          "forwardPe": 55.3,
+          "forwardPe": 55.1,
           "trailingPe": 244.44,
           "roePct": 6.43,
           "revenueGrowthPct": 35.2,
@@ -2164,7 +2164,7 @@
           "filterReasons": [
             "ROE 6.4% 低於 12% 門檻",
             "營收年增 +35.2%（正向成長）",
-            "Forward P/E 55.3x 偏高或為負"
+            "Forward P/E 55.1x 偏高或為負"
           ]
         },
         "signalVerdict": "not_qualified",
@@ -2175,7 +2175,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -2199,8 +2199,8 @@
         "sma47Slope5dPct": 0.74,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 9.65,
-          "trailingPe": 11.06,
+          "forwardPe": 9.67,
+          "trailingPe": 11.35,
           "roePct": 17.37,
           "revenueGrowthPct": 4.6,
           "grossMarginPct": 33.42,
@@ -2221,7 +2221,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -2267,7 +2267,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -2291,7 +2291,7 @@
         "sma47Slope5dPct": 1.0,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 17.67,
+          "forwardPe": 17.66,
           "trailingPe": 49.24,
           "roePct": null,
           "revenueGrowthPct": 10.3,
@@ -2312,7 +2312,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -2336,7 +2336,7 @@
         "sma47Slope5dPct": -0.13,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 15.5,
+          "forwardPe": 15.52,
           "trailingPe": 138.99,
           "roePct": 5.06,
           "revenueGrowthPct": 4.7,
@@ -2358,7 +2358,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -2404,7 +2404,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -2450,7 +2450,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -2496,7 +2496,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -2542,7 +2542,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -2588,7 +2588,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -2613,7 +2613,7 @@
         "leftSideZone": "in_zone",
         "fundamentals": {
           "forwardPe": 32.91,
-          "trailingPe": 49.62,
+          "trailingPe": 50.6,
           "roePct": 17.93,
           "revenueGrowthPct": 21.7,
           "grossMarginPct": 66.64,
@@ -2634,7 +2634,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -2658,8 +2658,8 @@
         "sma47Slope5dPct": 0.78,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 18.0,
-          "trailingPe": 32.02,
+          "forwardPe": 17.98,
+          "trailingPe": 31.2,
           "roePct": 16.02,
           "revenueGrowthPct": 7.6,
           "grossMarginPct": 65.7,
@@ -2680,7 +2680,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -2726,7 +2726,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -2772,7 +2772,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -2796,8 +2796,8 @@
         "sma47Slope5dPct": 3.76,
         "leftSideZone": "above_sma47",
         "fundamentals": {
-          "forwardPe": 14.33,
-          "trailingPe": 22.32,
+          "forwardPe": 14.23,
+          "trailingPe": 22.87,
           "roePct": 14.95,
           "revenueGrowthPct": 36.3,
           "grossMarginPct": 46.73,
@@ -2807,18 +2807,18 @@
           "filterReasons": [
             "ROE 14.9% ≥ 12%",
             "營收年增 +36.3%（正向成長）",
-            "Forward P/E 14.3x 處於合理區間"
+            "Forward P/E 14.2x 處於合理區間"
           ]
         },
         "signalVerdict": "watch",
         "signalBasis": [
           "收盤相對 47 日線偏離 +13.74%：站上47日線（非 47 日線回測區間）",
           "47 日線近 5 日斜率 +3.76%",
-          "基本面部分通過・SEC 無數據（已驗證：ROE (14.9%)、營收年增 (+36.3%)、Fwd P/E (14.3x)；缺失：SEC 申報）"
+          "基本面部分通過・SEC 無數據（已驗證：ROE (14.9%)、營收年增 (+36.3%)、Fwd P/E (14.2x)；缺失：SEC 申報）"
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -2864,7 +2864,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -2910,7 +2910,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -2956,7 +2956,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -3002,7 +3002,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -3047,7 +3047,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -3093,7 +3093,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -3118,7 +3118,7 @@
         "leftSideZone": "in_zone",
         "fundamentals": {
           "forwardPe": 20.07,
-          "trailingPe": 27.48,
+          "trailingPe": 27.1,
           "roePct": null,
           "revenueGrowthPct": 7.6,
           "grossMarginPct": 3.65,
@@ -3138,7 +3138,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -3184,7 +3184,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -3208,7 +3208,7 @@
         "sma47Slope5dPct": 1.62,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 12.63,
+          "forwardPe": 12.61,
           "trailingPe": 13.67,
           "roePct": 57.63,
           "revenueGrowthPct": -1.3,
@@ -3230,7 +3230,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -3276,7 +3276,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -3322,7 +3322,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -3368,7 +3368,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -3414,7 +3414,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -3460,7 +3460,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -3506,7 +3506,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -3552,7 +3552,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -3576,7 +3576,7 @@
         "sma47Slope5dPct": -1.42,
         "leftSideZone": "deep_below",
         "fundamentals": {
-          "forwardPe": 11.76,
+          "forwardPe": 11.78,
           "trailingPe": 12.72,
           "roePct": 18.04,
           "revenueGrowthPct": 10.8,
@@ -3598,7 +3598,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -3644,7 +3644,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -3690,7 +3690,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -3736,7 +3736,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -3782,7 +3782,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -3806,8 +3806,8 @@
         "sma47Slope5dPct": 0.83,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 25.18,
-          "trailingPe": 30.2,
+          "forwardPe": 25.2,
+          "trailingPe": 28.18,
           "roePct": 76.74,
           "revenueGrowthPct": 0.8,
           "grossMarginPct": 74.63,
@@ -3828,7 +3828,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -3874,7 +3874,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -3920,7 +3920,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -3945,7 +3945,7 @@
         "leftSideZone": "in_zone",
         "fundamentals": {
           "forwardPe": 12.05,
-          "trailingPe": 12.65,
+          "trailingPe": 12.44,
           "roePct": 14.25,
           "revenueGrowthPct": 0.3,
           "grossMarginPct": 29.8,
@@ -3966,7 +3966,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -4012,7 +4012,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -4036,7 +4036,7 @@
         "sma47Slope5dPct": 0.86,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 12.04,
+          "forwardPe": 12.05,
           "trailingPe": 9.86,
           "roePct": 27.5,
           "revenueGrowthPct": -0.5,
@@ -4047,18 +4047,18 @@
           "filterReasons": [
             "ROE 27.5% ≥ 12%",
             "營收年增 -0.5%（衰退）",
-            "Forward P/E 12.0x 處於合理區間"
+            "Forward P/E 12.1x 處於合理區間"
           ]
         },
         "signalVerdict": "qualified",
         "signalBasis": [
           "收盤相對 47 日線偏離 -4.90%：跌破47日線・等待止跌（目前無止跌確認欄位）",
           "47 日線近 5 日斜率 +0.86%",
-          "基本面部分通過・SEC 無數據（已驗證：ROE (27.5%)、營收年增 (-0.5%)、Fwd P/E (12.0x)；缺失：SEC 申報）"
+          "基本面部分通過・SEC 無數據（已驗證：ROE (27.5%)、營收年增 (-0.5%)、Fwd P/E (12.1x)；缺失：SEC 申報）"
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -4104,7 +4104,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -4150,7 +4150,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -4190,7 +4190,7 @@
         "signalBasis": [],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -4214,8 +4214,8 @@
         "sma47Slope5dPct": 1.84,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 15.72,
-          "trailingPe": 17.4,
+          "forwardPe": 15.74,
+          "trailingPe": 17.47,
           "roePct": 43.38,
           "revenueGrowthPct": 2.6,
           "grossMarginPct": 48.4,
@@ -4236,7 +4236,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -4282,7 +4282,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -4328,7 +4328,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -4374,7 +4374,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -4420,7 +4420,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -4445,7 +4445,7 @@
         "leftSideZone": "deep_below",
         "fundamentals": {
           "forwardPe": 7.04,
-          "trailingPe": 10.3,
+          "trailingPe": 10.45,
           "roePct": 9.39,
           "revenueGrowthPct": 6.2,
           "grossMarginPct": 0.0,
@@ -4466,7 +4466,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -4506,7 +4506,7 @@
         "signalBasis": [],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -4531,7 +4531,7 @@
         "leftSideZone": "deep_below",
         "fundamentals": {
           "forwardPe": 7.87,
-          "trailingPe": 11.51,
+          "trailingPe": 11.36,
           "roePct": 19.92,
           "revenueGrowthPct": 18.2,
           "grossMarginPct": 25.6,
@@ -4552,7 +4552,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -4598,7 +4598,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -4644,7 +4644,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -4690,7 +4690,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -4736,7 +4736,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -4782,7 +4782,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -4828,7 +4828,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -4874,7 +4874,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -4898,8 +4898,8 @@
         "sma47Slope5dPct": -0.55,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 23.66,
-          "trailingPe": 34.88,
+          "forwardPe": 23.79,
+          "trailingPe": 35.33,
           "roePct": 17.89,
           "revenueGrowthPct": -1.8,
           "grossMarginPct": 26.11,
@@ -4909,18 +4909,18 @@
           "filterReasons": [
             "ROE 17.9% ≥ 12%",
             "營收年增 -1.8%（衰退）",
-            "Forward P/E 23.7x 處於合理區間"
+            "Forward P/E 23.8x 處於合理區間"
           ]
         },
         "signalVerdict": "qualified",
         "signalBasis": [
           "收盤相對 47 日線偏離 -3.81%：跌破47日線・等待止跌（目前無止跌確認欄位）",
           "47 日線近 5 日斜率 -0.55%",
-          "基本面部分通過・SEC 無數據（已驗證：ROE (17.9%)、營收年增 (-1.8%)、Fwd P/E (23.7x)；缺失：SEC 申報）"
+          "基本面部分通過・SEC 無數據（已驗證：ROE (17.9%)、營收年增 (-1.8%)、Fwd P/E (23.8x)；缺失：SEC 申報）"
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -4966,7 +4966,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -5012,7 +5012,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -5058,7 +5058,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -5104,7 +5104,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -5150,7 +5150,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -5196,7 +5196,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -5242,7 +5242,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -5267,7 +5267,7 @@
         "leftSideZone": "above_sma47",
         "fundamentals": {
           "forwardPe": 22.45,
-          "trailingPe": 34.99,
+          "trailingPe": 35.41,
           "roePct": null,
           "revenueGrowthPct": 22.6,
           "grossMarginPct": 59.67,
@@ -5287,7 +5287,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -5333,7 +5333,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -5357,7 +5357,7 @@
         "sma47Slope5dPct": 1.58,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 30.55,
+          "forwardPe": 30.5,
           "trailingPe": 33.86,
           "roePct": 18.48,
           "revenueGrowthPct": 8.2,
@@ -5368,18 +5368,18 @@
           "filterReasons": [
             "ROE 18.5% ≥ 12%",
             "營收年增 +8.2%（正向成長）",
-            "Forward P/E 30.6x 處於合理區間"
+            "Forward P/E 30.5x 處於合理區間"
           ]
         },
         "signalVerdict": "qualified",
         "signalBasis": [
           "收盤相對 47 日線偏離 +0.81%：待回測 47 日線（±2% 區間，目前無止跌確認欄位）",
           "47 日線近 5 日斜率 +1.58%",
-          "基本面部分通過・SEC 無數據（已驗證：ROE (18.5%)、營收年增 (+8.2%)、Fwd P/E (30.6x)；缺失：SEC 申報）"
+          "基本面部分通過・SEC 無數據（已驗證：ROE (18.5%)、營收年增 (+8.2%)、Fwd P/E (30.5x)；缺失：SEC 申報）"
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -5404,7 +5404,7 @@
         "leftSideZone": "in_zone",
         "fundamentals": {
           "forwardPe": 20.43,
-          "trailingPe": 24.55,
+          "trailingPe": 24.93,
           "roePct": 26.39,
           "revenueGrowthPct": 12.0,
           "grossMarginPct": 47.78,
@@ -5425,7 +5425,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -5449,7 +5449,7 @@
         "sma47Slope5dPct": 0.33,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 21.76,
+          "forwardPe": 21.77,
           "trailingPe": 26.56,
           "roePct": 16.84,
           "revenueGrowthPct": 13.6,
@@ -5471,7 +5471,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -5517,7 +5517,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -5542,7 +5542,7 @@
         "leftSideZone": "in_zone",
         "fundamentals": {
           "forwardPe": 35.8,
-          "trailingPe": 43.5,
+          "trailingPe": 43.85,
           "roePct": 41.38,
           "revenueGrowthPct": 10.9,
           "grossMarginPct": 50.99,
@@ -5563,7 +5563,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -5609,7 +5609,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -5655,7 +5655,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -5701,7 +5701,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -5747,7 +5747,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -5793,7 +5793,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -5839,7 +5839,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -5885,7 +5885,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -5909,8 +5909,8 @@
         "sma47Slope5dPct": 2.09,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 21.65,
-          "trailingPe": 23.83,
+          "forwardPe": 21.68,
+          "trailingPe": 23.59,
           "roePct": 94.8,
           "revenueGrowthPct": 4.9,
           "grossMarginPct": 32.61,
@@ -5920,18 +5920,18 @@
           "filterReasons": [
             "ROE 94.8% ≥ 12%",
             "營收年增 +4.9%（正向成長）",
-            "Forward P/E 21.6x 處於合理區間"
+            "Forward P/E 21.7x 處於合理區間"
           ]
         },
         "signalVerdict": "qualified",
         "signalBasis": [
           "收盤相對 47 日線偏離 +1.93%：待回測 47 日線（±2% 區間，目前無止跌確認欄位）",
           "47 日線近 5 日斜率 +2.09%",
-          "基本面部分通過・SEC 無數據（已驗證：ROE (94.8%)、營收年增 (+4.9%)、Fwd P/E (21.6x)；缺失：SEC 申報）"
+          "基本面部分通過・SEC 無數據（已驗證：ROE (94.8%)、營收年增 (+4.9%)、Fwd P/E (21.7x)；缺失：SEC 申報）"
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -5976,7 +5976,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -6021,7 +6021,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -6066,7 +6066,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -6112,7 +6112,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -6137,7 +6137,7 @@
         "leftSideZone": "in_zone",
         "fundamentals": {
           "forwardPe": 24.29,
-          "trailingPe": 25.21,
+          "trailingPe": 25.12,
           "roePct": 61.4,
           "revenueGrowthPct": 5.5,
           "grossMarginPct": 31.34,
@@ -6158,7 +6158,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -6203,7 +6203,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -6228,7 +6228,7 @@
         "leftSideZone": "in_zone",
         "fundamentals": {
           "forwardPe": 30.24,
-          "trailingPe": 40.82,
+          "trailingPe": 41.86,
           "roePct": null,
           "revenueGrowthPct": 11.3,
           "grossMarginPct": 78.83,
@@ -6248,7 +6248,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -6293,7 +6293,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -6339,7 +6339,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -6384,7 +6384,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -6408,8 +6408,8 @@
         "sma47Slope5dPct": 0.94,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 16.61,
-          "trailingPe": 19.69,
+          "forwardPe": 16.31,
+          "trailingPe": 20.54,
           "roePct": null,
           "revenueGrowthPct": 7.2,
           "grossMarginPct": 52.11,
@@ -6418,18 +6418,18 @@
           "passesFilter": true,
           "filterReasons": [
             "營收年增 +7.2%（正向成長）",
-            "Forward P/E 16.6x 處於合理區間"
+            "Forward P/E 16.3x 處於合理區間"
           ]
         },
         "signalVerdict": "qualified",
         "signalBasis": [
           "收盤相對 47 日線偏離 -1.53%：待回測 47 日線（±2% 區間，目前無止跌確認欄位）",
           "47 日線近 5 日斜率 +0.94%",
-          "基本面部分通過・缺 ROE、SEC 申報（已驗證：營收年增 (+7.2%)、Fwd P/E (16.6x)）"
+          "基本面部分通過・缺 ROE、SEC 申報（已驗證：營收年增 (+7.2%)、Fwd P/E (16.3x)）"
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -6454,7 +6454,7 @@
         "leftSideZone": "deep_below",
         "fundamentals": {
           "forwardPe": 21.42,
-          "trailingPe": 22.46,
+          "trailingPe": 22.7,
           "roePct": 43.01,
           "revenueGrowthPct": 11.7,
           "grossMarginPct": 33.18,
@@ -6475,7 +6475,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -6499,7 +6499,7 @@
         "sma47Slope5dPct": 0.69,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 12.88,
+          "forwardPe": 12.96,
           "trailingPe": 14.14,
           "roePct": 12.12,
           "revenueGrowthPct": -3.2,
@@ -6510,18 +6510,18 @@
           "filterReasons": [
             "ROE 12.1% ≥ 12%",
             "營收年增 -3.2%（衰退）",
-            "Forward P/E 12.9x 處於合理區間"
+            "Forward P/E 13.0x 處於合理區間"
           ]
         },
         "signalVerdict": "qualified",
         "signalBasis": [
           "收盤相對 47 日線偏離 -4.28%：跌破47日線・等待止跌（目前無止跌確認欄位）",
           "47 日線近 5 日斜率 +0.69%",
-          "基本面部分通過・SEC 無數據（已驗證：ROE (12.1%)、營收年增 (-3.2%)、Fwd P/E (12.9x)；缺失：SEC 申報）"
+          "基本面部分通過・SEC 無數據（已驗證：ROE (12.1%)、營收年增 (-3.2%)、Fwd P/E (13.0x)；缺失：SEC 申報）"
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -6567,7 +6567,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -6613,7 +6613,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -6659,7 +6659,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -6683,7 +6683,7 @@
         "sma47Slope5dPct": -0.34,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 6.21,
+          "forwardPe": 6.25,
           "trailingPe": null,
           "roePct": -18.43,
           "revenueGrowthPct": -2.0,
@@ -6705,7 +6705,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -6751,7 +6751,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -6776,7 +6776,7 @@
         "leftSideZone": "above_sma47",
         "fundamentals": {
           "forwardPe": 25.39,
-          "trailingPe": 13.73,
+          "trailingPe": 13.74,
           "roePct": null,
           "revenueGrowthPct": 3.8,
           "grossMarginPct": 44.7,
@@ -6796,7 +6796,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -6820,8 +6820,8 @@
         "sma47Slope5dPct": 1.67,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 37.98,
-          "trailingPe": 44.42,
+          "forwardPe": 38.0,
+          "trailingPe": 46.62,
           "roePct": 20.55,
           "revenueGrowthPct": 5.2,
           "grossMarginPct": 24.92,
@@ -6842,7 +6842,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -6888,7 +6888,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -6934,7 +6934,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -6980,7 +6980,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -7025,7 +7025,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -7070,7 +7070,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -7116,7 +7116,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -7162,7 +7162,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -7208,7 +7208,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -7254,7 +7254,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -7279,7 +7279,7 @@
         "leftSideZone": "in_zone",
         "fundamentals": {
           "forwardPe": 14.42,
-          "trailingPe": 20.87,
+          "trailingPe": 20.7,
           "roePct": 58.74,
           "revenueGrowthPct": 2.8,
           "grossMarginPct": 18.54,
@@ -7300,7 +7300,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -7346,7 +7346,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -7392,7 +7392,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -7438,7 +7438,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -7463,7 +7463,7 @@
         "leftSideZone": "in_zone",
         "fundamentals": {
           "forwardPe": 11.55,
-          "trailingPe": 12.57,
+          "trailingPe": 12.53,
           "roePct": 24.01,
           "revenueGrowthPct": 6.1,
           "grossMarginPct": 52.77,
@@ -7484,7 +7484,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -7508,7 +7508,7 @@
         "sma47Slope5dPct": 0.09,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 33.04,
+          "forwardPe": 33.02,
           "trailingPe": 39.03,
           "roePct": 24.7,
           "revenueGrowthPct": 16.7,
@@ -7530,7 +7530,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -7576,7 +7576,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -7622,7 +7622,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -7668,7 +7668,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -7692,8 +7692,8 @@
         "sma47Slope5dPct": -0.16,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 10.97,
-          "trailingPe": 15.54,
+          "forwardPe": 11.09,
+          "trailingPe": 15.21,
           "roePct": 19.35,
           "revenueGrowthPct": 7.4,
           "grossMarginPct": 62.98,
@@ -7703,18 +7703,18 @@
           "filterReasons": [
             "ROE 19.4% ≥ 12%",
             "營收年增 +7.4%（正向成長）",
-            "Forward P/E 11.0x 處於合理區間"
+            "Forward P/E 11.1x 處於合理區間"
           ]
         },
         "signalVerdict": "qualified",
         "signalBasis": [
           "收盤相對 47 日線偏離 -1.86%：待回測 47 日線（±2% 區間，目前無止跌確認欄位）",
           "47 日線近 5 日斜率 -0.16%",
-          "基本面部分通過・SEC 無數據（已驗證：ROE (19.4%)、營收年增 (+7.4%)、Fwd P/E (11.0x)；缺失：SEC 申報）"
+          "基本面部分通過・SEC 無數據（已驗證：ROE (19.4%)、營收年增 (+7.4%)、Fwd P/E (11.1x)；缺失：SEC 申報）"
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -7739,7 +7739,7 @@
         "leftSideZone": "above_sma47",
         "fundamentals": {
           "forwardPe": 9.14,
-          "trailingPe": 12.32,
+          "trailingPe": 12.38,
           "roePct": 15.79,
           "revenueGrowthPct": 1.5,
           "grossMarginPct": 59.78,
@@ -7760,7 +7760,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -7806,7 +7806,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -7852,7 +7852,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -7876,7 +7876,7 @@
         "sma47Slope5dPct": 1.3,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 20.12,
+          "forwardPe": 20.19,
           "trailingPe": null,
           "roePct": -6.77,
           "revenueGrowthPct": -15.6,
@@ -7887,7 +7887,7 @@
           "filterReasons": [
             "ROE -6.8% 低於 12% 門檻",
             "營收年增 -15.6%（衰退）",
-            "Forward P/E 20.1x 處於合理區間"
+            "Forward P/E 20.2x 處於合理區間"
           ]
         },
         "signalVerdict": "not_qualified",
@@ -7898,7 +7898,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -7944,7 +7944,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -7968,8 +7968,8 @@
         "sma47Slope5dPct": 0.06,
         "leftSideZone": "deep_below",
         "fundamentals": {
-          "forwardPe": 11.93,
-          "trailingPe": 14.46,
+          "forwardPe": 11.89,
+          "trailingPe": 14.43,
           "roePct": 13.85,
           "revenueGrowthPct": 34.8,
           "grossMarginPct": 44.2,
@@ -7990,7 +7990,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -8036,7 +8036,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -8060,7 +8060,7 @@
         "sma47Slope5dPct": 0.22,
         "leftSideZone": "deep_below",
         "fundamentals": {
-          "forwardPe": 8.28,
+          "forwardPe": 8.14,
           "trailingPe": 8.94,
           "roePct": 25.83,
           "revenueGrowthPct": 42.7,
@@ -8071,18 +8071,18 @@
           "filterReasons": [
             "ROE 25.8% ≥ 12%",
             "營收年增 +42.7%（正向成長）",
-            "Forward P/E 8.3x 處於合理區間"
+            "Forward P/E 8.1x 處於合理區間"
           ]
         },
         "signalVerdict": "watch",
         "signalBasis": [
           "收盤相對 47 日線偏離 -9.18%：跌破47日線・等待止跌（目前無止跌確認欄位）",
           "47 日線近 5 日斜率 +0.22%",
-          "基本面部分通過・SEC 無數據（已驗證：ROE (25.8%)、營收年增 (+42.7%)、Fwd P/E (8.3x)；缺失：SEC 申報）"
+          "基本面部分通過・SEC 無數據（已驗證：ROE (25.8%)、營收年增 (+42.7%)、Fwd P/E (8.1x)；缺失：SEC 申報）"
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -8128,7 +8128,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -8174,7 +8174,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -8198,7 +8198,7 @@
         "sma47Slope5dPct": -0.96,
         "leftSideZone": "deep_below",
         "fundamentals": {
-          "forwardPe": 7.91,
+          "forwardPe": 7.93,
           "trailingPe": 7.52,
           "roePct": 39.84,
           "revenueGrowthPct": 46.4,
@@ -8220,7 +8220,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -8266,7 +8266,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -8312,7 +8312,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -8358,7 +8358,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -8404,7 +8404,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -8450,7 +8450,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -8496,7 +8496,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -8520,7 +8520,7 @@
         "sma47Slope5dPct": 1.03,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 31.96,
+          "forwardPe": 31.95,
           "trailingPe": 41.08,
           "roePct": 20.77,
           "revenueGrowthPct": 12.7,
@@ -8531,18 +8531,18 @@
           "filterReasons": [
             "ROE 20.8% ≥ 12%",
             "營收年增 +12.7%（正向成長）",
-            "Forward P/E 32.0x 處於合理區間"
+            "Forward P/E 31.9x 處於合理區間"
           ]
         },
         "signalVerdict": "qualified",
         "signalBasis": [
           "收盤相對 47 日線偏離 +0.54%：待回測 47 日線（±2% 區間，目前無止跌確認欄位）",
           "47 日線近 5 日斜率 +1.03%",
-          "基本面部分通過・SEC 無數據（已驗證：ROE (20.8%)、營收年增 (+12.7%)、Fwd P/E (32.0x)；缺失：SEC 申報）"
+          "基本面部分通過・SEC 無數據（已驗證：ROE (20.8%)、營收年增 (+12.7%)、Fwd P/E (31.9x)；缺失：SEC 申報）"
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -8588,7 +8588,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -8612,7 +8612,7 @@
         "sma47Slope5dPct": -0.56,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 10.41,
+          "forwardPe": 10.4,
           "trailingPe": 12.0,
           "roePct": 27.26,
           "revenueGrowthPct": 15.2,
@@ -8634,7 +8634,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -8658,8 +8658,8 @@
         "sma47Slope5dPct": 1.55,
         "leftSideZone": "above_sma47",
         "fundamentals": {
-          "forwardPe": 28.02,
-          "trailingPe": 33.44,
+          "forwardPe": 28.04,
+          "trailingPe": 32.63,
           "roePct": 12.88,
           "revenueGrowthPct": -4.7,
           "grossMarginPct": 27.48,
@@ -8680,7 +8680,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -8705,7 +8705,7 @@
         "leftSideZone": "in_zone",
         "fundamentals": {
           "forwardPe": 18.37,
-          "trailingPe": 14.46,
+          "trailingPe": 14.54,
           "roePct": 14.06,
           "revenueGrowthPct": 1.6,
           "grossMarginPct": 60.17,
@@ -8726,7 +8726,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -8750,7 +8750,7 @@
         "sma47Slope5dPct": 1.16,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 18.72,
+          "forwardPe": 18.71,
           "trailingPe": 21.1,
           "roePct": 11.9,
           "revenueGrowthPct": 13.0,
@@ -8772,7 +8772,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -8818,7 +8818,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -8864,7 +8864,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -8888,7 +8888,7 @@
         "sma47Slope5dPct": 0.4,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 17.79,
+          "forwardPe": 17.78,
           "trailingPe": 20.07,
           "roePct": 10.6,
           "revenueGrowthPct": 13.7,
@@ -8910,7 +8910,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -8934,7 +8934,7 @@
         "sma47Slope5dPct": 0.11,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 14.15,
+          "forwardPe": 14.19,
           "trailingPe": 16.71,
           "roePct": 8.73,
           "revenueGrowthPct": 1.3,
@@ -8956,7 +8956,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -9002,7 +9002,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -9048,7 +9048,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -9094,7 +9094,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -9119,7 +9119,7 @@
         "leftSideZone": "in_zone",
         "fundamentals": {
           "forwardPe": 48.04,
-          "trailingPe": 59.62,
+          "trailingPe": 58.76,
           "roePct": 11.45,
           "revenueGrowthPct": 10.4,
           "grossMarginPct": 52.0,
@@ -9140,7 +9140,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -9186,7 +9186,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -9232,7 +9232,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -9256,8 +9256,8 @@
         "sma47Slope5dPct": 1.07,
         "leftSideZone": "above_sma47",
         "fundamentals": {
-          "forwardPe": 38.08,
-          "trailingPe": 40.51,
+          "forwardPe": 37.31,
+          "trailingPe": 40.79,
           "roePct": 3.48,
           "revenueGrowthPct": 10.2,
           "grossMarginPct": 92.6,
@@ -9267,7 +9267,7 @@
           "filterReasons": [
             "ROE 3.5% 低於 12% 門檻",
             "營收年增 +10.2%（正向成長）",
-            "Forward P/E 38.1x 處於合理區間"
+            "Forward P/E 37.3x 處於合理區間"
           ]
         },
         "signalVerdict": "not_qualified",
@@ -9278,7 +9278,7 @@
         ],
         "secFiling": {
           "status": "no_data",
-          "reason": "尚未設定有效的 SEC_USER_AGENT（SEC EDGAR 規定須提供應用程式名稱與聯絡 Email）",
+          "reason": "SEC EDGAR CIK 對照表抓取失敗：Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Lin\\nhongahome@gmail.com'",
           "cik": null,
           "latestForm": null,
           "filingDate": null,
@@ -9598,9 +9598,9 @@
         "volume": 25730043,
         "avgVolume20d": 27545265,
         "relativeVolume": 0.93,
-        "cmf20": -0.2811,
+        "cmf20": -0.2813,
         "obvTrend5d": "falling",
-        "closeLocationValue": -0.968,
+        "closeLocationValue": -0.972,
         "dollarVolumeUsd": 11017347112.0,
         "signalVerdict": "outflow_warning",
         "signalBasis": [
@@ -9652,7 +9652,7 @@
         "relativeVolume": 0.68,
         "cmf20": -0.0698,
         "obvTrend5d": "rising",
-        "closeLocationValue": -0.993,
+        "closeLocationValue": -0.995,
         "dollarVolumeUsd": 23834936151.0,
         "signalVerdict": "neutral",
         "signalBasis": [
@@ -9676,9 +9676,9 @@
         "volume": 30209275,
         "avgVolume20d": 26108860,
         "relativeVolume": 1.16,
-        "cmf20": -0.1688,
+        "cmf20": -0.1685,
         "obvTrend5d": "falling",
-        "closeLocationValue": -0.981,
+        "closeLocationValue": -0.977,
         "dollarVolumeUsd": 7882204033.0,
         "signalVerdict": "outflow_warning",
         "signalBasis": [
@@ -10352,9 +10352,9 @@
         "volume": 6723375,
         "avgVolume20d": 7874510,
         "relativeVolume": 0.85,
-        "cmf20": -0.2388,
+        "cmf20": -0.2389,
         "obvTrend5d": "rising",
-        "closeLocationValue": -0.993,
+        "closeLocationValue": -0.994,
         "dollarVolumeUsd": 1760515744.0,
         "signalVerdict": "neutral",
         "signalBasis": [
@@ -10742,16 +10742,16 @@
         "volume": 4314819,
         "avgVolume20d": 6227110,
         "relativeVolume": 0.69,
-        "cmf20": -0.1253,
+        "cmf20": -0.1251,
         "obvTrend5d": "rising",
-        "closeLocationValue": -0.936,
+        "closeLocationValue": -0.929,
         "dollarVolumeUsd": 736021825.0,
         "signalVerdict": "neutral",
         "signalBasis": [
           "20 日相對量比 RVOL 0.69x",
           "20 日資金流向 CMF -0.125",
           "OBV 近 5 日淨流入",
-          "當日收盤位階 CLV -0.94"
+          "當日收盤位階 CLV -0.93"
         ],
         "source": "yfinance",
         "updatedAt": "2026-12-15"
@@ -11288,9 +11288,9 @@
         "volume": 10862894,
         "avgVolume20d": 9270475,
         "relativeVolume": 1.17,
-        "cmf20": -0.0944,
+        "cmf20": -0.0943,
         "obvTrend5d": "rising",
-        "closeLocationValue": -0.985,
+        "closeLocationValue": -0.982,
         "dollarVolumeUsd": 539342687.0,
         "signalVerdict": "neutral",
         "signalBasis": [
@@ -11569,16 +11569,16 @@
         "volume": 12957114,
         "avgVolume20d": 11410895,
         "relativeVolume": 1.14,
-        "cmf20": -0.2585,
+        "cmf20": -0.2577,
         "obvTrend5d": "falling",
-        "closeLocationValue": -0.894,
+        "closeLocationValue": -0.881,
         "dollarVolumeUsd": 1377600360.0,
         "signalVerdict": "outflow_warning",
         "signalBasis": [
           "20 日相對量比 RVOL 1.14x",
-          "20 日資金流向 CMF -0.259",
+          "20 日資金流向 CMF -0.258",
           "OBV 近 5 日淨流出",
-          "當日收盤位階 CLV -0.89"
+          "當日收盤位階 CLV -0.88"
         ],
         "source": "yfinance",
         "updatedAt": "2026-12-15"
@@ -12500,16 +12500,16 @@
         "volume": 3715225,
         "avgVolume20d": 3211510,
         "relativeVolume": 1.16,
-        "cmf20": -0.2096,
+        "cmf20": -0.2094,
         "obvTrend5d": "falling",
-        "closeLocationValue": -0.959,
+        "closeLocationValue": -0.955,
         "dollarVolumeUsd": 836185691.0,
         "signalVerdict": "outflow_warning",
         "signalBasis": [
           "20 日相對量比 RVOL 1.16x",
-          "20 日資金流向 CMF -0.210",
+          "20 日資金流向 CMF -0.209",
           "OBV 近 5 日淨流出",
-          "當日收盤位階 CLV -0.96"
+          "當日收盤位階 CLV -0.95"
         ],
         "source": "yfinance",
         "updatedAt": "2026-12-15"
@@ -13020,14 +13020,14 @@
         "volume": 3209915,
         "avgVolume20d": 3056735,
         "relativeVolume": 1.05,
-        "cmf20": -0.2002,
+        "cmf20": -0.2005,
         "obvTrend5d": "falling",
-        "closeLocationValue": -0.546,
+        "closeLocationValue": -0.553,
         "dollarVolumeUsd": 912257843.0,
         "signalVerdict": "outflow_warning",
         "signalBasis": [
           "20 日相對量比 RVOL 1.05x",
-          "20 日資金流向 CMF -0.200",
+          "20 日資金流向 CMF -0.201",
           "OBV 近 5 日淨流出",
           "當日收盤位階 CLV -0.55"
         ],
@@ -13098,9 +13098,9 @@
         "volume": 1841739,
         "avgVolume20d": 1847300,
         "relativeVolume": 1.0,
-        "cmf20": -0.1418,
+        "cmf20": -0.1419,
         "obvTrend5d": "rising",
-        "closeLocationValue": -0.982,
+        "closeLocationValue": -0.984,
         "dollarVolumeUsd": 581989524.0,
         "signalVerdict": "neutral",
         "signalBasis": [
@@ -13124,16 +13124,16 @@
         "volume": 15888603,
         "avgVolume20d": 15397470,
         "relativeVolume": 1.03,
-        "cmf20": -0.0948,
+        "cmf20": -0.0944,
         "obvTrend5d": "rising",
-        "closeLocationValue": -0.993,
+        "closeLocationValue": -0.985,
         "dollarVolumeUsd": 451554097.0,
         "signalVerdict": "neutral",
         "signalBasis": [
           "20 日相對量比 RVOL 1.03x",
-          "20 日資金流向 CMF -0.095",
+          "20 日資金流向 CMF -0.094",
           "OBV 近 5 日淨流入",
-          "當日收盤位階 CLV -0.99"
+          "當日收盤位階 CLV -0.98"
         ],
         "source": "yfinance",
         "updatedAt": "2026-12-15"
@@ -13384,16 +13384,16 @@
         "volume": 10664023,
         "avgVolume20d": 11213925,
         "relativeVolume": 0.95,
-        "cmf20": -0.2063,
+        "cmf20": -0.2034,
         "obvTrend5d": "falling",
-        "closeLocationValue": 0.612,
+        "closeLocationValue": 0.674,
         "dollarVolumeUsd": 1482192557.0,
         "signalVerdict": "outflow_warning",
         "signalBasis": [
           "20 日相對量比 RVOL 0.95x",
-          "20 日資金流向 CMF -0.206",
+          "20 日資金流向 CMF -0.203",
           "OBV 近 5 日淨流出",
-          "當日收盤位階 CLV +0.61"
+          "當日收盤位階 CLV +0.67"
         ],
         "source": "yfinance",
         "updatedAt": "2026-12-15"
@@ -13800,16 +13800,16 @@
         "volume": 11075681,
         "avgVolume20d": 9799290,
         "relativeVolume": 1.13,
-        "cmf20": -0.4001,
+        "cmf20": -0.3994,
         "obvTrend5d": "falling",
-        "closeLocationValue": -0.975,
+        "closeLocationValue": -0.963,
         "dollarVolumeUsd": 472710065.0,
         "signalVerdict": "outflow_warning",
         "signalBasis": [
           "20 日相對量比 RVOL 1.13x",
-          "20 日資金流向 CMF -0.400",
+          "20 日資金流向 CMF -0.399",
           "OBV 近 5 日淨流出",
-          "當日收盤位階 CLV -0.97"
+          "當日收盤位階 CLV -0.96"
         ],
         "source": "yfinance",
         "updatedAt": "2026-12-15"
@@ -14268,16 +14268,16 @@
         "volume": 3738149,
         "avgVolume20d": 5537205,
         "relativeVolume": 0.68,
-        "cmf20": -0.1935,
+        "cmf20": -0.1937,
         "obvTrend5d": "rising",
-        "closeLocationValue": -0.739,
+        "closeLocationValue": -0.746,
         "dollarVolumeUsd": 274155848.0,
         "signalVerdict": "neutral",
         "signalBasis": [
           "20 日相對量比 RVOL 0.68x",
           "20 日資金流向 CMF -0.194",
           "OBV 近 5 日淨流入",
-          "當日收盤位階 CLV -0.74"
+          "當日收盤位階 CLV -0.75"
         ],
         "source": "yfinance",
         "updatedAt": "2026-12-15"
@@ -14346,16 +14346,16 @@
         "volume": 48511994,
         "avgVolume20d": 46974995,
         "relativeVolume": 1.03,
-        "cmf20": 0.0227,
+        "cmf20": 0.0233,
         "obvTrend5d": "rising",
-        "closeLocationValue": -0.034,
+        "closeLocationValue": -0.022,
         "dollarVolumeUsd": 1093945465.0,
         "signalVerdict": "neutral",
         "signalBasis": [
           "20 日相對量比 RVOL 1.03x",
           "20 日資金流向 CMF +0.023",
           "OBV 近 5 日淨流入",
-          "當日收盤位階 CLV -0.03"
+          "當日收盤位階 CLV -0.02"
         ],
         "source": "yfinance",
         "updatedAt": "2026-12-15"
@@ -14398,16 +14398,16 @@
         "volume": 5195045,
         "avgVolume20d": 4946030,
         "relativeVolume": 1.05,
-        "cmf20": -0.1961,
+        "cmf20": -0.1958,
         "obvTrend5d": "falling",
-        "closeLocationValue": -0.97,
+        "closeLocationValue": -0.964,
         "dollarVolumeUsd": 819206646.0,
         "signalVerdict": "outflow_warning",
         "signalBasis": [
           "20 日相對量比 RVOL 1.05x",
           "20 日資金流向 CMF -0.196",
           "OBV 近 5 日淨流出",
-          "當日收盤位階 CLV -0.97"
+          "當日收盤位階 CLV -0.96"
         ],
         "source": "yfinance",
         "updatedAt": "2026-12-15"
