@@ -1,36 +1,36 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAtUtc": "2026-12-25T12:17:42Z",
-  "generatedAtTaipei": "2026-12-25 20:17:42 UTC+8",
+  "generatedAtUtc": "2026-12-25T22:28:17Z",
+  "generatedAtTaipei": "2026-12-26 06:28:17 UTC+8",
   "pipelineStatus": "partial",
   "pipelineNote": "部分數據來源已更新，未能取得之項目已標示「無數據」與具體原因。",
   "sources": {
     "fred": {
       "name": "FRED (Federal Reserve Bank of St. Louis)",
       "status": "ok",
-      "updatedAt": "2026-12-25",
+      "updatedAt": "2026-12-26",
       "reason": null,
       "url": "https://fred.stlouisfed.org/"
     },
     "yfinance": {
       "name": "yfinance (Yahoo Finance)",
       "status": "partial",
-      "updatedAt": "2026-12-25",
+      "updatedAt": "2026-12-26",
       "reason": "部分項目無數據（成功 409/414）",
       "url": "https://finance.yahoo.com/"
     },
     "secEdgar": {
       "name": "SEC EDGAR",
       "status": "partial",
-      "updatedAt": "2026-12-25",
+      "updatedAt": "2026-12-26",
       "reason": "部分項目無數據（成功 212/214）",
       "url": "https://www.sec.gov/edgar/"
     },
     "yahooOptions": {
       "name": "Yahoo Finance (yfinance option_chain)",
       "status": "partial",
-      "updatedAt": "2026-12-25",
-      "reason": "部分標的無選擇權數據（成功 197/200，耗時 5.85s）",
+      "updatedAt": "2026-12-26",
+      "reason": "部分標的無選擇權數據（成功 197/200，耗時 5.41s）",
       "url": "https://finance.yahoo.com/"
     },
     "occPcr": {
@@ -50,7 +50,7 @@
       "change": -1.67,
       "observationDate": "2026-12-23",
       "source": "FRED",
-      "updatedAt": "2026-12-25",
+      "updatedAt": "2026-12-26",
       "status": "ok",
       "reason": null
     },
@@ -62,7 +62,7 @@
       "change": 0.0,
       "observationDate": "2026-12-22",
       "source": "FRED",
-      "updatedAt": "2026-12-25",
+      "updatedAt": "2026-12-26",
       "status": "ok",
       "reason": null
     },
@@ -74,7 +74,7 @@
       "change": -0.01,
       "observationDate": "2026-12-22",
       "source": "FRED",
-      "updatedAt": "2026-12-25",
+      "updatedAt": "2026-12-26",
       "status": "ok",
       "reason": null
     },
@@ -86,7 +86,7 @@
       "change": 0.02,
       "observationDate": "2026-12-24",
       "source": "FRED",
-      "updatedAt": "2026-12-25",
+      "updatedAt": "2026-12-26",
       "status": "ok",
       "reason": null
     },
@@ -98,7 +98,7 @@
       "change": 0.0,
       "observationDate": "2026-11-01",
       "source": "FRED",
-      "updatedAt": "2026-12-25",
+      "updatedAt": "2026-12-26",
       "status": "ok",
       "reason": null
     }
@@ -117,7 +117,7 @@
   },
   "optionsSummary": {
     "status": "partial",
-    "reason": "部分標的無選擇權數據（成功 197/200，耗時 5.85s）",
+    "reason": "部分標的無選擇權數據（成功 197/200，耗時 5.41s）",
     "source": "Yahoo Finance (yfinance option_chain)",
     "historyFile": "data/options-history.json",
     "scope": "short_track_all",
@@ -126,7 +126,7 @@
     "wallTieBreakRule": "同一到期日最大未平倉量（OI > 0）→ 成交量較高 → 履約價距離現價較近 → Call 取較高履約價 / Put 取較低履約價。",
     "countingBasis": "以有成功選擇權快照之美股交易日計（非台北產出日）；同一交易日或週末重跑採 upsert 覆蓋，不重複計天。",
     "tradeDate": "2026-12-24",
-    "updatedAt": "2026-12-25",
+    "updatedAt": "2026-12-26",
     "accumulatedDays": 9,
     "firstSnapshotDate": "2026-12-11",
     "latestSnapshotDate": "2026-12-24",
@@ -154,7 +154,7 @@
       "attempted": 200,
       "succeeded": 197,
       "failed": 3,
-      "elapsedSeconds": 5.85
+      "elapsedSeconds": 5.41
     },
     "aggregate": {
       "totalCallVolume": 2601654,
@@ -173,7 +173,7 @@
     "trackName": "長線軌：基本面篩選 × 47 日線左側布局",
     "holdingPeriod": "持有 ≥ 15 日",
     "signalDefinition": "47 日線位階採嚴格 ±2% 劃分：±2% 內標「待回測 47 日線」（目前無止跌確認欄位，尚未完成止跌確認）、小於 -2% 標「跌破47日線・等待止跌」、大於 +2% 標「站上47日線」。基本面需驗證 yfinance 指標（ROE、營收年增、Fwd P/E）與 SEC 申報，任一缺漏即誠實標為部分通過並註明缺失項目。",
-    "updatedAt": "2026-12-25",
+    "updatedAt": "2026-12-26",
     "status": "partial",
     "reason": "部分項目無數據（成功 212/214）",
     "items": [
@@ -229,7 +229,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "MSFT",
@@ -283,7 +283,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "GOOGL",
@@ -298,8 +298,8 @@
         "sma47Slope5dPct": -2.09,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 19.02,
-          "trailingPe": 15.15,
+          "forwardPe": 18.94,
+          "trailingPe": 15.3,
           "roePct": 44.29,
           "roeDistorted": false,
           "roeDistortedRawPct": null,
@@ -317,14 +317,14 @@
             "一般路徑通過（三選二且未觸及 ROE < 10% 硬底線）",
             "ROE 44.3% ≥ 12%",
             "營收年增 +24.7%（正向成長）",
-            "Forward P/E 19.0x 處於合理區間"
+            "Forward P/E 18.9x 處於合理區間"
           ]
         },
         "signalVerdict": "qualified",
         "signalBasis": [
           "收盤相對 47 日線偏離 +1.30%：待回測 47 日線（±2% 區間，目前無止跌確認欄位）",
           "47 日線近 5 日斜率 -2.09%",
-          "基本面通過（已驗證：ROE (44.3%)、營收年增 (+24.7%)、Fwd P/E (19.0x)、SEC 申報 (8-K)）"
+          "基本面通過（已驗證：ROE (44.3%)、營收年增 (+24.7%)、Fwd P/E (18.9x)、SEC 申報 (8-K)）"
         ],
         "secFiling": {
           "status": "ok",
@@ -337,7 +337,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "AMZN",
@@ -353,7 +353,7 @@
         "leftSideZone": "above_sma47",
         "fundamentals": {
           "forwardPe": 25.08,
-          "trailingPe": 22.2,
+          "trailingPe": 22.17,
           "roePct": 27.42,
           "roeDistorted": false,
           "roeDistortedRawPct": null,
@@ -391,7 +391,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "META",
@@ -445,7 +445,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "NVDA",
@@ -499,7 +499,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "BRK-B",
@@ -553,7 +553,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "JPM",
@@ -607,7 +607,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "UNH",
@@ -661,7 +661,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "LLY",
@@ -715,7 +715,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "AVGO",
@@ -769,7 +769,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "COST",
@@ -823,7 +823,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "V",
@@ -877,7 +877,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "MA",
@@ -931,7 +931,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "ORCL",
@@ -985,7 +985,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "CRM",
@@ -1039,7 +1039,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "ADBE",
@@ -1093,7 +1093,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "ACN",
@@ -1147,7 +1147,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "CSCO",
@@ -1201,7 +1201,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "IBM",
@@ -1255,7 +1255,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "INTU",
@@ -1309,7 +1309,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "NOW",
@@ -1363,7 +1363,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "TXN",
@@ -1417,7 +1417,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "QCOM",
@@ -1471,7 +1471,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "AMAT",
@@ -1525,7 +1525,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "LRCX",
@@ -1579,7 +1579,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "KLAC",
@@ -1633,7 +1633,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "ADI",
@@ -1687,7 +1687,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "MU",
@@ -1741,7 +1741,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "AMD",
@@ -1795,7 +1795,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "SNPS",
@@ -1848,7 +1848,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "CDNS",
@@ -1902,7 +1902,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "PANW",
@@ -1955,7 +1955,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "CRWD",
@@ -2008,7 +2008,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "FTNT",
@@ -2062,7 +2062,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "ANET",
@@ -2116,7 +2116,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "APH",
@@ -2170,7 +2170,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "MSI",
@@ -2186,7 +2186,7 @@
         "leftSideZone": "above_sma47",
         "fundamentals": {
           "forwardPe": 29.09,
-          "trailingPe": 45.24,
+          "trailingPe": 45.75,
           "roePct": 76.98,
           "roeDistorted": false,
           "roeDistortedRawPct": null,
@@ -2224,7 +2224,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "ROP",
@@ -2278,7 +2278,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "FICO",
@@ -2330,7 +2330,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "IT",
@@ -2383,7 +2383,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "ADSK",
@@ -2437,7 +2437,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "WDAY",
@@ -2491,7 +2491,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "TEAM",
@@ -2543,7 +2543,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "DDOG",
@@ -2596,7 +2596,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "CTSH",
@@ -2650,7 +2650,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "JNJ",
@@ -2704,7 +2704,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "ABBV",
@@ -2757,7 +2757,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "MRK",
@@ -2810,7 +2810,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "TMO",
@@ -2864,7 +2864,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "ABT",
@@ -2917,7 +2917,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "DHR",
@@ -2970,7 +2970,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "AMGN",
@@ -3024,7 +3024,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "PFE",
@@ -3077,7 +3077,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "ISRG",
@@ -3131,7 +3131,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "SYK",
@@ -3185,7 +3185,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "BSX",
@@ -3239,7 +3239,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "VRTX",
@@ -3293,7 +3293,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "REGN",
@@ -3347,7 +3347,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "GILD",
@@ -3400,7 +3400,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "BMY",
@@ -3454,7 +3454,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "CI",
@@ -3508,7 +3508,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "ELV",
@@ -3562,7 +3562,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "HCA",
@@ -3615,7 +3615,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "CVS",
@@ -3669,7 +3669,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "MCK",
@@ -3722,7 +3722,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "COR",
@@ -3776,7 +3776,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "ZTS",
@@ -3830,7 +3830,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "IDXX",
@@ -3884,7 +3884,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "EW",
@@ -3937,7 +3937,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "BDX",
@@ -3990,7 +3990,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "A",
@@ -4044,7 +4044,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "BAC",
@@ -4098,7 +4098,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "WFC",
@@ -4152,7 +4152,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "GS",
@@ -4206,7 +4206,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "MS",
@@ -4260,7 +4260,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "BLK",
@@ -4314,7 +4314,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "SCHW",
@@ -4368,7 +4368,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "AXP",
@@ -4422,7 +4422,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "SPGI",
@@ -4476,7 +4476,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "MCO",
@@ -4530,7 +4530,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "ICE",
@@ -4584,7 +4584,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "CME",
@@ -4638,7 +4638,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "CB",
@@ -4692,7 +4692,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "PGR",
@@ -4746,7 +4746,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "TRV",
@@ -4800,7 +4800,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "AFL",
@@ -4854,7 +4854,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "ALL",
@@ -4908,7 +4908,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "MMC",
@@ -5009,7 +5009,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "AJG",
@@ -5061,7 +5061,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "USB",
@@ -5115,7 +5115,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "PNC",
@@ -5169,7 +5169,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "TFC",
@@ -5222,7 +5222,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "COF",
@@ -5275,7 +5275,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "BK",
@@ -5376,7 +5376,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "PRU",
@@ -5430,7 +5430,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "GE",
@@ -5484,7 +5484,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "CAT",
@@ -5538,7 +5538,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "RTX",
@@ -5553,8 +5553,8 @@
         "sma47Slope5dPct": 1.04,
         "leftSideZone": "above_sma47",
         "fundamentals": {
-          "forwardPe": 26.11,
-          "trailingPe": 33.5,
+          "forwardPe": 26.15,
+          "trailingPe": 34.37,
           "roePct": 12.85,
           "roeDistorted": false,
           "roeDistortedRawPct": null,
@@ -5564,7 +5564,7 @@
           "marketCapUsd": 285244751872.0,
           "freeCashflowUsd": 8301749760.0,
           "operatingMarginPct": 13.11,
-          "pegRatio": 2.35,
+          "pegRatio": 2.36,
           "passesFilter": true,
           "passType": "standard",
           "trackLabel": null,
@@ -5592,7 +5592,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "HON",
@@ -5646,7 +5646,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "UNP",
@@ -5700,7 +5700,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "UPS",
@@ -5754,7 +5754,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "DE",
@@ -5808,7 +5808,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "LMT",
@@ -5862,7 +5862,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "NOC",
@@ -5916,7 +5916,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "GD",
@@ -5970,7 +5970,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "ETN",
@@ -6024,7 +6024,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "ITW",
@@ -6078,7 +6078,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "EMR",
@@ -6132,7 +6132,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "PH",
@@ -6186,7 +6186,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "TDG",
@@ -6239,7 +6239,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "WM",
@@ -6293,7 +6293,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "RSG",
@@ -6347,7 +6347,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "CSX",
@@ -6401,7 +6401,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "NSC",
@@ -6455,7 +6455,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "FDX",
@@ -6509,7 +6509,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "CTAS",
@@ -6563,7 +6563,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "PCAR",
@@ -6617,7 +6617,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "GWW",
@@ -6671,7 +6671,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "FAST",
@@ -6725,7 +6725,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "URI",
@@ -6779,7 +6779,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "ODFL",
@@ -6833,7 +6833,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "TT",
@@ -6887,7 +6887,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "CARR",
@@ -6940,7 +6940,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "HD",
@@ -6994,7 +6994,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "LOW",
@@ -7047,7 +7047,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "MCD",
@@ -7100,7 +7100,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "SBUX",
@@ -7153,7 +7153,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "NKE",
@@ -7207,7 +7207,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "TJX",
@@ -7261,7 +7261,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "BKNG",
@@ -7314,7 +7314,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "MAR",
@@ -7367,7 +7367,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "HLT",
@@ -7420,7 +7420,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "CMG",
@@ -7474,7 +7474,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "ORLY",
@@ -7527,7 +7527,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "AZO",
@@ -7580,7 +7580,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "ROST",
@@ -7634,7 +7634,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "DHI",
@@ -7688,7 +7688,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "LEN",
@@ -7741,7 +7741,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "NVR",
@@ -7795,7 +7795,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "GM",
@@ -7848,7 +7848,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "F",
@@ -7901,7 +7901,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "TSLA",
@@ -7954,7 +7954,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "YUM",
@@ -8007,7 +8007,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "WMT",
@@ -8061,7 +8061,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "PG",
@@ -8115,7 +8115,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "KO",
@@ -8169,7 +8169,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "PEP",
@@ -8223,7 +8223,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "PM",
@@ -8276,7 +8276,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "MO",
@@ -8329,7 +8329,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "MDLZ",
@@ -8383,7 +8383,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "CL",
@@ -8437,7 +8437,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "TGT",
@@ -8491,7 +8491,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "KR",
@@ -8545,7 +8545,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "SYY",
@@ -8599,7 +8599,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "GIS",
@@ -8652,7 +8652,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "HSY",
@@ -8706,7 +8706,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "KMB",
@@ -8760,7 +8760,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "STZ",
@@ -8814,7 +8814,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "MNST",
@@ -8868,7 +8868,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "NFLX",
@@ -8922,7 +8922,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "DIS",
@@ -8975,7 +8975,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "CMCSA",
@@ -9029,7 +9029,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "TMUS",
@@ -9083,7 +9083,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "VZ",
@@ -9137,7 +9137,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "T",
@@ -9191,7 +9191,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "CHTR",
@@ -9244,7 +9244,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "TTWO",
@@ -9297,7 +9297,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "XOM",
@@ -9351,7 +9351,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "CVX",
@@ -9405,7 +9405,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "COP",
@@ -9459,7 +9459,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "EOG",
@@ -9513,7 +9513,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "SLB",
@@ -9567,7 +9567,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "MPC",
@@ -9621,7 +9621,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "PSX",
@@ -9675,7 +9675,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "VLO",
@@ -9729,7 +9729,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "WMB",
@@ -9783,7 +9783,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "KMI",
@@ -9837,7 +9837,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "LIN",
@@ -9891,7 +9891,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "SHW",
@@ -9906,7 +9906,7 @@
         "sma47Slope5dPct": 0.4,
         "leftSideZone": "in_zone",
         "fundamentals": {
-          "forwardPe": 26.39,
+          "forwardPe": 26.41,
           "trailingPe": 31.91,
           "roePct": 63.7,
           "roeDistorted": false,
@@ -9945,7 +9945,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "APD",
@@ -9998,7 +9998,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "ECL",
@@ -10052,7 +10052,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "FCX",
@@ -10106,7 +10106,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "NEM",
@@ -10160,7 +10160,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "VMC",
@@ -10214,7 +10214,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "NEE",
@@ -10268,7 +10268,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "SO",
@@ -10322,7 +10322,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "DUK",
@@ -10376,7 +10376,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "CEG",
@@ -10430,7 +10430,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "AEP",
@@ -10484,7 +10484,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "SRE",
@@ -10537,7 +10537,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "D",
@@ -10589,7 +10589,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "PLD",
@@ -10642,7 +10642,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "AMT",
@@ -10696,7 +10696,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "EQIX",
@@ -10750,7 +10750,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "WELL",
@@ -10803,7 +10803,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "SPG",
@@ -10857,7 +10857,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "O",
@@ -10910,7 +10910,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "ROK",
@@ -10964,7 +10964,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "ZBRA",
@@ -11018,7 +11018,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "CGNX",
@@ -11072,7 +11072,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "TER",
@@ -11126,7 +11126,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "DGII",
@@ -11178,7 +11178,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "MRCY",
@@ -11231,7 +11231,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "GEV",
@@ -11285,7 +11285,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "HUBB",
@@ -11339,7 +11339,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "NVT",
@@ -11393,7 +11393,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "MOD",
@@ -11447,7 +11447,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "COHR",
@@ -11499,7 +11499,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "LITE",
@@ -11551,7 +11551,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "CRDO",
@@ -11605,7 +11605,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       },
       {
         "symbol": "GLW",
@@ -11659,7 +11659,7 @@
           "source": "SEC EDGAR"
         },
         "priceSource": "yfinance",
-        "updatedAt": "2026-12-25"
+        "updatedAt": "2026-12-26"
       }
     ]
   },
@@ -11668,7 +11668,7 @@
     "trackName": "短線軌：資金流訊號",
     "holdingPeriod": "持有 1–5 日",
     "signalDefinition": "以 20 日相對量比（RVOL ≥ 1.3x）、20 日資金流量指標（CMF ≥ +0.05）、OBV 近 5 日趨勢及當日收盤位階（CLV）偵測短期資金動能，嚴格區隔長線部位。",
-    "updatedAt": "2026-12-25",
+    "updatedAt": "2026-12-26",
     "status": "partial",
     "reason": "部分項目無數據（成功 197/200）",
     "items": [
@@ -11696,7 +11696,7 @@
           "當日收盤位階 CLV +0.06"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -11752,7 +11752,7 @@
           "當日收盤位階 CLV -0.84"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -11808,7 +11808,7 @@
           "當日收盤位階 CLV -0.57"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -11864,7 +11864,7 @@
           "當日收盤位階 CLV -0.07"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -11920,7 +11920,7 @@
           "當日收盤位階 CLV -0.02"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -11976,7 +11976,7 @@
           "當日收盤位階 CLV -0.14"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -12032,7 +12032,7 @@
           "當日收盤位階 CLV +0.36"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -12088,7 +12088,7 @@
           "當日收盤位階 CLV +0.66"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -12144,7 +12144,7 @@
           "當日收盤位階 CLV -0.22"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -12200,7 +12200,7 @@
           "當日收盤位階 CLV -0.65"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -12256,7 +12256,7 @@
           "當日收盤位階 CLV -0.15"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -12312,7 +12312,7 @@
           "當日收盤位階 CLV +0.88"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -12368,7 +12368,7 @@
           "當日收盤位階 CLV +0.89"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -12424,7 +12424,7 @@
           "當日收盤位階 CLV -0.07"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -12480,7 +12480,7 @@
           "當日收盤位階 CLV +0.25"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -12536,7 +12536,7 @@
           "當日收盤位階 CLV +0.84"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -12592,7 +12592,7 @@
           "當日收盤位階 CLV -0.32"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -12648,7 +12648,7 @@
           "當日收盤位階 CLV +0.03"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -12704,7 +12704,7 @@
           "當日收盤位階 CLV +1.00"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -12760,7 +12760,7 @@
           "當日收盤位階 CLV +0.63"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -12816,7 +12816,7 @@
           "當日收盤位階 CLV +0.97"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -12872,7 +12872,7 @@
           "當日收盤位階 CLV +0.59"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -12928,7 +12928,7 @@
           "當日收盤位階 CLV -0.24"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -12984,7 +12984,7 @@
           "當日收盤位階 CLV +0.96"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -13040,7 +13040,7 @@
           "當日收盤位階 CLV +0.89"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -13096,7 +13096,7 @@
           "當日收盤位階 CLV +0.90"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -13152,7 +13152,7 @@
           "當日收盤位階 CLV +0.86"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -13208,7 +13208,7 @@
           "當日收盤位階 CLV -0.37"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -13264,7 +13264,7 @@
           "當日收盤位階 CLV +0.82"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -13320,7 +13320,7 @@
           "當日收盤位階 CLV -1.00"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -13376,7 +13376,7 @@
           "當日收盤位階 CLV -0.62"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -13432,7 +13432,7 @@
           "當日收盤位階 CLV -0.48"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -13488,7 +13488,7 @@
           "當日收盤位階 CLV +0.90"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -13544,7 +13544,7 @@
           "當日收盤位階 CLV +0.53"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -13600,7 +13600,7 @@
           "當日收盤位階 CLV +0.19"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -13656,7 +13656,7 @@
           "當日收盤位階 CLV +0.72"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -13712,7 +13712,7 @@
           "當日收盤位階 CLV +0.42"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -13768,7 +13768,7 @@
           "當日收盤位階 CLV +0.43"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -13824,7 +13824,7 @@
           "當日收盤位階 CLV -0.34"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -13880,7 +13880,7 @@
           "當日收盤位階 CLV +0.16"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -13936,7 +13936,7 @@
           "當日收盤位階 CLV -0.36"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -13992,7 +13992,7 @@
           "當日收盤位階 CLV -0.23"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -14048,7 +14048,7 @@
           "當日收盤位階 CLV -0.22"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -14104,7 +14104,7 @@
           "當日收盤位階 CLV -0.23"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -14160,7 +14160,7 @@
           "當日收盤位階 CLV -0.45"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -14216,7 +14216,7 @@
           "當日收盤位階 CLV -0.35"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -14272,7 +14272,7 @@
           "當日收盤位階 CLV +0.10"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -14328,7 +14328,7 @@
           "當日收盤位階 CLV -0.51"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -14384,7 +14384,7 @@
           "當日收盤位階 CLV -0.00"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -14440,7 +14440,7 @@
           "當日收盤位階 CLV -0.58"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -14496,7 +14496,7 @@
           "當日收盤位階 CLV -0.30"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -14552,7 +14552,7 @@
           "當日收盤位階 CLV +0.54"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -14608,7 +14608,7 @@
           "當日收盤位階 CLV +0.44"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -14664,7 +14664,7 @@
           "當日收盤位階 CLV -0.19"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -14720,7 +14720,7 @@
           "當日收盤位階 CLV +0.29"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -14776,7 +14776,7 @@
           "當日收盤位階 CLV -0.32"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -14832,7 +14832,7 @@
           "當日收盤位階 CLV +0.29"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -14888,7 +14888,7 @@
           "當日收盤位階 CLV -0.57"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -14944,7 +14944,7 @@
           "當日收盤位階 CLV +0.48"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -15000,7 +15000,7 @@
           "當日收盤位階 CLV +0.45"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -15056,7 +15056,7 @@
           "當日收盤位階 CLV -0.32"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -15112,7 +15112,7 @@
           "當日收盤位階 CLV -0.18"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -15168,7 +15168,7 @@
           "當日收盤位階 CLV -0.02"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -15224,7 +15224,7 @@
           "當日收盤位階 CLV -0.58"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -15280,7 +15280,7 @@
           "當日收盤位階 CLV +0.00"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -15336,7 +15336,7 @@
           "當日收盤位階 CLV +0.86"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -15392,7 +15392,7 @@
           "當日收盤位階 CLV +0.29"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -15448,7 +15448,7 @@
           "當日收盤位階 CLV -0.81"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -15504,7 +15504,7 @@
           "當日收盤位階 CLV -0.51"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -15560,7 +15560,7 @@
           "當日收盤位階 CLV +0.99"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -15616,7 +15616,7 @@
           "當日收盤位階 CLV +0.55"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -15672,7 +15672,7 @@
           "當日收盤位階 CLV +0.42"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -15728,7 +15728,7 @@
           "當日收盤位階 CLV +0.44"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -15784,7 +15784,7 @@
           "當日收盤位階 CLV +0.45"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -15840,7 +15840,7 @@
           "當日收盤位階 CLV +0.37"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -15896,7 +15896,7 @@
           "當日收盤位階 CLV +0.22"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -15952,7 +15952,7 @@
           "當日收盤位階 CLV +0.86"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -16008,7 +16008,7 @@
           "當日收盤位階 CLV +0.15"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -16064,7 +16064,7 @@
           "當日收盤位階 CLV +0.84"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -16120,7 +16120,7 @@
           "當日收盤位階 CLV +0.29"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -16176,7 +16176,7 @@
           "當日收盤位階 CLV -0.29"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -16232,7 +16232,7 @@
           "當日收盤位階 CLV -0.53"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -16288,7 +16288,7 @@
           "當日收盤位階 CLV -0.36"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -16389,7 +16389,7 @@
           "當日收盤位階 CLV +0.42"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -16445,7 +16445,7 @@
           "當日收盤位階 CLV +0.84"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -16501,7 +16501,7 @@
           "當日收盤位階 CLV +0.73"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -16557,7 +16557,7 @@
           "當日收盤位階 CLV +0.32"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -16613,7 +16613,7 @@
           "當日收盤位階 CLV +0.02"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -16669,7 +16669,7 @@
           "當日收盤位階 CLV +0.26"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -16725,7 +16725,7 @@
           "當日收盤位階 CLV -0.22"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -16781,7 +16781,7 @@
           "當日收盤位階 CLV +0.95"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -16837,7 +16837,7 @@
           "當日收盤位階 CLV +1.00"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -16893,7 +16893,7 @@
           "當日收盤位階 CLV +0.80"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -16949,7 +16949,7 @@
           "當日收盤位階 CLV +0.34"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -17005,7 +17005,7 @@
           "當日收盤位階 CLV -0.08"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -17061,7 +17061,7 @@
           "當日收盤位階 CLV -0.35"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -17117,7 +17117,7 @@
           "當日收盤位階 CLV -0.39"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -17173,7 +17173,7 @@
           "當日收盤位階 CLV -0.73"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -17229,7 +17229,7 @@
           "當日收盤位階 CLV -0.39"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -17285,7 +17285,7 @@
           "當日收盤位階 CLV +0.78"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -17341,7 +17341,7 @@
           "當日收盤位階 CLV +0.33"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -17397,7 +17397,7 @@
           "當日收盤位階 CLV -0.84"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -17453,7 +17453,7 @@
           "當日收盤位階 CLV +0.95"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -17509,7 +17509,7 @@
           "當日收盤位階 CLV -0.04"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -17565,7 +17565,7 @@
           "當日收盤位階 CLV +0.49"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -17621,7 +17621,7 @@
           "當日收盤位階 CLV +0.77"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -17677,7 +17677,7 @@
           "當日收盤位階 CLV +0.62"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -17733,7 +17733,7 @@
           "當日收盤位階 CLV +0.40"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -17789,7 +17789,7 @@
           "當日收盤位階 CLV +0.04"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -17845,7 +17845,7 @@
           "當日收盤位階 CLV -0.04"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -17901,7 +17901,7 @@
           "當日收盤位階 CLV +0.56"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -17957,7 +17957,7 @@
           "當日收盤位階 CLV +0.47"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -18013,7 +18013,7 @@
           "當日收盤位階 CLV +0.92"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -18114,7 +18114,7 @@
           "當日收盤位階 CLV -0.00"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -18170,7 +18170,7 @@
           "當日收盤位階 CLV +0.09"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -18226,7 +18226,7 @@
           "當日收盤位階 CLV -0.71"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -18282,7 +18282,7 @@
           "當日收盤位階 CLV +0.98"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -18338,7 +18338,7 @@
           "當日收盤位階 CLV +0.85"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -18394,7 +18394,7 @@
           "當日收盤位階 CLV +0.55"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -18450,7 +18450,7 @@
           "當日收盤位階 CLV -0.93"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -18506,7 +18506,7 @@
           "當日收盤位階 CLV +0.36"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -18562,7 +18562,7 @@
           "當日收盤位階 CLV +0.59"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -18618,7 +18618,7 @@
           "當日收盤位階 CLV +0.51"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -18674,7 +18674,7 @@
           "當日收盤位階 CLV +0.37"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -18730,7 +18730,7 @@
           "當日收盤位階 CLV +0.93"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -18786,7 +18786,7 @@
           "當日收盤位階 CLV +0.68"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -18842,7 +18842,7 @@
           "當日收盤位階 CLV -0.43"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -18898,7 +18898,7 @@
           "當日收盤位階 CLV -0.92"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -18954,7 +18954,7 @@
           "當日收盤位階 CLV +0.24"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -19010,7 +19010,7 @@
           "當日收盤位階 CLV +0.41"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -19066,7 +19066,7 @@
           "當日收盤位階 CLV +0.02"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -19122,7 +19122,7 @@
           "當日收盤位階 CLV +0.43"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -19178,7 +19178,7 @@
           "當日收盤位階 CLV +0.95"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -19234,7 +19234,7 @@
           "當日收盤位階 CLV +0.53"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -19290,7 +19290,7 @@
           "當日收盤位階 CLV +0.24"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -19346,7 +19346,7 @@
           "當日收盤位階 CLV +0.15"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -19402,7 +19402,7 @@
           "當日收盤位階 CLV +0.85"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -19458,7 +19458,7 @@
           "當日收盤位階 CLV +0.85"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -19514,7 +19514,7 @@
           "當日收盤位階 CLV +0.72"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -19570,7 +19570,7 @@
           "當日收盤位階 CLV +0.46"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -19626,7 +19626,7 @@
           "當日收盤位階 CLV +0.65"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -19682,7 +19682,7 @@
           "當日收盤位階 CLV +0.44"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -19738,7 +19738,7 @@
           "當日收盤位階 CLV +0.14"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -19794,7 +19794,7 @@
           "當日收盤位階 CLV +0.33"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -19850,7 +19850,7 @@
           "當日收盤位階 CLV -0.28"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -19906,7 +19906,7 @@
           "當日收盤位階 CLV -0.58"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -19962,7 +19962,7 @@
           "當日收盤位階 CLV -0.49"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -20018,7 +20018,7 @@
           "當日收盤位階 CLV +0.21"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -20074,7 +20074,7 @@
           "當日收盤位階 CLV -0.14"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -20130,7 +20130,7 @@
           "當日收盤位階 CLV +0.20"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -20186,7 +20186,7 @@
           "當日收盤位階 CLV +0.86"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -20242,7 +20242,7 @@
           "當日收盤位階 CLV +0.14"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -20298,7 +20298,7 @@
           "當日收盤位階 CLV +0.48"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -20354,7 +20354,7 @@
           "當日收盤位階 CLV +0.84"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -20410,7 +20410,7 @@
           "當日收盤位階 CLV +0.84"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -20466,7 +20466,7 @@
           "當日收盤位階 CLV +0.60"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -20522,7 +20522,7 @@
           "當日收盤位階 CLV +0.72"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -20578,7 +20578,7 @@
           "當日收盤位階 CLV +0.90"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -20634,7 +20634,7 @@
           "當日收盤位階 CLV +0.31"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -20690,7 +20690,7 @@
           "當日收盤位階 CLV +0.83"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -20746,7 +20746,7 @@
           "當日收盤位階 CLV +0.12"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -20802,7 +20802,7 @@
           "當日收盤位階 CLV +0.47"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -20858,7 +20858,7 @@
           "當日收盤位階 CLV -0.10"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -20914,7 +20914,7 @@
           "當日收盤位階 CLV +0.21"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -20970,7 +20970,7 @@
           "當日收盤位階 CLV -0.59"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -21026,7 +21026,7 @@
           "當日收盤位階 CLV +0.29"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -21082,7 +21082,7 @@
           "當日收盤位階 CLV +0.88"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -21138,7 +21138,7 @@
           "當日收盤位階 CLV +1.00"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -21194,7 +21194,7 @@
           "當日收盤位階 CLV +0.83"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -21250,7 +21250,7 @@
           "當日收盤位階 CLV +0.41"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -21306,7 +21306,7 @@
           "當日收盤位階 CLV +0.23"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -21362,7 +21362,7 @@
           "當日收盤位階 CLV +0.63"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -21418,7 +21418,7 @@
           "當日收盤位階 CLV +0.72"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -21474,7 +21474,7 @@
           "當日收盤位階 CLV +0.84"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -21530,7 +21530,7 @@
           "當日收盤位階 CLV +0.25"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -21586,7 +21586,7 @@
           "當日收盤位階 CLV -0.61"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -21642,7 +21642,7 @@
           "當日收盤位階 CLV -0.86"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -21698,7 +21698,7 @@
           "當日收盤位階 CLV -0.80"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -21754,7 +21754,7 @@
           "當日收盤位階 CLV -0.03"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -21810,7 +21810,7 @@
           "當日收盤位階 CLV +0.85"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -21866,7 +21866,7 @@
           "當日收盤位階 CLV +0.05"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -21922,7 +21922,7 @@
           "當日收盤位階 CLV +0.33"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -21978,7 +21978,7 @@
           "當日收盤位階 CLV -0.43"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -22034,7 +22034,7 @@
           "當日收盤位階 CLV +0.38"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -22090,7 +22090,7 @@
           "當日收盤位階 CLV -0.66"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -22146,7 +22146,7 @@
           "當日收盤位階 CLV -0.67"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -22202,7 +22202,7 @@
           "當日收盤位階 CLV -0.27"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -22258,7 +22258,7 @@
           "當日收盤位階 CLV +0.45"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -22314,7 +22314,7 @@
           "當日收盤位階 CLV -0.74"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -22370,7 +22370,7 @@
           "當日收盤位階 CLV -0.21"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -22426,7 +22426,7 @@
           "當日收盤位階 CLV +0.06"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -22482,7 +22482,7 @@
           "當日收盤位階 CLV +0.79"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -22538,7 +22538,7 @@
           "當日收盤位階 CLV +0.77"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -22594,7 +22594,7 @@
           "當日收盤位階 CLV +0.54"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -22650,7 +22650,7 @@
           "當日收盤位階 CLV +0.87"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -22706,7 +22706,7 @@
           "當日收盤位階 CLV +1.00"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
@@ -22807,7 +22807,7 @@
           "當日收盤位階 CLV -0.56"
         ],
         "source": "yfinance",
-        "updatedAt": "2026-12-25",
+        "updatedAt": "2026-12-26",
         "options": {
           "status": "ok",
           "reason": null,
