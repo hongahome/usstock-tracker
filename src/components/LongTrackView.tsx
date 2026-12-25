@@ -174,9 +174,17 @@ export function LongTrackView({ track }: LongTrackViewProps) {
         </div>
 
         <div className="space-y-1.5">
-          <div className="font-semibold text-slate-900">基本面與資料完整度（來源：yfinance）</div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="font-semibold text-slate-900">基本面與資料完整度（來源：yfinance）</span>
+            {evalResult.trackLabel && (
+              <span className="border border-indigo-200 bg-indigo-50 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-800 whitespace-nowrap">
+                {evalResult.trackLabel}
+              </span>
+            )}
+          </div>
           <div className={evalResult.fundamentalClassName}>
             驗證結果：{evalResult.fundamentalLabel}
+            {evalResult.passType === 'growth' && '（成長路徑通過）'}
           </div>
           <div className="text-slate-700">
             已驗證欄位：{evalResult.verifiedFields.length > 0 ? evalResult.verifiedFields.join('、') : '無'}
@@ -191,6 +199,18 @@ export function LongTrackView({ track }: LongTrackViewProps) {
             <span>{fmtPercent(item.fundamentals.revenueGrowthPct)}</span>
             <span className="text-slate-500">毛利率</span>
             <span>{fmtPercent(item.fundamentals.grossMarginPct, false)}</span>
+            <span className="text-slate-500">PEG (Fwd P/E ÷ 營收年增)</span>
+            <span>{evalResult.pegRatio !== null ? fmtNumber(evalResult.pegRatio, 2) : '無數據'}</span>
+            <span className="text-slate-500">TTM 自由現金流 (FCF)</span>
+            <span>{fmtCompactUsd(item.fundamentals.freeCashflowUsd ?? null)}</span>
+            <span className="text-slate-500">營業利益率</span>
+            <span>{fmtPercent(item.fundamentals.operatingMarginPct ?? null)}</span>
+            <span className="text-slate-500">ROE</span>
+            <span>
+              {evalResult.roeDistorted
+                ? '不適用 (N/A · 股東權益 ≤ 0)'
+                : fmtPercent(item.fundamentals.roePct, false)}
+            </span>
             <span className="text-slate-500">Trailing P/E</span>
             <span>
               {item.fundamentals.trailingPe !== null
@@ -200,9 +220,11 @@ export function LongTrackView({ track }: LongTrackViewProps) {
             <span className="text-slate-500">負債權益比</span>
             <span>{fmtNumber(item.fundamentals.debtToEquity, 1)}</span>
           </div>
-          {item.fundamentals.filterReasons.length > 0 && (
-            <div className="pt-1 text-slate-600">
-              yfinance 條件明細：{item.fundamentals.filterReasons.join('；')}
+          {evalResult.filterReasons.length > 0 && (
+            <div className="pt-1 text-slate-600 space-y-0.5">
+              {evalResult.filterReasons.map((reason) => (
+                <div key={reason}>{reason}</div>
+              ))}
             </div>
           )}
         </div>
@@ -393,7 +415,14 @@ export function LongTrackView({ track }: LongTrackViewProps) {
                           </div>
 
                           <div className="px-3 py-3">
-                            <div className="font-mono-tabular font-semibold text-slate-900">{item.symbol}</div>
+                            <div className="flex items-center gap-1.5">
+                              <span className="font-mono-tabular font-semibold text-slate-900">{item.symbol}</span>
+                              {evalResult.trackLabel && (
+                                <span className="border border-indigo-200 bg-indigo-50 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-800 whitespace-nowrap shrink-0">
+                                  {evalResult.trackLabel}
+                                </span>
+                              )}
+                            </div>
                             <div className="truncate max-w-[170px] text-xs text-slate-500">
                               {item.companyName ?? '無數據'}
                             </div>
@@ -422,7 +451,9 @@ export function LongTrackView({ track }: LongTrackViewProps) {
                           </div>
 
                           <div className="px-3 py-3 text-right font-mono-tabular text-slate-700">
-                            {fmtPercent(item.fundamentals.roePct, false)}
+                            {evalResult.roeDistorted
+                              ? '不適用'
+                              : fmtPercent(item.fundamentals.roePct, false)}
                           </div>
 
                           <div className="px-3 py-3 text-right font-mono-tabular text-slate-700">
@@ -432,8 +463,15 @@ export function LongTrackView({ track }: LongTrackViewProps) {
                           </div>
 
                           <div className="px-3 py-3 text-xs space-y-0.5">
-                            <div className={evalResult.positionClassName}>
-                              {evalResult.positionLabel}
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className={evalResult.positionClassName}>
+                                {evalResult.positionLabel}
+                              </span>
+                              {evalResult.trackLabel && (
+                                <span className="border border-indigo-200 bg-indigo-50 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-800 whitespace-nowrap">
+                                  {evalResult.trackLabel}
+                                </span>
+                              )}
                             </div>
                             <div className={evalResult.fundamentalClassName}>
                               {evalResult.fundamentalLabel}
@@ -499,6 +537,11 @@ export function LongTrackView({ track }: LongTrackViewProps) {
                           <span className="font-mono-tabular text-sm font-semibold text-slate-900">
                             {item.symbol}
                           </span>
+                          {evalResult.trackLabel && (
+                            <span className="border border-indigo-200 bg-indigo-50 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-800 whitespace-nowrap">
+                              {evalResult.trackLabel}
+                            </span>
+                          )}
                           <span className="text-slate-300" aria-hidden="true">·</span>
                           <span className={`text-xs ${evalResult.positionClassName}`}>
                             {evalResult.positionLabel}
@@ -541,7 +584,10 @@ export function LongTrackView({ track }: LongTrackViewProps) {
                       <div>
                         <span className="text-slate-500 block">ROE / Fwd PE</span>
                         <span className="font-mono-tabular text-slate-800">
-                          {fmtPercent(item.fundamentals.roePct, false)} /{' '}
+                          {evalResult.roeDistorted
+                            ? '不適用'
+                            : fmtPercent(item.fundamentals.roePct, false)}{' '}
+                          /{' '}
                           {item.fundamentals.forwardPe !== null
                             ? `${fmtNumber(item.fundamentals.forwardPe, 1)}x`
                             : '無數據'}

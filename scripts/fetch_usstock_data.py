@@ -41,6 +41,7 @@ import pandas as pd
 import requests
 import yfinance as yf
 
+from long_fundamentals import evaluate_long_fundamentals
 from options_pipeline import (
     OPTIONS_SOURCE_NAME,
     OPTIONS_SOURCE_URL,
@@ -604,12 +605,102 @@ def download_history_batches(symbols: list[str]) -> tuple[dict[str, pd.DataFrame
     return history_cache, error_cache
 
 
-def fetch_single_info(symbol: str) -> tuple[str, dict[str, Any]]:
-    """Fetch yfinance Ticker.info for one symbol with retry/backoff; never raises."""
+def _extract_ttm_fcf_from_quarterly(ticker: yf.Ticker) -> float | None:
+    """Compute TTM Free Cash Flow from latest 4 non-null quarters when info.freeCashflow is missing."""
+    try:
+        qcf = ticker.quarterly_cashflow
+        if qcf is None or qcf.empty:
+            return None
+        if "Free Cash Flow" in qcf.index:
+            vals = qcf.loc["Free Cash Flow"].dropna().iloc[:4]
+            if len(vals) == 4:
+                return safe_float(float(vals.sum()), 0)
+        if "Operating Cash Flow" in qcf.index and "Capital Expenditure" in qcf.index:
+            ocf = qcf.loc["Operating Cash Flow"].dropna().iloc[:4]
+            capex = qcf.loc["Capital Expenditure"].dropna().iloc[:4]
+            common_cols = [c for c in ocf.index if c in capex.index][:4]
+            if len(common_cols) == 4:
+                # yfinance reports Capital Expenditure as negative; guard sign defensively
+                total = 0.0
+                for c in common_cols:
+                    o_val = float(ocf[c])
+                    c_val = float(capex[c])
+                    total += o_val + (c_val if c_val <= 0 else -c_val)
+                return safe_float(total, 0)
+    except Exception:
+        return None
+    return None
+
+
+def _extract_ttm_op_margin_from_quarterly(ticker: yf.Ticker) -> float | None:
+    """Compute TTM Operating Margin (decimal) from latest 4 quarters when info.operatingMargins is missing."""
+    try:
+        qis = ticker.quarterly_income_stmt
+        if qis is None or qis.empty:
+            return None
+        if "Operating Income" in qis.index and "Total Revenue" in qis.index:
+            op_inc = qis.loc["Operating Income"].dropna().iloc[:4]
+            rev = qis.loc["Total Revenue"].dropna().iloc[:4]
+            common_cols = [c for c in op_inc.index if c in rev.index][:4]
+            if len(common_cols) == 4:
+                rev_sum = float(sum(float(rev[c]) for c in common_cols))
+                if rev_sum > 0:
+                    op_sum = float(sum(float(op_inc[c]) for c in common_cols))
+                    return safe_float(op_sum / rev_sum, 4)
+    except Exception:
+        return None
+    return None
+
+
+def _extract_latest_equity_from_quarterly(ticker: yf.Ticker) -> float | None:
+    """Extract latest quarterly Stockholders Equity when info.bookValue is missing."""
+    try:
+        qbs = ticker.quarterly_balance_sheet
+        if qbs is None or qbs.empty:
+            return None
+        for row_name in ("Stockholders Equity", "Common Stock Equity", "Total Equity Gross Minority Interest"):
+            if row_name in qbs.index:
+                vals = qbs.loc[row_name].dropna()
+                if not vals.empty:
+                    return safe_float(float(vals.iloc[0]), 0)
+    except Exception:
+        return None
+    return None
+
+
+def fetch_single_info(symbol: str, enrich_long_fields: bool = False) -> tuple[str, dict[str, Any]]:
+    """
+    Fetch yfinance Ticker.info for one symbol with retry/backoff; never raises.
+    When enrich_long_fields=True, performs targeted quarterly statement fallbacks
+    ONLY when bookValue/freeCashflow/operatingMargins are missing on long-track
+    growth-path candidates so normal stocks incur zero extra requests.
+    """
     for attempt in range(YF_INFO_RETRIES):
         try:
-            info = yf.Ticker(symbol).info
+            ticker = yf.Ticker(symbol)
+            info = ticker.info
             if isinstance(info, dict) and info:
+                if enrich_long_fields:
+                    bv = safe_float(info.get("bookValue"), 4)
+                    if bv is None:
+                        eq_fb = _extract_latest_equity_from_quarterly(ticker)
+                        if eq_fb is not None:
+                            info["_stockholdersEquityFallback"] = eq_fb
+
+                    roe_raw = safe_float(info.get("returnOnEquity"), 4)
+                    eq_val = info.get("_stockholdersEquityFallback")
+                    is_distorted = (bv is not None and bv <= 0) or (eq_val is not None and eq_val <= 0)
+                    might_need_guardrail = is_distorted or (roe_raw is None) or (roe_raw < 0.10)
+
+                    if might_need_guardrail:
+                        if safe_float(info.get("freeCashflow"), 0) is None:
+                            fcf_fb = _extract_ttm_fcf_from_quarterly(ticker)
+                            if fcf_fb is not None:
+                                info["_freeCashflowTtmFallback"] = fcf_fb
+                        if safe_float(info.get("operatingMargins"), 4) is None:
+                            opm_fb = _extract_ttm_op_margin_from_quarterly(ticker)
+                            if opm_fb is not None:
+                                info["_operatingMarginsTtmFallback"] = opm_fb
                 return symbol, info
         except Exception:
             pass
@@ -618,14 +709,21 @@ def fetch_single_info(symbol: str) -> tuple[str, dict[str, Any]]:
     return symbol, {}
 
 
-def fetch_info_concurrently(symbols: list[str]) -> dict[str, dict[str, Any]]:
+def fetch_info_concurrently(
+    symbols: list[str],
+    long_symbols: set[str] | None = None,
+) -> dict[str, dict[str, Any]]:
     """Fetch yfinance Ticker.info across unique symbols with bounded concurrency."""
     unique_symbols = dedupe_preserve_order(symbols)
+    long_set = long_symbols or set()
     info_cache: dict[str, dict[str, Any]] = {}
     lock = threading.Lock()
 
     with ThreadPoolExecutor(max_workers=YF_INFO_WORKERS) as executor:
-        futures = {executor.submit(fetch_single_info, sym): sym for sym in unique_symbols}
+        futures = {
+            executor.submit(fetch_single_info, sym, sym in long_set): sym
+            for sym in unique_symbols
+        }
         for future in as_completed(futures):
             sym = futures[future]
             try:
@@ -670,11 +768,18 @@ def build_long_track_item(
                     "forwardPe": None,
                     "trailingPe": None,
                     "roePct": None,
+                    "roeDistorted": False,
+                    "roeDistortedRawPct": None,
                     "revenueGrowthPct": None,
                     "grossMarginPct": None,
                     "debtToEquity": None,
                     "marketCapUsd": None,
+                    "freeCashflowUsd": None,
+                    "operatingMarginPct": None,
+                    "pegRatio": None,
                     "passesFilter": None,
+                    "passType": None,
+                    "trackLabel": None,
                     "filterReasons": ["無股價/基本面數據"],
                 },
                 "signalVerdict": "no_data",
@@ -719,8 +824,15 @@ def build_long_track_item(
         sector = info.get("sector")
         forward_pe = safe_float(info.get("forwardPE"), 2)
         trailing_pe = safe_float(info.get("trailingPE"), 2)
+
+        book_value = safe_float(info.get("bookValue"), 4)
+        equity_fb = safe_float(info.get("_stockholdersEquityFallback"), 0)
+        roe_distorted = (book_value is not None and book_value <= 0) or (
+            book_value is None and equity_fb is not None and equity_fb <= 0
+        )
+
         roe_raw = safe_float(info.get("returnOnEquity"), 4)
-        roe_pct = safe_float(roe_raw * 100.0, 2) if roe_raw is not None else None
+        raw_roe_pct = safe_float(roe_raw * 100.0, 2) if roe_raw is not None else None
         rev_raw = safe_float(info.get("revenueGrowth"), 4)
         rev_growth_pct = safe_float(rev_raw * 100.0, 2) if rev_raw is not None else None
         gm_raw = safe_float(info.get("grossMargins"), 4)
@@ -728,54 +840,61 @@ def build_long_track_item(
         debt_to_equity = safe_float(info.get("debtToEquity"), 2)
         market_cap = safe_float(info.get("marketCap"), 0)
 
-        filter_reasons: list[str] = []
-        checks_available = 0
-        checks_passed = 0
+        free_cashflow_usd = safe_float(info.get("freeCashflow"), 0)
+        if free_cashflow_usd is None:
+            free_cashflow_usd = safe_float(info.get("_freeCashflowTtmFallback"), 0)
 
-        if roe_pct is not None:
-            checks_available += 1
-            if roe_pct >= 12.0:
-                checks_passed += 1
-                filter_reasons.append(f"ROE {roe_pct:.1f}% ≥ 12%")
-            else:
-                filter_reasons.append(f"ROE {roe_pct:.1f}% 低於 12% 門檻")
+        opm_raw = safe_float(info.get("operatingMargins"), 4)
+        if opm_raw is None:
+            opm_raw = safe_float(info.get("_operatingMarginsTtmFallback"), 4)
+        operating_margin_pct = safe_float(opm_raw * 100.0, 2) if opm_raw is not None else None
 
-        if rev_growth_pct is not None:
-            checks_available += 1
-            if rev_growth_pct >= 0.0:
-                checks_passed += 1
-                filter_reasons.append(f"營收年增 {rev_growth_pct:+.1f}%（正向成長）")
-            else:
-                filter_reasons.append(f"營收年增 {rev_growth_pct:+.1f}%（衰退）")
+        eval_fund = evaluate_long_fundamentals(
+            roe_pct=raw_roe_pct,
+            roe_distorted=roe_distorted,
+            roe_distorted_raw_pct=raw_roe_pct if roe_distorted else None,
+            rev_growth_pct=rev_growth_pct,
+            gross_margin_pct=gross_margin_pct,
+            forward_pe=forward_pe,
+            market_cap_usd=market_cap,
+            free_cashflow_usd=free_cashflow_usd,
+            operating_margin_pct=operating_margin_pct,
+        )
 
-        if forward_pe is not None:
-            checks_available += 1
-            if 0 < forward_pe <= 45.0:
-                checks_passed += 1
-                filter_reasons.append(f"Forward P/E {forward_pe:.1f}x 處於合理區間")
-            else:
-                filter_reasons.append(f"Forward P/E {forward_pe:.1f}x 偏高或為負")
-
-        if checks_available == 0:
-            passes_filter = None
-            filter_reasons.append("yfinance 未提供足夠基本面欄位（無法完成篩選）")
-        else:
-            passes_filter = checks_passed >= max(1, checks_available - 1) and (roe_pct is None or roe_pct >= 10.0)
+        roe_pct = eval_fund["effectiveRoePct"]
+        peg_ratio = eval_fund["pegRatio"]
+        passes_filter = eval_fund["passesFilter"]
+        pass_type = eval_fund["passType"]
+        track_label = eval_fund["trackLabel"]
+        filter_reasons = eval_fund["filterReasons"]
 
         verified_fields: list[str] = []
         missing_fields: list[str] = []
-        if roe_pct is not None:
-            verified_fields.append(f"ROE ({roe_pct:.1f}%)")
-        else:
-            missing_fields.append("ROE")
-        if rev_growth_pct is not None:
+        if pass_type == "growth":
             verified_fields.append(f"營收年增 ({rev_growth_pct:+.1f}%)")
-        else:
-            missing_fields.append("營收年增")
-        if forward_pe is not None:
+            verified_fields.append(f"毛利率 ({gross_margin_pct:.1f}%)")
             verified_fields.append(f"Fwd P/E ({forward_pe:.1f}x)")
+            if peg_ratio is not None:
+                verified_fields.append(f"PEG ({peg_ratio:.2f})")
+            if free_cashflow_usd is not None and free_cashflow_usd > 0:
+                verified_fields.append("TTM FCF > 0")
+            if operating_margin_pct is not None and operating_margin_pct > 0:
+                verified_fields.append(f"營業利益率 ({operating_margin_pct:+.1f}%)")
         else:
-            missing_fields.append("Fwd P/E")
+            if roe_distorted:
+                verified_fields.append("ROE (不適用 N/A · 股東權益 ≤ 0)")
+            elif roe_pct is not None:
+                verified_fields.append(f"ROE ({roe_pct:.1f}%)")
+            else:
+                missing_fields.append("ROE")
+            if rev_growth_pct is not None:
+                verified_fields.append(f"營收年增 ({rev_growth_pct:+.1f}%)")
+            else:
+                missing_fields.append("營收年增")
+            if forward_pe is not None:
+                verified_fields.append(f"Fwd P/E ({forward_pe:.1f}x)")
+            else:
+                missing_fields.append("Fwd P/E")
 
         sec_ok = sec_filing.get("status") == "ok"
         if sec_ok:
@@ -795,16 +914,17 @@ def build_long_track_item(
         if slope_5d_pct is not None:
             signal_basis.append(f"47 日線近 5 日斜率 {slope_5d_pct:+.2f}%")
 
+        growth_tag = "【成長型】" if pass_type == "growth" else ""
         if passes_filter is True:
             if sec_ok and len(missing_fields) == 0:
-                signal_basis.append(f"基本面通過（已驗證：{'、'.join(verified_fields)}）")
+                signal_basis.append(f"{growth_tag}基本面通過（已驗證：{'、'.join(verified_fields)}）")
             elif not sec_ok and len(missing_fields) == 1:
                 signal_basis.append(
-                    f"基本面部分通過・SEC 無數據（已驗證：{'、'.join(verified_fields)}；缺失：SEC 申報）"
+                    f"{growth_tag}基本面部分通過・SEC 無數據（已驗證：{'、'.join(verified_fields)}；缺失：SEC 申報）"
                 )
             else:
                 signal_basis.append(
-                    f"基本面部分通過・缺 {'、'.join(missing_fields)}（已驗證：{'、'.join(verified_fields)}）"
+                    f"{growth_tag}基本面部分通過・缺 {'、'.join(missing_fields)}（已驗證：{'、'.join(verified_fields)}）"
                 )
         elif passes_filter is False:
             suffix = "" if sec_ok else "・SEC 無數據"
@@ -837,11 +957,18 @@ def build_long_track_item(
                 "forwardPe": forward_pe,
                 "trailingPe": trailing_pe,
                 "roePct": roe_pct,
+                "roeDistorted": roe_distorted,
+                "roeDistortedRawPct": eval_fund["roeDistortedRawPct"],
                 "revenueGrowthPct": rev_growth_pct,
                 "grossMarginPct": gross_margin_pct,
                 "debtToEquity": debt_to_equity,
                 "marketCapUsd": market_cap,
+                "freeCashflowUsd": free_cashflow_usd,
+                "operatingMarginPct": operating_margin_pct,
+                "pegRatio": peg_ratio,
                 "passesFilter": passes_filter,
+                "passType": pass_type,
+                "trackLabel": track_label,
                 "filterReasons": filter_reasons,
             },
             "signalVerdict": verdict,
@@ -867,11 +994,18 @@ def build_long_track_item(
                 "forwardPe": None,
                 "trailingPe": None,
                 "roePct": None,
+                "roeDistorted": False,
+                "roeDistortedRawPct": None,
                 "revenueGrowthPct": None,
                 "grossMarginPct": None,
                 "debtToEquity": None,
                 "marketCapUsd": None,
+                "freeCashflowUsd": None,
+                "operatingMarginPct": None,
+                "pegRatio": None,
                 "passesFilter": None,
+                "passType": None,
+                "trackLabel": None,
                 "filterReasons": [],
             },
             "signalVerdict": "no_data",
@@ -1087,7 +1221,7 @@ def main() -> None:
     history_cache, history_errors = download_history_batches(all_unique_tickers)
 
     # 4. Concurrent bounded fetch of yfinance Ticker.info once across all unique tickers
-    info_cache = fetch_info_concurrently(all_unique_tickers)
+    info_cache = fetch_info_concurrently(all_unique_tickers, long_symbols=set(long_tickers))
 
     # 5. SEC EDGAR throttled client (Long-Term Track filings)
     sec_client = SecEdgarClient(sec_user_agent)

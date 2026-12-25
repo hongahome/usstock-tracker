@@ -30,10 +30,12 @@ export function fmtCompactUsd(value: number | null | undefined): string {
   if (value === null || value === undefined || Number.isNaN(value)) {
     return '無數據';
   }
-  if (value >= 1e12) return `$${(value / 1e12).toFixed(2)}T`;
-  if (value >= 1e9) return `$${(value / 1e9).toFixed(2)}B`;
-  if (value >= 1e6) return `$${(value / 1e6).toFixed(1)}M`;
-  return `$${value.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
+  const sign = value < 0 ? '-' : '';
+  const absVal = Math.abs(value);
+  if (absVal >= 1e12) return `${sign}$${(absVal / 1e12).toFixed(2)}T`;
+  if (absVal >= 1e9) return `${sign}$${(absVal / 1e9).toFixed(2)}B`;
+  if (absVal >= 1e6) return `${sign}$${(absVal / 1e6).toFixed(1)}M`;
+  return `${sign}$${absVal.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
 }
 
 export function fmtCompactInt(value: number | null | undefined): string {

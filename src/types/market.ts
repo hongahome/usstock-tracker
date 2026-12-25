@@ -45,15 +45,24 @@ export interface SecFilingInfo {
   source: string;
 }
 
+export type LongPassType = 'standard' | 'growth';
+
 export interface LongFundamentals {
   forwardPe: number | null;
   trailingPe: number | null;
   roePct: number | null;
+  roeDistorted?: boolean;
+  roeDistortedRawPct?: number | null;
   revenueGrowthPct: number | null;
   grossMarginPct: number | null;
   debtToEquity: number | null;
   marketCapUsd: number | null;
+  freeCashflowUsd?: number | null;
+  operatingMarginPct?: number | null;
+  pegRatio?: number | null;
   passesFilter: boolean | null;
+  passType?: LongPassType | null;
+  trackLabel?: string | null;
   filterReasons: string[];
 }
 
