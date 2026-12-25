@@ -2,7 +2,7 @@
  * Canonical default ticker universes for usstock-tracker.
  * Kept strictly synchronized with scripts/fetch_usstock_data.py.
  *
- * - DEFAULT_LONG_TRACK_TICKERS: 200 liquid, quality large/mid-cap US equities
+ * - DEFAULT_LONG_TRACK_TICKERS: 214 liquid, quality large/mid-cap US equities
  *   across all 11 GICS sectors (hold >= 15 days, fundamental + SMA47 + SEC EDGAR).
  * - DEFAULT_SHORT_TRACK_TICKERS: 200 high-volume, options-active equities and
  *   standard 1x non-leveraged ETFs (hold 1-5 days, RVOL / CMF / OBV / CLV).
@@ -61,6 +61,12 @@ export const DEFAULT_LONG_TRACK_TICKERS: readonly string[] = [
 
   // Real Estate / REITs (6)
   'PLD', 'AMT', 'EQIX', 'WELL', 'SPG', 'O',
+
+  // Industrial Automation / IPC / Machine Vision (6)
+  'ROK', 'ZBRA', 'CGNX', 'TER', 'DGII', 'MRCY',
+
+  // Data Center Power / Thermal & Optical Communications (8)
+  'GEV', 'HUBB', 'NVT', 'MOD', 'COHR', 'LITE', 'CRDO', 'GLW',
 ];
 
 export const DEFAULT_SHORT_TRACK_TICKERS: readonly string[] = [

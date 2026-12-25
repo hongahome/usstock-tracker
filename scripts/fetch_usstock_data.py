@@ -7,7 +7,7 @@ Fetches real data from:
   3. SEC EDGAR (latest 10-K / 10-Q / 8-K filings)
   4. OCC (Options Clearing Corporation Put/Call Ratio)
 
-Scale & Reliability Architecture (~200 Long + ~200 Short tickers):
+Scale & Reliability Architecture (~214 Long + ~200 Short tickers):
   - Deduplicates overlapping symbols across tracks before downloading.
   - Downloads 6-month daily OHLCV via chunked yf.download() batches with retry/backoff
     and per-symbol fallback so one failing ticker never interrupts the batch.
@@ -54,7 +54,7 @@ from options_pipeline import (
 
 TAIPEI_TZ = timezone(timedelta(hours=8))
 
-# 200 liquid, sector-diversified large/mid-cap US equities (Hold >= 15 days)
+# 214 liquid, sector-diversified large/mid-cap US equities (Hold >= 15 days)
 # Kept strictly synchronized with src/data/defaultTickers.ts
 DEFAULT_LONG_TICKERS: list[str] = [
     # Preserved original 14 tickers
@@ -98,6 +98,10 @@ DEFAULT_LONG_TICKERS: list[str] = [
     "NEE", "SO", "DUK", "CEG", "AEP", "SRE", "D",
     # Real Estate / REITs (6)
     "PLD", "AMT", "EQIX", "WELL", "SPG", "O",
+    # Industrial Automation / IPC / Machine Vision (6)
+    "ROK", "ZBRA", "CGNX", "TER", "DGII", "MRCY",
+    # Data Center Power / Thermal & Optical Communications (8)
+    "GEV", "HUBB", "NVT", "MOD", "COHR", "LITE", "CRDO", "GLW",
 ]
 
 # 200 high-volume, options-active equities & standard 1x non-leveraged ETFs (Hold 1-5 days)
