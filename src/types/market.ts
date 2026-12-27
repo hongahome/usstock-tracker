@@ -265,16 +265,3 @@ export interface MarketDataPayload {
     items: ShortTrackItem[];
   };
 }
-
-export type TrackType = 'long_term' | 'short_term';
-
-export interface PrivateTrackNote {
-  id: string;
-  uid: string;
-  track: TrackType;
-  symbol: string;
-  holdingRule: string;
-  memo: string;
-  createdAt: string;
-  updatedAt: string;
-}

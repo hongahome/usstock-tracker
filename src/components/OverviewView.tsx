@@ -6,12 +6,11 @@ import {
 import type { MarketDataPayload, OptionsSummary } from '../types/market';
 import { fmtDate, fmtNumber, statusLabel, statusTextClass } from '../utils/format';
 import { summarizeLongTrack } from '../utils/longTrackStatus';
-import { resolveYahooOptionsSource } from '../utils/optionsMetrics';
 
 interface OverviewViewProps {
   data: MarketDataPayload;
   optionsSummary: OptionsSummary;
-  onNavigate: (view: 'long' | 'short' | 'macro' | 'private' | 'deploy') => void;
+  onNavigate: (view: 'long' | 'short' | 'macro') => void;
 }
 
 export function OverviewView({ data, optionsSummary, onNavigate }: OverviewViewProps) {
@@ -24,16 +23,6 @@ export function OverviewView({ data, optionsSummary, onNavigate }: OverviewViewP
   const vixMetric = data.macro.find((m) => m.seriesId === 'VIXCLS');
   const dgs10Metric = data.macro.find((m) => m.seriesId === 'DGS10');
   const spreadMetric = data.macro.find((m) => m.seriesId === 'T10Y2Y');
-
-  const yahooOptionsSource = resolveYahooOptionsSource(data, optionsSummary);
-
-  const sourceList = [
-    data.sources.fred,
-    data.sources.yfinance,
-    data.sources.secEdgar,
-    yahooOptionsSource,
-    data.sources.occPcr,
-  ];
 
   return (
     <div className="space-y-8">
@@ -54,14 +43,6 @@ export function OverviewView({ data, optionsSummary, onNavigate }: OverviewViewP
             </div>
             <p className="text-sm leading-relaxed text-slate-700">{data.pipelineNote}</p>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('deploy')}
-            className="inline-flex items-center gap-1.5 self-start border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-slate-800 transition-colors hover:bg-slate-100 whitespace-nowrap shrink-0"
-          >
-            檢視排程與上架步驟
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
         </div>
       </section>
 
@@ -319,43 +300,6 @@ export function OverviewView({ data, optionsSummary, onNavigate }: OverviewViewP
               </button>
             </div>
           </article>
-        </div>
-      </section>
-
-      {/* Data Sources Audit Table */}
-      <section className="space-y-3">
-        <div className="border-b border-slate-200 pb-2">
-          <h2 className="text-base font-semibold text-slate-900">外部數據來源狀態查核</h2>
-          <p className="text-xs text-slate-500">每項來源皆標示實際更新日期；無法抓取時顯示「無數據」與原因（原 OCC HTTP 406 僅保留查核紀錄，不拖累整體狀態）。</p>
-        </div>
-
-        <div className="overflow-x-auto border border-slate-200">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-medium text-slate-600">
-              <tr>
-                <th className="px-4 py-3">數據來源</th>
-                <th className="px-4 py-3">狀態</th>
-                <th className="px-4 py-3">更新日期</th>
-                <th className="px-4 py-3">說明 / 無數據原因</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-200 bg-white">
-              {sourceList.map((src) => (
-                <tr key={src.name} className="hover:bg-slate-50/70">
-                  <td className="px-4 py-3 font-medium text-slate-900 whitespace-nowrap">{src.name}</td>
-                  <td className={`px-4 py-3 text-xs font-semibold whitespace-nowrap ${statusTextClass(src.status)}`}>
-                    {statusLabel(src.status)}
-                  </td>
-                  <td className="px-4 py-3 font-mono-tabular text-xs text-slate-700 whitespace-nowrap">
-                    {fmtDate(src.updatedAt)}
-                  </td>
-                  <td className="px-4 py-3 text-xs text-slate-600">
-                    {src.reason ? src.reason : '數據正常取得'}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
         </div>
       </section>
     </div>

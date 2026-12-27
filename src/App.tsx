@@ -3,27 +3,23 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { Menu, RefreshCw, Upload, X } from 'lucide-react';
-import { DeploymentGuideView } from './components/DeploymentGuideView';
+import { useCallback, useEffect, useState } from 'react';
+import { Menu, RefreshCw, X } from 'lucide-react';
 import { LongTrackView } from './components/LongTrackView';
 import { MacroSourcesView } from './components/MacroSourcesView';
 import { OverviewView } from './components/OverviewView';
-import { PrivateNotesView } from './components/PrivateNotesView';
 import { ShortTrackView } from './components/ShortTrackView';
 import type { MarketDataPayload, OptionsHistoryFile } from './types/market';
 import { fmtDate } from './utils/format';
 import { isValidOptionsHistoryFile, resolveOptionsSummary } from './utils/optionsMetrics';
 
-type NavKey = 'overview' | 'long' | 'short' | 'macro' | 'private' | 'deploy';
+type NavKey = 'overview' | 'long' | 'short' | 'macro';
 
 const NAV_ITEMS: { key: NavKey; label: string; sub: string }[] = [
   { key: 'overview', label: '雙軌總覽', sub: '策略分離摘要' },
   { key: 'long', label: '長線軌 · 47日線左側', sub: '基本面 · 持有 ≥ 15 日' },
   { key: 'short', label: '短線軌 · 資金流訊號', sub: '量能資金 · 持有 1–5 日' },
   { key: 'macro', label: '總經與數據來源', sub: 'FRED · SEC · Yahoo 選擇權' },
-  { key: 'private', label: '私密筆記集合', sub: 'Firebase 私有空間' },
-  { key: 'deploy', label: '上架與排程清單', sub: 'Pages · 06:00 Actions' },
 ];
 
 const FALLBACK_EMPTY_PAYLOAD: MarketDataPayload = {
@@ -117,8 +113,6 @@ export default function App() {
   const [optionsHistoryError, setOptionsHistoryError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadNotice, setLoadNotice] = useState<string | null>(null);
-  const [dataOrigin, setDataOrigin] = useState<'remote' | 'local_file'>('remote');
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const loadRemoteData = useCallback(async () => {
     setLoading(true);
@@ -174,7 +168,6 @@ export default function App() {
         throw new Error('JSON 結構不符合 usstock-tracker 規格');
       }
       setData(parsed);
-      setDataOrigin('remote');
     } catch (err) {
       const msg = err instanceof Error ? err.message : '未知錯誤';
       setData({
@@ -190,28 +183,6 @@ export default function App() {
   useEffect(() => {
     void loadRemoteData();
   }, [loadRemoteData]);
-
-  const handleLocalFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setLoadNotice(null);
-    try {
-      const text = await file.text();
-      const parsed: unknown = JSON.parse(text);
-      if (!isValidMarketPayload(parsed)) {
-        throw new Error('所選 JSON 檔案缺少必要欄位（請使用 scripts/fetch_usstock_data.py 產出之 latest.json）');
-      }
-      setData(parsed);
-      setDataOrigin('local_file');
-      setLoadNotice(`已載入本機檔案：${file.name}（僅於瀏覽器記憶體預覽，不上傳伺服器）`);
-    } catch (err) {
-      setLoadNotice(err instanceof Error ? `本機檔案讀取失敗：${err.message}` : '本機檔案格式錯誤');
-    } finally {
-      if (fileInputRef.current) {
-        fileInputRef.current.value = '';
-      }
-    }
-  };
 
   const currentNavItem = NAV_ITEMS.find((n) => n.key === activeNav) ?? NAV_ITEMS[0];
   const resolvedData = data ?? FALLBACK_EMPTY_PAYLOAD;
@@ -333,31 +304,10 @@ export default function App() {
               <span className="hidden sm:inline text-slate-400 whitespace-nowrap">usstock-tracker</span>
               <span className="hidden sm:inline text-slate-300" aria-hidden="true">/</span>
               <span className="font-medium text-slate-900 truncate">{currentNavItem.label}</span>
-              {dataOrigin === 'local_file' && (
-                <>
-                  <span className="text-slate-300" aria-hidden="true">·</span>
-                  <span className="text-xs text-amber-800 whitespace-nowrap">本機預覽檔</span>
-                </>
-              )}
             </div>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="application/json,.json"
-              onChange={handleLocalFileChange}
-              className="hidden"
-            />
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 whitespace-nowrap shrink-0"
-            >
-              <Upload className="h-3.5 w-3.5" aria-hidden="true" />
-              載入本地 JSON
-            </button>
             <button
               type="button"
               onClick={() => void loadRemoteData()}
@@ -405,8 +355,6 @@ export default function App() {
               {activeNav === 'macro' && (
                 <MacroSourcesView data={resolvedData} optionsSummary={resolvedOptionsSummary} />
               )}
-              {activeNav === 'private' && <PrivateNotesView />}
-              {activeNav === 'deploy' && <DeploymentGuideView />}
             </>
           )}
         </main>
