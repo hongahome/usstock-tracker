@@ -8,8 +8,8 @@
     "fullYearDays": 252,
     "countingBasis": "以有成功選擇權快照之美股交易日計（非台北產出日）；同一交易日或週末重跑採 upsert 覆蓋，不重複計天。"
   },
-  "updatedAtUtc": "2026-12-26T22:21:54Z",
-  "updatedAtTaipei": "2026-12-27 06:21:54 UTC+8",
+  "updatedAtUtc": "2026-12-27T22:24:03Z",
+  "updatedAtTaipei": "2026-12-28 06:24:03 UTC+8",
   "snapshotDates": [
     "2026-12-11",
     "2026-12-15",
@@ -33664,65 +33664,44 @@
     },
     {
       "snapshotDate": "2026-12-24",
-      "generatedAtUtc": "2026-12-26T22:21:54Z",
-      "generatedAtTaipei": "2026-12-27 06:21:54 UTC+8",
+      "generatedAtUtc": "2026-12-27T22:24:03Z",
+      "generatedAtTaipei": "2026-12-28 06:24:03 UTC+8",
       "coverage": {
         "attempted": 200,
         "succeeded": 197,
         "failed": 3,
-        "elapsedSeconds": 6.35
+        "elapsedSeconds": 6.27
       },
       "aggregate": {
-        "totalCallVolume": 2601654,
-        "totalPutVolume": 1281256,
-        "putCallVolumeRatio": 0.4925,
-        "totalCallOpenInterest": 1536696,
-        "totalPutOpenInterest": 1276456,
-        "putCallOiRatio": 0.8306,
-        "medianApproxIvPct": 33.31,
+        "totalCallVolume": 2634937,
+        "totalPutVolume": 1320459,
+        "putCallVolumeRatio": 0.5011,
+        "totalCallOpenInterest": 2620856,
+        "totalPutOpenInterest": 1869492,
+        "putCallOiRatio": 0.7133,
+        "medianApproxIvPct": 37.74,
         "ivSampleCount": 197
       },
       "items": {
-        "PLTR": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 208.16,
-          "callVolume": 40285,
-          "putVolume": 15091,
-          "putCallVolumeRatio": 0.3746,
-          "callOpenInterest": 22257,
-          "putOpenInterest": 17020,
-          "putCallOiRatio": 0.7647,
-          "approxIvPct": 35.67,
-          "callWall": {
-            "strike": 200.0,
-            "openInterest": 3314
-          },
-          "putWall": {
-            "strike": 170.0,
-            "openInterest": 1423
-          }
-        },
-        "META": {
+        "NVDA": {
           "status": "ok",
           "reason": null,
           "expirationDate": "2026-12-28",
-          "spotPrice": 736.89,
-          "callVolume": 20340,
-          "putVolume": 6455,
-          "putCallVolumeRatio": 0.3174,
-          "callOpenInterest": 6382,
-          "putOpenInterest": 2943,
-          "putCallOiRatio": 0.4611,
-          "approxIvPct": 19.87,
+          "spotPrice": 141.83,
+          "callVolume": 300500,
+          "putVolume": 127029,
+          "putCallVolumeRatio": 0.4227,
+          "callOpenInterest": 72468,
+          "putOpenInterest": 43260,
+          "putCallOiRatio": 0.597,
+          "approxIvPct": 33.99,
           "callWall": {
-            "strike": 750.0,
-            "openInterest": 2397
+            "strike": 140.0,
+            "openInterest": 8907
           },
           "putWall": {
-            "strike": 690.0,
-            "openInterest": 343
+            "strike": 135.0,
+            "openInterest": 4790
           }
         },
         "TSLA": {
@@ -33730,41 +33709,20 @@
           "reason": null,
           "expirationDate": "2026-12-28",
           "spotPrice": 393.52,
-          "callVolume": 76111,
-          "putVolume": 29770,
-          "putCallVolumeRatio": 0.3911,
-          "callOpenInterest": 13945,
-          "putOpenInterest": 9166,
-          "putCallOiRatio": 0.6573,
-          "approxIvPct": 22.29,
+          "callVolume": 76274,
+          "putVolume": 29973,
+          "putCallVolumeRatio": 0.393,
+          "callOpenInterest": 23251,
+          "putOpenInterest": 13248,
+          "putCallOiRatio": 0.5698,
+          "approxIvPct": 27.31,
           "callWall": {
-            "strike": 410.0,
-            "openInterest": 1543
+            "strike": 400.0,
+            "openInterest": 2833
           },
           "putWall": {
             "strike": 315.0,
-            "openInterest": 2056
-          }
-        },
-        "NVDA": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-28",
-          "spotPrice": 141.83,
-          "callVolume": 299784,
-          "putVolume": 126486,
-          "putCallVolumeRatio": 0.4219,
-          "callOpenInterest": 55386,
-          "putOpenInterest": 25929,
-          "putCallOiRatio": 0.4682,
-          "approxIvPct": 29.79,
-          "callWall": {
-            "strike": 137.0,
-            "openInterest": 10736
-          },
-          "putWall": {
-            "strike": 125.0,
-            "openInterest": 2799
+            "openInterest": 2057
           }
         },
         "AMD": {
@@ -33772,83 +33730,62 @@
           "reason": null,
           "expirationDate": "2026-12-28",
           "spotPrice": 481.1,
-          "callVolume": 27029,
-          "putVolume": 16478,
-          "putCallVolumeRatio": 0.6096,
-          "callOpenInterest": 4602,
-          "putOpenInterest": 3816,
-          "putCallOiRatio": 0.8292,
-          "approxIvPct": 36.88,
+          "callVolume": 27042,
+          "putVolume": 16547,
+          "putCallVolumeRatio": 0.6119,
+          "callOpenInterest": 9661,
+          "putOpenInterest": 5811,
+          "putCallOiRatio": 0.6015,
+          "approxIvPct": 45.52,
           "callWall": {
-            "strike": 480.0,
-            "openInterest": 495
+            "strike": 500.0,
+            "openInterest": 1239
           },
           "putWall": {
             "strike": 450.0,
-            "openInterest": 365
+            "openInterest": 367
           }
         },
-        "ARM": {
+        "PLTR": {
           "status": "ok",
           "reason": null,
           "expirationDate": "2026-12-31",
-          "spotPrice": 184.79,
-          "callVolume": 1932,
-          "putVolume": 1551,
-          "putCallVolumeRatio": 0.8028,
-          "callOpenInterest": 5334,
-          "putOpenInterest": 2961,
-          "putCallOiRatio": 0.5551,
-          "approxIvPct": 55.38,
+          "spotPrice": 208.16,
+          "callVolume": 41204,
+          "putVolume": 15096,
+          "putCallVolumeRatio": 0.3664,
+          "callOpenInterest": 54555,
+          "putOpenInterest": 34609,
+          "putCallOiRatio": 0.6344,
+          "approxIvPct": 39.08,
           "callWall": {
-            "strike": 180.0,
-            "openInterest": 858
+            "strike": 210.0,
+            "openInterest": 13993
           },
           "putWall": {
-            "strike": 160.0,
-            "openInterest": 389
+            "strike": 135.0,
+            "openInterest": 4671
           }
         },
-        "COIN": {
+        "META": {
           "status": "ok",
           "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 101.72,
-          "callVolume": 27539,
-          "putVolume": 8848,
-          "putCallVolumeRatio": 0.3213,
-          "callOpenInterest": 15131,
-          "putOpenInterest": 11137,
-          "putCallOiRatio": 0.736,
-          "approxIvPct": 66.21,
+          "expirationDate": "2026-12-28",
+          "spotPrice": 736.89,
+          "callVolume": 20834,
+          "putVolume": 11826,
+          "putCallVolumeRatio": 0.5676,
+          "callOpenInterest": 8101,
+          "putOpenInterest": 5102,
+          "putCallOiRatio": 0.6298,
+          "approxIvPct": 24.67,
           "callWall": {
-            "strike": 92.0,
-            "openInterest": 2261
+            "strike": 750.0,
+            "openInterest": 1949
           },
           "putWall": {
-            "strike": 75.0,
-            "openInterest": 1368
-          }
-        },
-        "NFLX": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 65.59,
-          "callVolume": 35100,
-          "putVolume": 11155,
-          "putCallVolumeRatio": 0.3178,
-          "callOpenInterest": 29591,
-          "putOpenInterest": 13261,
-          "putCallOiRatio": 0.4481,
-          "approxIvPct": 27.05,
-          "callWall": {
-            "strike": 60.0,
-            "openInterest": 5306
-          },
-          "putWall": {
-            "strike": 61.0,
-            "openInterest": 1835
+            "strike": 690.0,
+            "openInterest": 469
           }
         },
         "AMZN": {
@@ -33856,41 +33793,83 @@
           "reason": null,
           "expirationDate": "2026-12-28",
           "spotPrice": 274.21,
-          "callVolume": 24407,
-          "putVolume": 14624,
-          "putCallVolumeRatio": 0.5992,
-          "callOpenInterest": 5381,
-          "putOpenInterest": 1521,
-          "putCallOiRatio": 0.2827,
-          "approxIvPct": 15.48,
+          "callVolume": 24802,
+          "putVolume": 15035,
+          "putCallVolumeRatio": 0.6062,
+          "callOpenInterest": 12638,
+          "putOpenInterest": 9719,
+          "putCallOiRatio": 0.769,
+          "approxIvPct": 19.21,
           "callWall": {
             "strike": 285.0,
-            "openInterest": 1479
+            "openInterest": 1921
           },
           "putWall": {
-            "strike": 250.0,
-            "openInterest": 408
+            "strike": 272.5,
+            "openInterest": 4047
           }
         },
-        "MU": {
+        "NFLX": {
           "status": "ok",
           "reason": null,
-          "expirationDate": "2026-12-28",
-          "spotPrice": 760.19,
-          "callVolume": 75942,
-          "putVolume": 49382,
-          "putCallVolumeRatio": 0.6503,
-          "callOpenInterest": 19129,
-          "putOpenInterest": 7208,
-          "putCallOiRatio": 0.3768,
-          "approxIvPct": 35.38,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 65.59,
+          "callVolume": 35101,
+          "putVolume": 11244,
+          "putCallVolumeRatio": 0.3203,
+          "callOpenInterest": 49157,
+          "putOpenInterest": 26655,
+          "putCallOiRatio": 0.5422,
+          "approxIvPct": 29.64,
           "callWall": {
-            "strike": 850.0,
-            "openInterest": 3416
+            "strike": 65.0,
+            "openInterest": 9649
           },
           "putWall": {
-            "strike": 750.0,
-            "openInterest": 1006
+            "strike": 63.0,
+            "openInterest": 3522
+          }
+        },
+        "COIN": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 101.72,
+          "callVolume": 27541,
+          "putVolume": 9977,
+          "putCallVolumeRatio": 0.3623,
+          "callOpenInterest": 49990,
+          "putOpenInterest": 27605,
+          "putCallOiRatio": 0.5522,
+          "approxIvPct": 72.53,
+          "callWall": {
+            "strike": 98.0,
+            "openInterest": 8796
+          },
+          "putWall": {
+            "strike": 91.0,
+            "openInterest": 5391
+          }
+        },
+        "ARM": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 184.79,
+          "callVolume": 1937,
+          "putVolume": 1551,
+          "putCallVolumeRatio": 0.8007,
+          "callOpenInterest": 10346,
+          "putOpenInterest": 4760,
+          "putCallOiRatio": 0.4601,
+          "approxIvPct": 60.67,
+          "callWall": {
+            "strike": 187.5,
+            "openInterest": 1979
+          },
+          "putWall": {
+            "strike": 160.0,
+            "openInterest": 546
           }
         },
         "AVGO": {
@@ -33898,20 +33877,41 @@
           "reason": null,
           "expirationDate": "2026-12-28",
           "spotPrice": 398.38,
-          "callVolume": 14795,
-          "putVolume": 5181,
-          "putCallVolumeRatio": 0.3502,
-          "callOpenInterest": 4131,
-          "putOpenInterest": 2424,
-          "putCallOiRatio": 0.5868,
-          "approxIvPct": 25.59,
+          "callVolume": 14806,
+          "putVolume": 5484,
+          "putCallVolumeRatio": 0.3704,
+          "callOpenInterest": 9028,
+          "putOpenInterest": 3702,
+          "putCallOiRatio": 0.4101,
+          "approxIvPct": 31.35,
           "callWall": {
-            "strike": 387.5,
-            "openInterest": 581
+            "strike": 405.0,
+            "openInterest": 2837
           },
           "putWall": {
-            "strike": 365.0,
-            "openInterest": 267
+            "strike": 380.0,
+            "openInterest": 277
+          }
+        },
+        "MU": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-28",
+          "spotPrice": 760.19,
+          "callVolume": 76073,
+          "putVolume": 53252,
+          "putCallVolumeRatio": 0.7,
+          "callOpenInterest": 22754,
+          "putOpenInterest": 10579,
+          "putCallOiRatio": 0.4649,
+          "approxIvPct": 41.32,
+          "callWall": {
+            "strike": 800.0,
+            "openInterest": 3476
+          },
+          "putWall": {
+            "strike": 750.0,
+            "openInterest": 824
           }
         },
         "MSFT": {
@@ -33919,62 +33919,20 @@
           "reason": null,
           "expirationDate": "2026-12-28",
           "spotPrice": 466.63,
-          "callVolume": 12265,
-          "putVolume": 3376,
-          "putCallVolumeRatio": 0.2753,
-          "callOpenInterest": 3106,
-          "putOpenInterest": 1966,
-          "putCallOiRatio": 0.633,
-          "approxIvPct": 17.25,
+          "callVolume": 12275,
+          "putVolume": 4149,
+          "putCallVolumeRatio": 0.338,
+          "callOpenInterest": 6703,
+          "putOpenInterest": 3106,
+          "putCallOiRatio": 0.4634,
+          "approxIvPct": 20.29,
           "callWall": {
             "strike": 480.0,
-            "openInterest": 747
+            "openInterest": 839
           },
           "putWall": {
-            "strike": 400.0,
-            "openInterest": 283
-          }
-        },
-        "QQQ": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-28",
-          "spotPrice": 680.84,
-          "callVolume": 307698,
-          "putVolume": 221569,
-          "putCallVolumeRatio": 0.7201,
-          "callOpenInterest": 42361,
-          "putOpenInterest": 67737,
-          "putCallOiRatio": 1.599,
-          "approxIvPct": 9.6,
-          "callWall": {
-            "strike": 645.0,
-            "openInterest": 4860
-          },
-          "putWall": {
-            "strike": 550.0,
-            "openInterest": 8707
-          }
-        },
-        "SPY": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-28",
-          "spotPrice": 740.23,
-          "callVolume": 672689,
-          "putVolume": 369170,
-          "putCallVolumeRatio": 0.5488,
-          "callOpenInterest": 89852,
-          "putOpenInterest": 74056,
-          "putCallOiRatio": 0.8242,
-          "approxIvPct": 6.55,
-          "callWall": {
-            "strike": 725.0,
-            "openInterest": 5968
-          },
-          "putWall": {
-            "strike": 722.0,
-            "openInterest": 5409
+            "strike": 445.0,
+            "openInterest": 293
           }
         },
         "IWM": {
@@ -33982,20 +33940,83 @@
           "reason": null,
           "expirationDate": "2026-12-28",
           "spotPrice": 268.07,
-          "callVolume": 33680,
-          "putVolume": 20005,
-          "putCallVolumeRatio": 0.594,
-          "callOpenInterest": 6668,
-          "putOpenInterest": 12335,
-          "putCallOiRatio": 1.8499,
-          "approxIvPct": 8.41,
+          "callVolume": 33687,
+          "putVolume": 20040,
+          "putCallVolumeRatio": 0.5949,
+          "callOpenInterest": 10499,
+          "putOpenInterest": 15314,
+          "putCallOiRatio": 1.4586,
+          "approxIvPct": 10.29,
           "callWall": {
-            "strike": 270.0,
-            "openInterest": 1039
+            "strike": 267.0,
+            "openInterest": 1686
           },
           "putWall": {
             "strike": 263.0,
-            "openInterest": 1970
+            "openInterest": 2463
+          }
+        },
+        "SPY": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-28",
+          "spotPrice": 740.23,
+          "callVolume": 672692,
+          "putVolume": 369718,
+          "putCallVolumeRatio": 0.5496,
+          "callOpenInterest": 133010,
+          "putOpenInterest": 95371,
+          "putCallOiRatio": 0.717,
+          "approxIvPct": 8.02,
+          "callWall": {
+            "strike": 736.0,
+            "openInterest": 10381
+          },
+          "putWall": {
+            "strike": 725.0,
+            "openInterest": 4646
+          }
+        },
+        "QQQ": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-28",
+          "spotPrice": 680.84,
+          "callVolume": 319585,
+          "putVolume": 221676,
+          "putCallVolumeRatio": 0.6936,
+          "callOpenInterest": 68649,
+          "putOpenInterest": 112585,
+          "putCallOiRatio": 1.64,
+          "approxIvPct": 11.76,
+          "callWall": {
+            "strike": 690.0,
+            "openInterest": 6723
+          },
+          "putWall": {
+            "strike": 670.0,
+            "openInterest": 9364
+          }
+        },
+        "SMH": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-28",
+          "spotPrice": 448.65,
+          "callVolume": 6078,
+          "putVolume": 5109,
+          "putCallVolumeRatio": 0.8406,
+          "callOpenInterest": 3833,
+          "putOpenInterest": 74281,
+          "putCallOiRatio": 19.3793,
+          "approxIvPct": 43.69,
+          "callWall": {
+            "strike": 462.5,
+            "openInterest": 1722
+          },
+          "putWall": {
+            "strike": 355.0,
+            "openInterest": 37564
           }
         },
         "DIA": {
@@ -34006,38 +34027,17 @@
           "callVolume": 4633,
           "putVolume": 6572,
           "putCallVolumeRatio": 1.4185,
-          "callOpenInterest": 18988,
-          "putOpenInterest": 39565,
-          "putCallOiRatio": 2.0837,
-          "approxIvPct": 10.04,
+          "callOpenInterest": 27795,
+          "putOpenInterest": 48095,
+          "putCallOiRatio": 1.7303,
+          "approxIvPct": 11.0,
           "callWall": {
-            "strike": 650.0,
-            "openInterest": 1473
+            "strike": 510.0,
+            "openInterest": 4131
           },
           "putWall": {
-            "strike": 460.0,
-            "openInterest": 2259
-          }
-        },
-        "XLF": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-28",
-          "spotPrice": 56.1,
-          "callVolume": 696,
-          "putVolume": 859,
-          "putCallVolumeRatio": 1.2342,
-          "callOpenInterest": 588,
-          "putOpenInterest": 1318,
-          "putCallOiRatio": 2.2415,
-          "approxIvPct": 13.82,
-          "callWall": {
-            "strike": 56.0,
-            "openInterest": 201
-          },
-          "putWall": {
-            "strike": 51.5,
-            "openInterest": 463
+            "strike": 489.0,
+            "openInterest": 3834
           }
         },
         "XLK": {
@@ -34046,40 +34046,19 @@
           "expirationDate": "2026-12-31",
           "spotPrice": 167.56,
           "callVolume": 1308,
-          "putVolume": 873,
-          "putCallVolumeRatio": 0.6674,
-          "callOpenInterest": 7451,
-          "putOpenInterest": 3829,
-          "putCallOiRatio": 0.5139,
-          "approxIvPct": 23.69,
+          "putVolume": 880,
+          "putCallVolumeRatio": 0.6728,
+          "callOpenInterest": 8495,
+          "putOpenInterest": 6340,
+          "putCallOiRatio": 0.7463,
+          "approxIvPct": 26.07,
           "callWall": {
             "strike": 165.0,
-            "openInterest": 957
+            "openInterest": 916
           },
           "putWall": {
-            "strike": 130.0,
-            "openInterest": 317
-          }
-        },
-        "SMH": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-28",
-          "spotPrice": 448.65,
-          "callVolume": 6077,
-          "putVolume": 4834,
-          "putCallVolumeRatio": 0.7955,
-          "callOpenInterest": 1317,
-          "putOpenInterest": 34006,
-          "putCallOiRatio": 25.8208,
-          "approxIvPct": 35.68,
-          "callWall": {
-            "strike": 440.0,
-            "openInterest": 182
-          },
-          "putWall": {
-            "strike": 340.0,
-            "openInterest": 31001
+            "strike": 155.0,
+            "openInterest": 921
           }
         },
         "XLE": {
@@ -34087,20 +34066,41 @@
           "reason": null,
           "expirationDate": "2026-12-28",
           "spotPrice": 62.08,
-          "callVolume": 1011,
-          "putVolume": 252,
-          "putCallVolumeRatio": 0.2493,
-          "callOpenInterest": 841,
-          "putOpenInterest": 780,
-          "putCallOiRatio": 0.9275,
-          "approxIvPct": 22.12,
+          "callVolume": 1116,
+          "putVolume": 356,
+          "putCallVolumeRatio": 0.319,
+          "callOpenInterest": 390,
+          "putOpenInterest": 877,
+          "putCallOiRatio": 2.2487,
+          "approxIvPct": 29.15,
           "callWall": {
-            "strike": 58.0,
-            "openInterest": 710
+            "strike": 62.0,
+            "openInterest": 148
           },
           "putWall": {
             "strike": 57.0,
             "openInterest": 513
+          }
+        },
+        "XLF": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-28",
+          "spotPrice": 56.1,
+          "callVolume": 729,
+          "putVolume": 1818,
+          "putCallVolumeRatio": 2.4938,
+          "callOpenInterest": 2339,
+          "putOpenInterest": 2273,
+          "putCallOiRatio": 0.9718,
+          "approxIvPct": 19.19,
+          "callWall": {
+            "strike": 55.0,
+            "openInterest": 1740
+          },
+          "putWall": {
+            "strike": 54.5,
+            "openInterest": 1006
           }
         },
         "XLV": {
@@ -34111,59 +34111,17 @@
           "callVolume": 1425,
           "putVolume": 694,
           "putCallVolumeRatio": 0.487,
-          "callOpenInterest": 8543,
-          "putOpenInterest": 8771,
-          "putCallOiRatio": 1.0267,
-          "approxIvPct": 15.77,
+          "callOpenInterest": 8958,
+          "putOpenInterest": 7648,
+          "putCallOiRatio": 0.8538,
+          "approxIvPct": 26.24,
           "callWall": {
             "strike": 187.0,
             "openInterest": 2622
           },
           "putWall": {
             "strike": 175.0,
-            "openInterest": 6947
-          }
-        },
-        "XLP": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 89.01,
-          "callVolume": 1828,
-          "putVolume": 3507,
-          "putCallVolumeRatio": 1.9185,
-          "callOpenInterest": 5614,
-          "putOpenInterest": 9804,
-          "putCallOiRatio": 1.7463,
-          "approxIvPct": 17.24,
-          "callWall": {
-            "strike": 91.0,
-            "openInterest": 1050
-          },
-          "putWall": {
-            "strike": 85.0,
-            "openInterest": 2691
-          }
-        },
-        "XLU": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 43.69,
-          "callVolume": 549,
-          "putVolume": 324,
-          "putCallVolumeRatio": 0.5902,
-          "callOpenInterest": 6031,
-          "putOpenInterest": 6872,
-          "putCallOiRatio": 1.1394,
-          "approxIvPct": 14.16,
-          "callWall": {
-            "strike": 44.0,
-            "openInterest": 1758
-          },
-          "putWall": {
-            "strike": 43.0,
-            "openInterest": 1323
+            "openInterest": 5765
           }
         },
         "XLI": {
@@ -34174,17 +34132,17 @@
           "callVolume": 1813,
           "putVolume": 545,
           "putCallVolumeRatio": 0.3006,
-          "callOpenInterest": 4826,
-          "putOpenInterest": 7045,
-          "putCallOiRatio": 1.4598,
-          "approxIvPct": 15.64,
+          "callOpenInterest": 5863,
+          "putOpenInterest": 7293,
+          "putCallOiRatio": 1.2439,
+          "approxIvPct": 18.08,
           "callWall": {
             "strike": 175.0,
-            "openInterest": 1469
+            "openInterest": 1519
           },
           "putWall": {
             "strike": 165.0,
-            "openInterest": 1169
+            "openInterest": 1245
           }
         },
         "XLY": {
@@ -34192,20 +34150,62 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 119.01,
-          "callVolume": 316,
-          "putVolume": 234,
-          "putCallVolumeRatio": 0.7405,
-          "callOpenInterest": 372,
-          "putOpenInterest": 154,
-          "putCallOiRatio": 0.414,
-          "approxIvPct": 19.72,
+          "callVolume": 325,
+          "putVolume": 252,
+          "putCallVolumeRatio": 0.7754,
+          "callOpenInterest": 905,
+          "putOpenInterest": 190,
+          "putCallOiRatio": 0.2099,
+          "approxIvPct": 77.42,
           "callWall": {
-            "strike": 117.0,
-            "openInterest": 140
+            "strike": 120.0,
+            "openInterest": 153
           },
           "putWall": {
             "strike": 110.0,
             "openInterest": 25
+          }
+        },
+        "XLP": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 89.01,
+          "callVolume": 1828,
+          "putVolume": 3507,
+          "putCallVolumeRatio": 1.9185,
+          "callOpenInterest": 6437,
+          "putOpenInterest": 11934,
+          "putCallOiRatio": 1.854,
+          "approxIvPct": 18.87,
+          "callWall": {
+            "strike": 91.0,
+            "openInterest": 1157
+          },
+          "putWall": {
+            "strike": 87.5,
+            "openInterest": 3917
+          }
+        },
+        "XLU": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 43.69,
+          "callVolume": 555,
+          "putVolume": 324,
+          "putCallVolumeRatio": 0.5838,
+          "callOpenInterest": 6031,
+          "putOpenInterest": 6662,
+          "putCallOiRatio": 1.1046,
+          "approxIvPct": 21.29,
+          "callWall": {
+            "strike": 44.0,
+            "openInterest": 2174
+          },
+          "putWall": {
+            "strike": 43.0,
+            "openInterest": 1434
           }
         },
         "XLC": {
@@ -34214,19 +34214,19 @@
           "expirationDate": "2026-12-31",
           "spotPrice": 118.03,
           "callVolume": 286,
-          "putVolume": 387,
-          "putCallVolumeRatio": 1.3531,
-          "callOpenInterest": 423,
-          "putOpenInterest": 1645,
-          "putCallOiRatio": 3.8889,
-          "approxIvPct": 18.26,
+          "putVolume": 451,
+          "putCallVolumeRatio": 1.5769,
+          "callOpenInterest": 621,
+          "putOpenInterest": 2557,
+          "putCallOiRatio": 4.1176,
+          "approxIvPct": 25.4,
           "callWall": {
-            "strike": 115.0,
-            "openInterest": 76
+            "strike": 117.0,
+            "openInterest": 110
           },
           "putWall": {
-            "strike": 111.5,
-            "openInterest": 1204
+            "strike": 112.5,
+            "openInterest": 985
           }
         },
         "XLB": {
@@ -34237,38 +34237,17 @@
           "callVolume": 162,
           "putVolume": 172,
           "putCallVolumeRatio": 1.0617,
-          "callOpenInterest": 1225,
-          "putOpenInterest": 4490,
-          "putCallOiRatio": 3.6653,
-          "approxIvPct": 18.36,
+          "callOpenInterest": 1275,
+          "putOpenInterest": 4497,
+          "putCallOiRatio": 3.5271,
+          "approxIvPct": 96.0,
           "callWall": {
             "strike": 54.0,
-            "openInterest": 347
+            "openInterest": 346
           },
           "putWall": {
             "strike": 48.0,
-            "openInterest": 866
-          }
-        },
-        "KRE": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 61.54,
-          "callVolume": 1175,
-          "putVolume": 4132,
-          "putCallVolumeRatio": 3.5166,
-          "callOpenInterest": 17599,
-          "putOpenInterest": 36644,
-          "putCallOiRatio": 2.0822,
-          "approxIvPct": 25.27,
-          "callWall": {
-            "strike": 63.0,
-            "openInterest": 4775
-          },
-          "putWall": {
-            "strike": 65.0,
-            "openInterest": 5867
+            "openInterest": 867
           }
         },
         "XBI": {
@@ -34279,17 +34258,38 @@
           "callVolume": 2305,
           "putVolume": 767,
           "putCallVolumeRatio": 0.3328,
-          "callOpenInterest": 2630,
-          "putOpenInterest": 3481,
-          "putCallOiRatio": 1.3236,
-          "approxIvPct": 26.82,
+          "callOpenInterest": 3716,
+          "putOpenInterest": 5864,
+          "putCallOiRatio": 1.578,
+          "approxIvPct": 29.38,
           "callWall": {
             "strike": 175.0,
-            "openInterest": 855
+            "openInterest": 864
           },
           "putWall": {
-            "strike": 140.0,
-            "openInterest": 736
+            "strike": 154.0,
+            "openInterest": 1036
+          }
+        },
+        "KRE": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 61.54,
+          "callVolume": 1175,
+          "putVolume": 4132,
+          "putCallVolumeRatio": 3.5166,
+          "callOpenInterest": 20403,
+          "putOpenInterest": 39046,
+          "putCallOiRatio": 1.9137,
+          "approxIvPct": 47.22,
+          "callWall": {
+            "strike": 63.0,
+            "openInterest": 6206
+          },
+          "putWall": {
+            "strike": 60.0,
+            "openInterest": 9165
           }
         },
         "TLT": {
@@ -34297,20 +34297,20 @@
           "reason": null,
           "expirationDate": "2026-12-28",
           "spotPrice": 79.67,
-          "callVolume": 4123,
+          "callVolume": 4157,
           "putVolume": 812,
-          "putCallVolumeRatio": 0.1969,
-          "callOpenInterest": 4619,
-          "putOpenInterest": 4692,
-          "putCallOiRatio": 1.0158,
-          "approxIvPct": 6.69,
+          "putCallVolumeRatio": 0.1953,
+          "callOpenInterest": 9397,
+          "putOpenInterest": 7787,
+          "putCallOiRatio": 0.8287,
+          "approxIvPct": 7.96,
           "callWall": {
             "strike": 83.0,
             "openInterest": 1954
           },
           "putWall": {
             "strike": 80.0,
-            "openInterest": 1563
+            "openInterest": 2121
           }
         },
         "GLD": {
@@ -34318,62 +34318,20 @@
           "reason": null,
           "expirationDate": "2026-12-28",
           "spotPrice": 332.44,
-          "callVolume": 10051,
-          "putVolume": 3785,
-          "putCallVolumeRatio": 0.3766,
-          "callOpenInterest": 10184,
-          "putOpenInterest": 4720,
-          "putCallOiRatio": 0.4635,
-          "approxIvPct": 15.53,
+          "callVolume": 10541,
+          "putVolume": 4745,
+          "putCallVolumeRatio": 0.4501,
+          "callOpenInterest": 16373,
+          "putOpenInterest": 13250,
+          "putCallOiRatio": 0.8093,
+          "approxIvPct": 19.02,
           "callWall": {
             "strike": 340.0,
-            "openInterest": 5482
+            "openInterest": 8145
           },
           "putWall": {
-            "strike": 330.0,
-            "openInterest": 1352
-          }
-        },
-        "SLV": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-28",
-          "spotPrice": 38.3,
-          "callVolume": 15462,
-          "putVolume": 6229,
-          "putCallVolumeRatio": 0.4029,
-          "callOpenInterest": 2063,
-          "putOpenInterest": 7140,
-          "putCallOiRatio": 3.461,
-          "approxIvPct": 30.76,
-          "callWall": {
-            "strike": 41.0,
-            "openInterest": 491
-          },
-          "putWall": {
-            "strike": 37.0,
-            "openInterest": 5008
-          }
-        },
-        "AAPL": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-28",
-          "spotPrice": 345.67,
-          "callVolume": 35790,
-          "putVolume": 20023,
-          "putCallVolumeRatio": 0.5595,
-          "callOpenInterest": 6325,
-          "putOpenInterest": 2628,
-          "putCallOiRatio": 0.4155,
-          "approxIvPct": 12.26,
-          "callWall": {
-            "strike": 350.0,
-            "openInterest": 2941
-          },
-          "putWall": {
-            "strike": 325.0,
-            "openInterest": 728
+            "strike": 312.0,
+            "openInterest": 5343
           }
         },
         "GOOGL": {
@@ -34381,20 +34339,62 @@
           "reason": null,
           "expirationDate": "2026-12-28",
           "spotPrice": 292.91,
-          "callVolume": 22604,
-          "putVolume": 5550,
-          "putCallVolumeRatio": 0.2455,
-          "callOpenInterest": 3633,
-          "putOpenInterest": 2366,
-          "putCallOiRatio": 0.6513,
-          "approxIvPct": 19.45,
+          "callVolume": 22637,
+          "putVolume": 6693,
+          "putCallVolumeRatio": 0.2957,
+          "callOpenInterest": 13128,
+          "putOpenInterest": 5333,
+          "putCallOiRatio": 0.4062,
+          "approxIvPct": 23.41,
           "callWall": {
-            "strike": 292.5,
-            "openInterest": 832
+            "strike": 295.0,
+            "openInterest": 6056
           },
           "putWall": {
-            "strike": 295.0,
-            "openInterest": 457
+            "strike": 282.5,
+            "openInterest": 1268
+          }
+        },
+        "SLV": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-28",
+          "spotPrice": 38.3,
+          "callVolume": 15577,
+          "putVolume": 6229,
+          "putCallVolumeRatio": 0.3999,
+          "callOpenInterest": 16088,
+          "putOpenInterest": 11789,
+          "putCallOiRatio": 0.7328,
+          "approxIvPct": 36.82,
+          "callWall": {
+            "strike": 39.0,
+            "openInterest": 2424
+          },
+          "putWall": {
+            "strike": 37.0,
+            "openInterest": 5196
+          }
+        },
+        "AAPL": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-28",
+          "spotPrice": 345.67,
+          "callVolume": 35838,
+          "putVolume": 23986,
+          "putCallVolumeRatio": 0.6693,
+          "callOpenInterest": 15832,
+          "putOpenInterest": 10975,
+          "putCallOiRatio": 0.6932,
+          "approxIvPct": 14.52,
+          "callWall": {
+            "strike": 350.0,
+            "openInterest": 3894
+          },
+          "putWall": {
+            "strike": 332.5,
+            "openInterest": 1812
           }
         },
         "ORCL": {
@@ -34402,20 +34402,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 120.04,
-          "callVolume": 14765,
-          "putVolume": 10524,
-          "putCallVolumeRatio": 0.7128,
-          "callOpenInterest": 44043,
-          "putOpenInterest": 35212,
-          "putCallOiRatio": 0.7995,
-          "approxIvPct": 44.89,
+          "callVolume": 14877,
+          "putVolume": 10573,
+          "putCallVolumeRatio": 0.7107,
+          "callOpenInterest": 51434,
+          "putOpenInterest": 41764,
+          "putCallOiRatio": 0.812,
+          "approxIvPct": 48.45,
           "callWall": {
-            "strike": 120.0,
-            "openInterest": 4878
+            "strike": 130.0,
+            "openInterest": 5405
           },
           "putWall": {
             "strike": 90.0,
-            "openInterest": 5671
+            "openInterest": 5666
           }
         },
         "CRM": {
@@ -34423,62 +34423,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 156.67,
-          "callVolume": 4903,
-          "putVolume": 2087,
-          "putCallVolumeRatio": 0.4257,
-          "callOpenInterest": 11088,
-          "putOpenInterest": 4820,
-          "putCallOiRatio": 0.4347,
-          "approxIvPct": 34.73,
+          "callVolume": 4925,
+          "putVolume": 2109,
+          "putCallVolumeRatio": 0.4282,
+          "callOpenInterest": 13480,
+          "putOpenInterest": 6360,
+          "putCallOiRatio": 0.4718,
+          "approxIvPct": 38.32,
           "callWall": {
             "strike": 300.0,
             "openInterest": 1095
           },
           "putWall": {
-            "strike": 150.0,
-            "openInterest": 846
-          }
-        },
-        "ADBE": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 209.3,
-          "callVolume": 2397,
-          "putVolume": 976,
-          "putCallVolumeRatio": 0.4072,
-          "callOpenInterest": 4089,
-          "putOpenInterest": 2808,
-          "putCallOiRatio": 0.6867,
-          "approxIvPct": 31.6,
-          "callWall": {
-            "strike": 250.0,
-            "openInterest": 425
-          },
-          "putWall": {
-            "strike": 195.0,
-            "openInterest": 998
-          }
-        },
-        "CSCO": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 133.23,
-          "callVolume": 9593,
-          "putVolume": 1859,
-          "putCallVolumeRatio": 0.1938,
-          "callOpenInterest": 7629,
-          "putOpenInterest": 4231,
-          "putCallOiRatio": 0.5546,
-          "approxIvPct": 31.63,
-          "callWall": {
-            "strike": 100.0,
-            "openInterest": 858
-          },
-          "putWall": {
-            "strike": 120.0,
-            "openInterest": 628
+            "strike": 145.0,
+            "openInterest": 1085
           }
         },
         "INTC": {
@@ -34486,41 +34444,62 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 57.07,
-          "callVolume": 54686,
-          "putVolume": 12787,
-          "putCallVolumeRatio": 0.2338,
-          "callOpenInterest": 60035,
-          "putOpenInterest": 19755,
-          "putCallOiRatio": 0.3291,
-          "approxIvPct": 54.25,
+          "callVolume": 54659,
+          "putVolume": 12797,
+          "putCallVolumeRatio": 0.2341,
+          "callOpenInterest": 85267,
+          "putOpenInterest": 37532,
+          "putCallOiRatio": 0.4402,
+          "approxIvPct": 59.42,
           "callWall": {
             "strike": 75.0,
-            "openInterest": 15381
+            "openInterest": 15742
           },
           "putWall": {
-            "strike": 50.0,
-            "openInterest": 3445
+            "strike": 56.0,
+            "openInterest": 5833
           }
         },
-        "TXN": {
+        "ADBE": {
           "status": "ok",
           "reason": null,
           "expirationDate": "2026-12-31",
-          "spotPrice": 293.69,
-          "callVolume": 1988,
-          "putVolume": 306,
-          "putCallVolumeRatio": 0.1539,
-          "callOpenInterest": 1032,
-          "putOpenInterest": 1127,
-          "putCallOiRatio": 1.0921,
-          "approxIvPct": 43.08,
+          "spotPrice": 209.3,
+          "callVolume": 2398,
+          "putVolume": 976,
+          "putCallVolumeRatio": 0.407,
+          "callOpenInterest": 5896,
+          "putOpenInterest": 3388,
+          "putCallOiRatio": 0.5746,
+          "approxIvPct": 35.13,
           "callWall": {
-            "strike": 290.0,
-            "openInterest": 186
+            "strike": 220.0,
+            "openInterest": 600
           },
           "putWall": {
-            "strike": 290.0,
-            "openInterest": 176
+            "strike": 195.0,
+            "openInterest": 1117
+          }
+        },
+        "CSCO": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 133.23,
+          "callVolume": 10400,
+          "putVolume": 1859,
+          "putCallVolumeRatio": 0.1787,
+          "callOpenInterest": 10547,
+          "putOpenInterest": 6991,
+          "putCallOiRatio": 0.6628,
+          "approxIvPct": 34.4,
+          "callWall": {
+            "strike": 135.0,
+            "openInterest": 1047
+          },
+          "putWall": {
+            "strike": 120.0,
+            "openInterest": 651
           }
         },
         "QCOM": {
@@ -34529,19 +34508,40 @@
           "expirationDate": "2026-12-31",
           "spotPrice": 164.86,
           "callVolume": 13027,
-          "putVolume": 2055,
-          "putCallVolumeRatio": 0.1577,
-          "callOpenInterest": 10637,
-          "putOpenInterest": 7485,
-          "putCallOiRatio": 0.7037,
-          "approxIvPct": 42.68,
+          "putVolume": 2068,
+          "putCallVolumeRatio": 0.1587,
+          "callOpenInterest": 15435,
+          "putOpenInterest": 9766,
+          "putCallOiRatio": 0.6327,
+          "approxIvPct": 46.75,
           "callWall": {
-            "strike": 165.0,
-            "openInterest": 3609
+            "strike": 170.0,
+            "openInterest": 4685
           },
           "putWall": {
-            "strike": 150.0,
-            "openInterest": 1222
+            "strike": 145.0,
+            "openInterest": 1385
+          }
+        },
+        "TXN": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 293.69,
+          "callVolume": 3506,
+          "putVolume": 306,
+          "putCallVolumeRatio": 0.0873,
+          "callOpenInterest": 1239,
+          "putOpenInterest": 1433,
+          "putCallOiRatio": 1.1566,
+          "approxIvPct": 45.55,
+          "callWall": {
+            "strike": 290.0,
+            "openInterest": 186
+          },
+          "putWall": {
+            "strike": 290.0,
+            "openInterest": 189
           }
         },
         "AMAT": {
@@ -34549,20 +34549,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 297.52,
-          "callVolume": 3024,
-          "putVolume": 2184,
-          "putCallVolumeRatio": 0.7222,
-          "callOpenInterest": 5451,
-          "putOpenInterest": 3170,
-          "putCallOiRatio": 0.5815,
-          "approxIvPct": 50.12,
+          "callVolume": 3417,
+          "putVolume": 2234,
+          "putCallVolumeRatio": 0.6538,
+          "callOpenInterest": 10593,
+          "putOpenInterest": 5046,
+          "putCallOiRatio": 0.4764,
+          "approxIvPct": 54.72,
           "callWall": {
-            "strike": 345.0,
-            "openInterest": 330
+            "strike": 310.0,
+            "openInterest": 1284
           },
           "putWall": {
-            "strike": 310.0,
-            "openInterest": 312
+            "strike": 300.0,
+            "openInterest": 401
           }
         },
         "MRVL": {
@@ -34570,20 +34570,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 160.61,
-          "callVolume": 10370,
-          "putVolume": 6653,
-          "putCallVolumeRatio": 0.6416,
-          "callOpenInterest": 17567,
-          "putOpenInterest": 8543,
-          "putCallOiRatio": 0.4863,
-          "approxIvPct": 52.67,
+          "callVolume": 10388,
+          "putVolume": 6690,
+          "putCallVolumeRatio": 0.644,
+          "callOpenInterest": 31321,
+          "putOpenInterest": 14928,
+          "putCallOiRatio": 0.4766,
+          "approxIvPct": 58.03,
           "callWall": {
-            "strike": 170.0,
-            "openInterest": 2236
+            "strike": 167.5,
+            "openInterest": 4022
           },
           "putWall": {
             "strike": 140.0,
-            "openInterest": 1118
+            "openInterest": 1366
           }
         },
         "LRCX": {
@@ -34591,20 +34591,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 179.05,
-          "callVolume": 4446,
-          "putVolume": 2393,
-          "putCallVolumeRatio": 0.5382,
-          "callOpenInterest": 5767,
-          "putOpenInterest": 3153,
-          "putCallOiRatio": 0.5467,
-          "approxIvPct": 52.93,
+          "callVolume": 4491,
+          "putVolume": 2398,
+          "putCallVolumeRatio": 0.534,
+          "callOpenInterest": 16374,
+          "putOpenInterest": 8575,
+          "putCallOiRatio": 0.5237,
+          "approxIvPct": 57.98,
           "callWall": {
-            "strike": 200.0,
-            "openInterest": 550
+            "strike": 182.5,
+            "openInterest": 3561
           },
           "putWall": {
-            "strike": 150.0,
-            "openInterest": 507
+            "strike": 160.0,
+            "openInterest": 2405
           }
         },
         "KLAC": {
@@ -34612,20 +34612,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 138.6,
-          "callVolume": 311,
-          "putVolume": 414,
-          "putCallVolumeRatio": 1.3312,
-          "callOpenInterest": 4219,
-          "putOpenInterest": 2873,
-          "putCallOiRatio": 0.681,
-          "approxIvPct": 56.2,
+          "callVolume": 407,
+          "putVolume": 428,
+          "putCallVolumeRatio": 1.0516,
+          "callOpenInterest": 10404,
+          "putOpenInterest": 3181,
+          "putCallOiRatio": 0.3057,
+          "approxIvPct": 52.99,
           "callWall": {
-            "strike": 160.0,
-            "openInterest": 1246
+            "strike": 142.0,
+            "openInterest": 2769
           },
           "putWall": {
             "strike": 120.0,
-            "openInterest": 719
+            "openInterest": 753
           }
         },
         "ON": {
@@ -34633,20 +34633,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 68.99,
-          "callVolume": 526,
-          "putVolume": 522,
-          "putCallVolumeRatio": 0.9924,
-          "callOpenInterest": 1680,
-          "putOpenInterest": 2271,
-          "putCallOiRatio": 1.3518,
-          "approxIvPct": 52.86,
+          "callVolume": 527,
+          "putVolume": 533,
+          "putCallVolumeRatio": 1.0114,
+          "callOpenInterest": 7741,
+          "putOpenInterest": 2667,
+          "putCallOiRatio": 0.3445,
+          "approxIvPct": 54.1,
           "callWall": {
-            "strike": 69.0,
-            "openInterest": 594
+            "strike": 72.0,
+            "openInterest": 3124
           },
           "putWall": {
             "strike": 74.0,
-            "openInterest": 787
+            "openInterest": 786
           }
         },
         "MCHP": {
@@ -34655,15 +34655,15 @@
           "expirationDate": "2026-12-31",
           "spotPrice": 67.3,
           "callVolume": 9089,
-          "putVolume": 136,
-          "putCallVolumeRatio": 0.015,
-          "callOpenInterest": 753,
-          "putOpenInterest": 1431,
-          "putCallOiRatio": 1.9004,
-          "approxIvPct": 45.73,
+          "putVolume": 141,
+          "putCallVolumeRatio": 0.0155,
+          "callOpenInterest": 1139,
+          "putOpenInterest": 1652,
+          "putCallOiRatio": 1.4504,
+          "approxIvPct": 54.1,
           "callWall": {
-            "strike": 58.0,
-            "openInterest": 114
+            "strike": 68.0,
+            "openInterest": 178
           },
           "putWall": {
             "strike": 69.0,
@@ -34675,41 +34675,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 359.32,
-          "callVolume": 183,
+          "callVolume": 188,
           "putVolume": 1280,
-          "putCallVolumeRatio": 6.9945,
-          "callOpenInterest": 672,
-          "putOpenInterest": 513,
-          "putCallOiRatio": 0.7634,
-          "approxIvPct": 42.38,
+          "putCallVolumeRatio": 6.8085,
+          "callOpenInterest": 3515,
+          "putOpenInterest": 2216,
+          "putCallOiRatio": 0.6304,
+          "approxIvPct": 46.42,
           "callWall": {
-            "strike": 360.0,
-            "openInterest": 126
+            "strike": 362.5,
+            "openInterest": 1576
           },
           "putWall": {
-            "strike": 320.0,
-            "openInterest": 82
-          }
-        },
-        "NXPI": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 267.52,
-          "callVolume": 44,
-          "putVolume": 29,
-          "putCallVolumeRatio": 0.6591,
-          "callOpenInterest": 10,
-          "putOpenInterest": 11,
-          "putCallOiRatio": 1.1,
-          "approxIvPct": 46.59,
-          "callWall": {
-            "strike": 265.0,
-            "openInterest": 4
-          },
-          "putWall": {
-            "strike": 250.0,
-            "openInterest": 10
+            "strike": 342.5,
+            "openInterest": 991
           }
         },
         "TSM": {
@@ -34717,20 +34696,41 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 348.11,
-          "callVolume": 6047,
-          "putVolume": 6134,
-          "putCallVolumeRatio": 1.0144,
-          "callOpenInterest": 17651,
-          "putOpenInterest": 11937,
-          "putCallOiRatio": 0.6763,
-          "approxIvPct": 34.55,
+          "callVolume": 6049,
+          "putVolume": 6151,
+          "putCallVolumeRatio": 1.0169,
+          "callOpenInterest": 27317,
+          "putOpenInterest": 18801,
+          "putCallOiRatio": 0.6883,
+          "approxIvPct": 37.84,
           "callWall": {
-            "strike": 330.0,
-            "openInterest": 2296
+            "strike": 355.0,
+            "openInterest": 2597
           },
           "putWall": {
-            "strike": 327.5,
-            "openInterest": 2038
+            "strike": 340.0,
+            "openInterest": 2430
+          }
+        },
+        "NXPI": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 267.52,
+          "callVolume": 96,
+          "putVolume": 55,
+          "putCallVolumeRatio": 0.5729,
+          "callOpenInterest": 3373,
+          "putOpenInterest": 113,
+          "putCallOiRatio": 0.0335,
+          "approxIvPct": 49.24,
+          "callWall": {
+            "strike": 270.0,
+            "openInterest": 1554
+          },
+          "putWall": {
+            "strike": 240.0,
+            "openInterest": 26
           }
         },
         "ASML": {
@@ -34739,40 +34739,19 @@
           "expirationDate": "2026-12-31",
           "spotPrice": 1344.54,
           "callVolume": 1943,
-          "putVolume": 1798,
-          "putCallVolumeRatio": 0.9254,
-          "callOpenInterest": 3788,
-          "putOpenInterest": 3106,
-          "putCallOiRatio": 0.82,
-          "approxIvPct": 37.95,
+          "putVolume": 1963,
+          "putCallVolumeRatio": 1.0103,
+          "callOpenInterest": 5579,
+          "putOpenInterest": 4601,
+          "putCallOiRatio": 0.8247,
+          "approxIvPct": 46.11,
           "callWall": {
-            "strike": 1640.0,
-            "openInterest": 198
+            "strike": 1410.0,
+            "openInterest": 374
           },
           "putWall": {
-            "strike": 1100.0,
-            "openInterest": 188
-          }
-        },
-        "HPE": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 50.92,
-          "callVolume": 2429,
-          "putVolume": 1229,
-          "putCallVolumeRatio": 0.506,
-          "callOpenInterest": 7131,
-          "putOpenInterest": 2569,
-          "putCallOiRatio": 0.3603,
-          "approxIvPct": 48.54,
-          "callWall": {
-            "strike": 51.0,
-            "openInterest": 2061
-          },
-          "putWall": {
-            "strike": 45.0,
-            "openInterest": 546
+            "strike": 1287.5,
+            "openInterest": 339
           }
         },
         "DELL": {
@@ -34780,20 +34759,62 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 369.71,
-          "callVolume": 8689,
-          "putVolume": 4857,
-          "putCallVolumeRatio": 0.559,
-          "callOpenInterest": 12807,
-          "putOpenInterest": 11260,
-          "putCallOiRatio": 0.8792,
-          "approxIvPct": 51.28,
+          "callVolume": 8691,
+          "putVolume": 5177,
+          "putCallVolumeRatio": 0.5957,
+          "callOpenInterest": 20179,
+          "putOpenInterest": 13593,
+          "putCallOiRatio": 0.6736,
+          "approxIvPct": 56.17,
           "callWall": {
-            "strike": 360.0,
-            "openInterest": 2079
+            "strike": 340.0,
+            "openInterest": 2848
           },
           "putWall": {
             "strike": 300.0,
-            "openInterest": 748
+            "openInterest": 715
+          }
+        },
+        "HPE": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 50.92,
+          "callVolume": 2437,
+          "putVolume": 1229,
+          "putCallVolumeRatio": 0.5043,
+          "callOpenInterest": 9216,
+          "putOpenInterest": 4856,
+          "putCallOiRatio": 0.5269,
+          "approxIvPct": 51.37,
+          "callWall": {
+            "strike": 51.0,
+            "openInterest": 2135
+          },
+          "putWall": {
+            "strike": 45.0,
+            "openInterest": 668
+          }
+        },
+        "ANET": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 234.54,
+          "callVolume": 2721,
+          "putVolume": 1054,
+          "putCallVolumeRatio": 0.3874,
+          "callOpenInterest": 5204,
+          "putOpenInterest": 8456,
+          "putCallOiRatio": 1.6249,
+          "approxIvPct": 48.1,
+          "callWall": {
+            "strike": 200.0,
+            "openInterest": 928
+          },
+          "putWall": {
+            "strike": 212.5,
+            "openInterest": 2259
           }
         },
         "SMCI": {
@@ -34801,20 +34822,41 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 27.68,
-          "callVolume": 42990,
-          "putVolume": 6061,
-          "putCallVolumeRatio": 0.141,
-          "callOpenInterest": 25739,
-          "putOpenInterest": 16388,
-          "putCallOiRatio": 0.6367,
-          "approxIvPct": 58.59,
+          "callVolume": 45296,
+          "putVolume": 6137,
+          "putCallVolumeRatio": 0.1355,
+          "callOpenInterest": 66785,
+          "putOpenInterest": 20307,
+          "putCallOiRatio": 0.3041,
+          "approxIvPct": 64.26,
           "callWall": {
-            "strike": 40.0,
-            "openInterest": 3801
+            "strike": 28.0,
+            "openInterest": 19618
           },
           "putWall": {
             "strike": 24.0,
-            "openInterest": 3061
+            "openInterest": 2976
+          }
+        },
+        "VRT": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 185.55,
+          "callVolume": 1622,
+          "putVolume": 1946,
+          "putCallVolumeRatio": 1.1998,
+          "callOpenInterest": 9849,
+          "putOpenInterest": 5123,
+          "putCallOiRatio": 0.5202,
+          "approxIvPct": 52.25,
+          "callWall": {
+            "strike": 230.0,
+            "openInterest": 1616
+          },
+          "putWall": {
+            "strike": 170.0,
+            "openInterest": 517
           }
         },
         "VST": {
@@ -34822,20 +34864,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 148.74,
-          "callVolume": 706,
-          "putVolume": 633,
-          "putCallVolumeRatio": 0.8966,
-          "callOpenInterest": 2881,
-          "putOpenInterest": 2572,
-          "putCallOiRatio": 0.8927,
-          "approxIvPct": 37.01,
+          "callVolume": 769,
+          "putVolume": 696,
+          "putCallVolumeRatio": 0.9051,
+          "callOpenInterest": 4448,
+          "putOpenInterest": 4147,
+          "putCallOiRatio": 0.9323,
+          "approxIvPct": 42.42,
           "callWall": {
-            "strike": 140.0,
-            "openInterest": 359
+            "strike": 150.0,
+            "openInterest": 677
           },
           "putWall": {
-            "strike": 129.0,
-            "openInterest": 386
+            "strike": 149.0,
+            "openInterest": 448
           }
         },
         "CEG": {
@@ -34844,61 +34886,19 @@
           "expirationDate": "2026-12-31",
           "spotPrice": 280.65,
           "callVolume": 504,
-          "putVolume": 318,
-          "putCallVolumeRatio": 0.631,
-          "callOpenInterest": 1682,
-          "putOpenInterest": 993,
-          "putCallOiRatio": 0.5904,
-          "approxIvPct": 36.92,
+          "putVolume": 331,
+          "putCallVolumeRatio": 0.6567,
+          "callOpenInterest": 2321,
+          "putOpenInterest": 1624,
+          "putCallOiRatio": 0.6997,
+          "approxIvPct": 40.82,
           "callWall": {
             "strike": 240.0,
-            "openInterest": 526
+            "openInterest": 522
           },
           "putWall": {
-            "strike": 225.0,
-            "openInterest": 162
-          }
-        },
-        "ANET": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 234.54,
-          "callVolume": 2630,
-          "putVolume": 953,
-          "putCallVolumeRatio": 0.3624,
-          "callOpenInterest": 4221,
-          "putOpenInterest": 3867,
-          "putCallOiRatio": 0.9161,
-          "approxIvPct": 40.67,
-          "callWall": {
-            "strike": 200.0,
-            "openInterest": 775
-          },
-          "putWall": {
-            "strike": 215.0,
-            "openInterest": 1584
-          }
-        },
-        "VRT": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 185.55,
-          "callVolume": 1621,
-          "putVolume": 1946,
-          "putCallVolumeRatio": 1.2005,
-          "callOpenInterest": 6374,
-          "putOpenInterest": 3330,
-          "putCallOiRatio": 0.5224,
-          "approxIvPct": 51.4,
-          "callWall": {
-            "strike": 230.0,
-            "openInterest": 1653
-          },
-          "putWall": {
-            "strike": 185.0,
-            "openInterest": 502
+            "strike": 255.0,
+            "openInterest": 196
           }
         },
         "IBM": {
@@ -34906,20 +34906,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 284.53,
-          "callVolume": 6055,
-          "putVolume": 1542,
-          "putCallVolumeRatio": 0.2547,
-          "callOpenInterest": 5903,
-          "putOpenInterest": 3005,
-          "putCallOiRatio": 0.5091,
-          "approxIvPct": 26.58,
+          "callVolume": 6138,
+          "putVolume": 1545,
+          "putCallVolumeRatio": 0.2517,
+          "callOpenInterest": 8526,
+          "putOpenInterest": 4110,
+          "putCallOiRatio": 0.4821,
+          "approxIvPct": 30.24,
           "callWall": {
             "strike": 300.0,
-            "openInterest": 1989
+            "openInterest": 2293
           },
           "putWall": {
             "strike": 240.0,
-            "openInterest": 719
+            "openInterest": 709
           }
         },
         "HPQ": {
@@ -34927,20 +34927,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 32.94,
-          "callVolume": 731,
-          "putVolume": 482,
-          "putCallVolumeRatio": 0.6594,
-          "callOpenInterest": 2963,
-          "putOpenInterest": 3972,
-          "putCallOiRatio": 1.3405,
-          "approxIvPct": 39.4,
+          "callVolume": 776,
+          "putVolume": 539,
+          "putCallVolumeRatio": 0.6946,
+          "callOpenInterest": 4735,
+          "putOpenInterest": 5594,
+          "putCallOiRatio": 1.1814,
+          "approxIvPct": 44.82,
           "callWall": {
-            "strike": 30.0,
-            "openInterest": 970
+            "strike": 31.0,
+            "openInterest": 1079
           },
           "putWall": {
-            "strike": 26.0,
-            "openInterest": 707
+            "strike": 31.0,
+            "openInterest": 912
           }
         },
         "CRWD": {
@@ -34948,20 +34948,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 259.64,
-          "callVolume": 9389,
-          "putVolume": 4855,
-          "putCallVolumeRatio": 0.5171,
-          "callOpenInterest": 13143,
-          "putOpenInterest": 9029,
-          "putCallOiRatio": 0.687,
-          "approxIvPct": 47.97,
+          "callVolume": 9397,
+          "putVolume": 4872,
+          "putCallVolumeRatio": 0.5185,
+          "callOpenInterest": 19776,
+          "putOpenInterest": 13506,
+          "putCallOiRatio": 0.6829,
+          "approxIvPct": 51.2,
           "callWall": {
             "strike": 260.0,
-            "openInterest": 3003
+            "openInterest": 3676
           },
           "putWall": {
             "strike": 175.0,
-            "openInterest": 1274
+            "openInterest": 1272
           }
         },
         "FTNT": {
@@ -34969,41 +34969,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 202.14,
-          "callVolume": 2871,
-          "putVolume": 569,
-          "putCallVolumeRatio": 0.1982,
-          "callOpenInterest": 2752,
-          "putOpenInterest": 1391,
-          "putCallOiRatio": 0.5055,
-          "approxIvPct": 44.43,
+          "callVolume": 2908,
+          "putVolume": 571,
+          "putCallVolumeRatio": 0.1964,
+          "callOpenInterest": 4997,
+          "putOpenInterest": 2232,
+          "putCallOiRatio": 0.4467,
+          "approxIvPct": 48.41,
           "callWall": {
             "strike": 177.5,
-            "openInterest": 599
+            "openInterest": 601
           },
           "putWall": {
-            "strike": 170.0,
-            "openInterest": 236
-          }
-        },
-        "ZS": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 289.42,
-          "callVolume": 463,
-          "putVolume": 405,
-          "putCallVolumeRatio": 0.8747,
-          "callOpenInterest": 1414,
-          "putOpenInterest": 868,
-          "putCallOiRatio": 0.6139,
-          "approxIvPct": 50.09,
-          "callWall": {
-            "strike": 275.0,
-            "openInterest": 179
-          },
-          "putWall": {
-            "strike": 220.0,
-            "openInterest": 118
+            "strike": 175.0,
+            "openInterest": 288
           }
         },
         "PANW": {
@@ -35011,62 +34990,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 500.95,
-          "callVolume": 4801,
-          "putVolume": 3461,
-          "putCallVolumeRatio": 0.7209,
-          "callOpenInterest": 17301,
-          "putOpenInterest": 6132,
-          "putCallOiRatio": 0.3544,
-          "approxIvPct": 44.71,
+          "callVolume": 5154,
+          "putVolume": 3538,
+          "putCallVolumeRatio": 0.6865,
+          "callOpenInterest": 20591,
+          "putOpenInterest": 9701,
+          "putCallOiRatio": 0.4711,
+          "approxIvPct": 48.98,
           "callWall": {
-            "strike": 790.0,
-            "openInterest": 949
+            "strike": 500.0,
+            "openInterest": 1160
           },
           "putWall": {
             "strike": 430.0,
-            "openInterest": 510
-          }
-        },
-        "NET": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 396.92,
-          "callVolume": 2021,
-          "putVolume": 1610,
-          "putCallVolumeRatio": 0.7966,
-          "callOpenInterest": 2862,
-          "putOpenInterest": 2542,
-          "putCallOiRatio": 0.8882,
-          "approxIvPct": 48.86,
-          "callWall": {
-            "strike": 400.0,
-            "openInterest": 596
-          },
-          "putWall": {
-            "strike": 312.5,
-            "openInterest": 243
-          }
-        },
-        "DDOG": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 196.83,
-          "callVolume": 416,
-          "putVolume": 668,
-          "putCallVolumeRatio": 1.6058,
-          "callOpenInterest": 1652,
-          "putOpenInterest": 3955,
-          "putCallOiRatio": 2.3941,
-          "approxIvPct": 48.04,
-          "callWall": {
-            "strike": 200.0,
-            "openInterest": 315
-          },
-          "putWall": {
-            "strike": 180.0,
-            "openInterest": 516
+            "openInterest": 798
           }
         },
         "SNOW": {
@@ -35075,19 +35012,124 @@
           "expirationDate": "2026-12-31",
           "spotPrice": 298.45,
           "callVolume": 3344,
-          "putVolume": 1133,
-          "putCallVolumeRatio": 0.3388,
-          "callOpenInterest": 4472,
-          "putOpenInterest": 4046,
-          "putCallOiRatio": 0.9047,
-          "approxIvPct": 41.59,
+          "putVolume": 1143,
+          "putCallVolumeRatio": 0.3418,
+          "callOpenInterest": 6309,
+          "putOpenInterest": 4960,
+          "putCallOiRatio": 0.7862,
+          "approxIvPct": 45.56,
           "callWall": {
-            "strike": 320.0,
-            "openInterest": 788
+            "strike": 300.0,
+            "openInterest": 1191
           },
           "putWall": {
             "strike": 235.0,
             "openInterest": 1017
+          }
+        },
+        "ZS": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 289.42,
+          "callVolume": 483,
+          "putVolume": 488,
+          "putCallVolumeRatio": 1.0104,
+          "callOpenInterest": 2007,
+          "putOpenInterest": 1365,
+          "putCallOiRatio": 0.6801,
+          "approxIvPct": 52.47,
+          "callWall": {
+            "strike": 290.0,
+            "openInterest": 274
+          },
+          "putWall": {
+            "strike": 250.0,
+            "openInterest": 251
+          }
+        },
+        "NET": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 396.92,
+          "callVolume": 2290,
+          "putVolume": 1664,
+          "putCallVolumeRatio": 0.7266,
+          "callOpenInterest": 4655,
+          "putOpenInterest": 4433,
+          "putCallOiRatio": 0.9523,
+          "approxIvPct": 52.97,
+          "callWall": {
+            "strike": 400.0,
+            "openInterest": 474
+          },
+          "putWall": {
+            "strike": 390.0,
+            "openInterest": 635
+          }
+        },
+        "DDOG": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 196.83,
+          "callVolume": 466,
+          "putVolume": 668,
+          "putCallVolumeRatio": 1.4335,
+          "callOpenInterest": 2430,
+          "putOpenInterest": 5642,
+          "putCallOiRatio": 2.3218,
+          "approxIvPct": 52.61,
+          "callWall": {
+            "strike": 220.0,
+            "openInterest": 371
+          },
+          "putWall": {
+            "strike": 200.0,
+            "openInterest": 1038
+          }
+        },
+        "MDB": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 282.11,
+          "callVolume": 1986,
+          "putVolume": 652,
+          "putCallVolumeRatio": 0.3283,
+          "callOpenInterest": 4448,
+          "putOpenInterest": 2902,
+          "putCallOiRatio": 0.6524,
+          "approxIvPct": 49.87,
+          "callWall": {
+            "strike": 320.0,
+            "openInterest": 1026
+          },
+          "putWall": {
+            "strike": 260.0,
+            "openInterest": 409
+          }
+        },
+        "SHOP": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 179.99,
+          "callVolume": 5601,
+          "putVolume": 2776,
+          "putCallVolumeRatio": 0.4956,
+          "callOpenInterest": 7521,
+          "putOpenInterest": 9589,
+          "putCallOiRatio": 1.275,
+          "approxIvPct": 48.49,
+          "callWall": {
+            "strike": 185.0,
+            "openInterest": 1757
+          },
+          "putWall": {
+            "strike": 162.5,
+            "openInterest": 2296
           }
         },
         "NOW": {
@@ -35098,59 +35140,17 @@
           "callVolume": 6511,
           "putVolume": 3163,
           "putCallVolumeRatio": 0.4858,
-          "callOpenInterest": 26275,
-          "putOpenInterest": 9292,
-          "putCallOiRatio": 0.3536,
-          "approxIvPct": 40.67,
+          "callOpenInterest": 31276,
+          "putOpenInterest": 9132,
+          "putCallOiRatio": 0.292,
+          "approxIvPct": 44.56,
           "callWall": {
             "strike": 100.0,
-            "openInterest": 5876
+            "openInterest": 5833
           },
           "putWall": {
             "strike": 80.0,
-            "openInterest": 1530
-          }
-        },
-        "MDB": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 282.11,
-          "callVolume": 1458,
-          "putVolume": 634,
-          "putCallVolumeRatio": 0.4348,
-          "callOpenInterest": 3130,
-          "putOpenInterest": 1998,
-          "putCallOiRatio": 0.6383,
-          "approxIvPct": 43.18,
-          "callWall": {
-            "strike": 320.0,
-            "openInterest": 720
-          },
-          "putWall": {
-            "strike": 260.0,
-            "openInterest": 361
-          }
-        },
-        "SHOP": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 179.99,
-          "callVolume": 5348,
-          "putVolume": 2183,
-          "putCallVolumeRatio": 0.4082,
-          "callOpenInterest": 4173,
-          "putOpenInterest": 2485,
-          "putCallOiRatio": 0.5955,
-          "approxIvPct": 44.8,
-          "callWall": {
-            "strike": 180.0,
-            "openInterest": 758
-          },
-          "putWall": {
-            "strike": 160.0,
-            "openInterest": 534
+            "openInterest": 1487
           }
         },
         "WDAY": {
@@ -35159,40 +35159,19 @@
           "expirationDate": "2026-12-31",
           "spotPrice": 167.04,
           "callVolume": 664,
-          "putVolume": 331,
-          "putCallVolumeRatio": 0.4985,
-          "callOpenInterest": 257,
-          "putOpenInterest": 223,
-          "putCallOiRatio": 0.8677,
-          "approxIvPct": 40.86,
+          "putVolume": 335,
+          "putCallVolumeRatio": 0.5045,
+          "callOpenInterest": 898,
+          "putOpenInterest": 518,
+          "putCallOiRatio": 0.5768,
+          "approxIvPct": 44.75,
           "callWall": {
-            "strike": 170.0,
-            "openInterest": 51
+            "strike": 180.0,
+            "openInterest": 297
           },
           "putWall": {
-            "strike": 150.0,
-            "openInterest": 84
-          }
-        },
-        "INTU": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 284.41,
-          "callVolume": 500,
-          "putVolume": 274,
-          "putCallVolumeRatio": 0.548,
-          "callOpenInterest": 2073,
-          "putOpenInterest": 1223,
-          "putCallOiRatio": 0.59,
-          "approxIvPct": 37.05,
-          "callWall": {
-            "strike": 270.0,
-            "openInterest": 279
-          },
-          "putWall": {
-            "strike": 275.0,
-            "openInterest": 137
+            "strike": 152.5,
+            "openInterest": 251
           }
         },
         "ADSK": {
@@ -35200,20 +35179,41 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 218.67,
-          "callVolume": 73,
-          "putVolume": 175,
-          "putCallVolumeRatio": 2.3973,
-          "callOpenInterest": 93,
-          "putOpenInterest": 217,
-          "putCallOiRatio": 2.3333,
-          "approxIvPct": 35.79,
+          "callVolume": 79,
+          "putVolume": 186,
+          "putCallVolumeRatio": 2.3544,
+          "callOpenInterest": 280,
+          "putOpenInterest": 277,
+          "putCallOiRatio": 0.9893,
+          "approxIvPct": 41.58,
           "callWall": {
-            "strike": 275.0,
-            "openInterest": 25
+            "strike": 220.0,
+            "openInterest": 85
           },
           "putWall": {
             "strike": 155.0,
             "openInterest": 103
+          }
+        },
+        "INTU": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 284.41,
+          "callVolume": 535,
+          "putVolume": 274,
+          "putCallVolumeRatio": 0.5121,
+          "callOpenInterest": 2747,
+          "putOpenInterest": 1977,
+          "putCallOiRatio": 0.7197,
+          "approxIvPct": 40.59,
+          "callWall": {
+            "strike": 295.0,
+            "openInterest": 356
+          },
+          "putWall": {
+            "strike": 275.0,
+            "openInterest": 360
           }
         },
         "TEAM": {
@@ -35221,62 +35221,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 128.68,
-          "callVolume": 276,
-          "putVolume": 276,
-          "putCallVolumeRatio": 1.0,
-          "callOpenInterest": 802,
-          "putOpenInterest": 917,
-          "putCallOiRatio": 1.1434,
-          "approxIvPct": 51.62,
+          "callVolume": 278,
+          "putVolume": 277,
+          "putCallVolumeRatio": 0.9964,
+          "callOpenInterest": 1233,
+          "putOpenInterest": 995,
+          "putCallOiRatio": 0.807,
+          "approxIvPct": 53.99,
           "callWall": {
             "strike": 140.0,
-            "openInterest": 227
+            "openInterest": 225
           },
           "putWall": {
             "strike": 130.0,
             "openInterest": 312
-          }
-        },
-        "APP": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 505.65,
-          "callVolume": 3438,
-          "putVolume": 2018,
-          "putCallVolumeRatio": 0.587,
-          "callOpenInterest": 3088,
-          "putOpenInterest": 2290,
-          "putCallOiRatio": 0.7416,
-          "approxIvPct": 45.67,
-          "callWall": {
-            "strike": 500.0,
-            "openInterest": 593
-          },
-          "putWall": {
-            "strike": 400.0,
-            "openInterest": 202
-          }
-        },
-        "TTD": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 15.33,
-          "callVolume": 2609,
-          "putVolume": 848,
-          "putCallVolumeRatio": 0.325,
-          "callOpenInterest": 5068,
-          "putOpenInterest": 1409,
-          "putCallOiRatio": 0.278,
-          "approxIvPct": 53.81,
-          "callWall": {
-            "strike": 15.5,
-            "openInterest": 814
-          },
-          "putWall": {
-            "strike": 15.0,
-            "openInterest": 311
           }
         },
         "U": {
@@ -35284,20 +35242,41 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 53.49,
-          "callVolume": 1930,
-          "putVolume": 803,
-          "putCallVolumeRatio": 0.4161,
-          "callOpenInterest": 2023,
-          "putOpenInterest": 3140,
-          "putCallOiRatio": 1.5522,
-          "approxIvPct": 48.32,
+          "callVolume": 1932,
+          "putVolume": 835,
+          "putCallVolumeRatio": 0.4322,
+          "callOpenInterest": 3435,
+          "putOpenInterest": 3683,
+          "putCallOiRatio": 1.0722,
+          "approxIvPct": 53.13,
           "callWall": {
-            "strike": 51.0,
-            "openInterest": 449
+            "strike": 55.0,
+            "openInterest": 611
           },
           "putWall": {
             "strike": 50.0,
-            "openInterest": 596
+            "openInterest": 600
+          }
+        },
+        "TTD": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 15.33,
+          "callVolume": 2610,
+          "putVolume": 877,
+          "putCallVolumeRatio": 0.336,
+          "callOpenInterest": 7850,
+          "putOpenInterest": 3219,
+          "putCallOiRatio": 0.4101,
+          "approxIvPct": 49.51,
+          "callWall": {
+            "strike": 16.0,
+            "openInterest": 1796
+          },
+          "putWall": {
+            "strike": 14.0,
+            "openInterest": 1594
           }
         },
         "RBLX": {
@@ -35305,20 +35284,41 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 77.61,
-          "callVolume": 13523,
-          "putVolume": 877,
-          "putCallVolumeRatio": 0.0649,
-          "callOpenInterest": 7429,
-          "putOpenInterest": 2905,
-          "putCallOiRatio": 0.391,
-          "approxIvPct": 51.37,
+          "callVolume": 13524,
+          "putVolume": 1591,
+          "putCallVolumeRatio": 0.1176,
+          "callOpenInterest": 10654,
+          "putOpenInterest": 4121,
+          "putCallOiRatio": 0.3868,
+          "approxIvPct": 56.54,
           "callWall": {
-            "strike": 73.0,
-            "openInterest": 1190
+            "strike": 78.0,
+            "openInterest": 2412
           },
           "putWall": {
-            "strike": 75.0,
-            "openInterest": 332
+            "strike": 70.0,
+            "openInterest": 373
+          }
+        },
+        "APP": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 505.65,
+          "callVolume": 3748,
+          "putVolume": 2206,
+          "putCallVolumeRatio": 0.5886,
+          "callOpenInterest": 4443,
+          "putOpenInterest": 3594,
+          "putCallOiRatio": 0.8089,
+          "approxIvPct": 49.79,
+          "callWall": {
+            "strike": 500.0,
+            "openInterest": 641
+          },
+          "putWall": {
+            "strike": 460.0,
+            "openInterest": 325
           }
         },
         "PATH": {
@@ -35327,19 +35327,40 @@
           "expirationDate": "2026-12-31",
           "spotPrice": 9.28,
           "callVolume": 2043,
-          "putVolume": 238,
-          "putCallVolumeRatio": 0.1165,
-          "callOpenInterest": 3024,
-          "putOpenInterest": 6397,
-          "putCallOiRatio": 2.1154,
-          "approxIvPct": 52.15,
+          "putVolume": 250,
+          "putCallVolumeRatio": 0.1224,
+          "callOpenInterest": 3562,
+          "putOpenInterest": 6208,
+          "putCallOiRatio": 1.7428,
+          "approxIvPct": 56.84,
           "callWall": {
-            "strike": 10.0,
-            "openInterest": 570
+            "strike": 9.5,
+            "openInterest": 806
           },
           "putWall": {
             "strike": 8.0,
             "openInterest": 4226
+          }
+        },
+        "DOCU": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 80.84,
+          "callVolume": 215,
+          "putVolume": 261,
+          "putCallVolumeRatio": 1.214,
+          "callOpenInterest": 1200,
+          "putOpenInterest": 2013,
+          "putCallOiRatio": 1.6775,
+          "approxIvPct": 39.67,
+          "callWall": {
+            "strike": 80.0,
+            "openInterest": 277
+          },
+          "putWall": {
+            "strike": 76.0,
+            "openInterest": 404
           }
         },
         "CFLT": {
@@ -35357,25 +35378,25 @@
           "callWall": null,
           "putWall": null
         },
-        "TWLO": {
+        "OKTA": {
           "status": "ok",
           "reason": null,
           "expirationDate": "2026-12-31",
-          "spotPrice": 176.22,
-          "callVolume": 187,
-          "putVolume": 149,
-          "putCallVolumeRatio": 0.7968,
-          "callOpenInterest": 812,
-          "putOpenInterest": 1306,
-          "putCallOiRatio": 1.6084,
-          "approxIvPct": 44.76,
+          "spotPrice": 230.47,
+          "callVolume": 972,
+          "putVolume": 873,
+          "putCallVolumeRatio": 0.8981,
+          "callOpenInterest": 3054,
+          "putOpenInterest": 2689,
+          "putCallOiRatio": 0.8805,
+          "approxIvPct": 58.0,
           "callWall": {
-            "strike": 210.0,
-            "openInterest": 359
+            "strike": 240.0,
+            "openInterest": 1209
           },
           "putWall": {
-            "strike": 175.0,
-            "openInterest": 424
+            "strike": 195.0,
+            "openInterest": 344
           }
         },
         "GTLB": {
@@ -35386,59 +35407,38 @@
           "callVolume": 118,
           "putVolume": 58,
           "putCallVolumeRatio": 0.4915,
-          "callOpenInterest": 541,
-          "putOpenInterest": 297,
-          "putCallOiRatio": 0.549,
-          "approxIvPct": 47.95,
+          "callOpenInterest": 616,
+          "putOpenInterest": 320,
+          "putCallOiRatio": 0.5195,
+          "approxIvPct": 50.49,
           "callWall": {
             "strike": 53.0,
-            "openInterest": 183
+            "openInterest": 190
           },
           "putWall": {
             "strike": 50.0,
             "openInterest": 87
           }
         },
-        "DOCU": {
+        "TWLO": {
           "status": "ok",
           "reason": null,
           "expirationDate": "2026-12-31",
-          "spotPrice": 80.84,
-          "callVolume": 213,
-          "putVolume": 261,
-          "putCallVolumeRatio": 1.2254,
-          "callOpenInterest": 731,
-          "putOpenInterest": 1904,
-          "putCallOiRatio": 2.6047,
-          "approxIvPct": 34.89,
+          "spotPrice": 176.22,
+          "callVolume": 187,
+          "putVolume": 149,
+          "putCallVolumeRatio": 0.7968,
+          "callOpenInterest": 1008,
+          "putOpenInterest": 3140,
+          "putCallOiRatio": 3.1151,
+          "approxIvPct": 49.05,
           "callWall": {
-            "strike": 85.0,
-            "openInterest": 226
+            "strike": 210.0,
+            "openInterest": 358
           },
           "putWall": {
-            "strike": 76.0,
-            "openInterest": 372
-          }
-        },
-        "OKTA": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 230.47,
-          "callVolume": 951,
-          "putVolume": 862,
-          "putCallVolumeRatio": 0.9064,
-          "callOpenInterest": 2551,
-          "putOpenInterest": 1869,
-          "putCallOiRatio": 0.7327,
-          "approxIvPct": 53.06,
-          "callWall": {
-            "strike": 240.0,
-            "openInterest": 1136
-          },
-          "putWall": {
-            "strike": 140.0,
-            "openInterest": 303
+            "strike": 172.5,
+            "openInterest": 840
           }
         },
         "JPM": {
@@ -35449,17 +35449,38 @@
           "callVolume": 4156,
           "putVolume": 4158,
           "putCallVolumeRatio": 1.0005,
-          "callOpenInterest": 8147,
-          "putOpenInterest": 5104,
-          "putCallOiRatio": 0.6265,
-          "approxIvPct": 18.29,
+          "callOpenInterest": 11126,
+          "putOpenInterest": 7017,
+          "putCallOiRatio": 0.6307,
+          "approxIvPct": 19.86,
           "callWall": {
-            "strike": 350.0,
-            "openInterest": 1051
+            "strike": 315.0,
+            "openInterest": 1225
           },
           "putWall": {
-            "strike": 260.0,
-            "openInterest": 598
+            "strike": 300.0,
+            "openInterest": 771
+          }
+        },
+        "BAC": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 47.45,
+          "callVolume": 13762,
+          "putVolume": 3139,
+          "putCallVolumeRatio": 0.2281,
+          "callOpenInterest": 49673,
+          "putOpenInterest": 13869,
+          "putCallOiRatio": 0.2792,
+          "approxIvPct": 22.07,
+          "callWall": {
+            "strike": 47.5,
+            "openInterest": 12310
+          },
+          "putWall": {
+            "strike": 45.0,
+            "openInterest": 3072
           }
         },
         "WFC": {
@@ -35470,38 +35491,17 @@
           "callVolume": 1926,
           "putVolume": 1172,
           "putCallVolumeRatio": 0.6085,
-          "callOpenInterest": 7743,
-          "putOpenInterest": 4798,
-          "putCallOiRatio": 0.6197,
-          "approxIvPct": 21.0,
+          "callOpenInterest": 9583,
+          "putOpenInterest": 5726,
+          "putCallOiRatio": 0.5975,
+          "approxIvPct": 23.54,
           "callWall": {
             "strike": 88.0,
             "openInterest": 1754
           },
           "putWall": {
             "strike": 77.0,
-            "openInterest": 1190
-          }
-        },
-        "BAC": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 47.45,
-          "callVolume": 13756,
-          "putVolume": 3080,
-          "putCallVolumeRatio": 0.2239,
-          "callOpenInterest": 28413,
-          "putOpenInterest": 16649,
-          "putCallOiRatio": 0.586,
-          "approxIvPct": 20.39,
-          "callWall": {
-            "strike": 47.0,
-            "openInterest": 7559
-          },
-          "putWall": {
-            "strike": 45.0,
-            "openInterest": 6307
+            "openInterest": 1254
           }
         },
         "C": {
@@ -35512,17 +35512,17 @@
           "callVolume": 2368,
           "putVolume": 1818,
           "putCallVolumeRatio": 0.7677,
-          "callOpenInterest": 5316,
-          "putOpenInterest": 2623,
-          "putCallOiRatio": 0.4934,
-          "approxIvPct": 22.53,
+          "callOpenInterest": 7751,
+          "putOpenInterest": 4111,
+          "putCallOiRatio": 0.5304,
+          "approxIvPct": 25.44,
           "callWall": {
-            "strike": 113.0,
-            "openInterest": 654
+            "strike": 114.0,
+            "openInterest": 907
           },
           "putWall": {
-            "strike": 118.0,
-            "openInterest": 486
+            "strike": 108.0,
+            "openInterest": 451
           }
         },
         "GS": {
@@ -35530,20 +35530,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 819.19,
-          "callVolume": 4220,
-          "putVolume": 2068,
-          "putCallVolumeRatio": 0.49,
-          "callOpenInterest": 18802,
-          "putOpenInterest": 3657,
-          "putCallOiRatio": 0.1945,
-          "approxIvPct": 24.08,
+          "callVolume": 4266,
+          "putVolume": 2398,
+          "putCallVolumeRatio": 0.5621,
+          "callOpenInterest": 19739,
+          "putOpenInterest": 5741,
+          "putCallOiRatio": 0.2908,
+          "approxIvPct": 26.18,
           "callWall": {
             "strike": 1190.0,
             "openInterest": 1919
           },
           "putWall": {
             "strike": 820.0,
-            "openInterest": 309
+            "openInterest": 335
           }
         },
         "MS": {
@@ -35551,20 +35551,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 168.66,
-          "callVolume": 863,
+          "callVolume": 864,
           "putVolume": 378,
-          "putCallVolumeRatio": 0.438,
-          "callOpenInterest": 2970,
-          "putOpenInterest": 4752,
-          "putCallOiRatio": 1.6,
-          "approxIvPct": 23.57,
+          "putCallVolumeRatio": 0.4375,
+          "callOpenInterest": 3737,
+          "putOpenInterest": 5594,
+          "putCallOiRatio": 1.4969,
+          "approxIvPct": 26.82,
           "callWall": {
-            "strike": 270.0,
-            "openInterest": 490
+            "strike": 175.0,
+            "openInterest": 616
           },
           "putWall": {
             "strike": 160.0,
-            "openInterest": 2208
+            "openInterest": 2139
           }
         },
         "SCHW": {
@@ -35573,19 +35573,19 @@
           "expirationDate": "2026-12-31",
           "spotPrice": 95.54,
           "callVolume": 2106,
-          "putVolume": 2305,
-          "putCallVolumeRatio": 1.0945,
-          "callOpenInterest": 2089,
-          "putOpenInterest": 4701,
-          "putCallOiRatio": 2.2504,
-          "approxIvPct": 21.5,
+          "putVolume": 2309,
+          "putCallVolumeRatio": 1.0964,
+          "callOpenInterest": 3322,
+          "putOpenInterest": 7982,
+          "putCallOiRatio": 2.4028,
+          "approxIvPct": 24.15,
           "callWall": {
-            "strike": 92.0,
-            "openInterest": 304
+            "strike": 102.0,
+            "openInterest": 1086
           },
           "putWall": {
-            "strike": 89.0,
-            "openInterest": 1430
+            "strike": 60.0,
+            "openInterest": 2205
           }
         },
         "V": {
@@ -35593,83 +35593,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 447.41,
-          "callVolume": 3419,
-          "putVolume": 1692,
-          "putCallVolumeRatio": 0.4949,
-          "callOpenInterest": 2658,
-          "putOpenInterest": 1882,
-          "putCallOiRatio": 0.7081,
-          "approxIvPct": 16.35,
+          "callVolume": 3687,
+          "putVolume": 2247,
+          "putCallVolumeRatio": 0.6094,
+          "callOpenInterest": 3364,
+          "putOpenInterest": 3893,
+          "putCallOiRatio": 1.1573,
+          "approxIvPct": 17.71,
           "callWall": {
-            "strike": 457.5,
-            "openInterest": 269
+            "strike": 440.0,
+            "openInterest": 348
           },
           "putWall": {
-            "strike": 395.0,
-            "openInterest": 339
-          }
-        },
-        "MA": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 685.49,
-          "callVolume": 1617,
-          "putVolume": 1910,
-          "putCallVolumeRatio": 1.1812,
-          "callOpenInterest": 1500,
-          "putOpenInterest": 2667,
-          "putCallOiRatio": 1.778,
-          "approxIvPct": 18.11,
-          "callWall": {
-            "strike": 700.0,
-            "openInterest": 494
-          },
-          "putWall": {
-            "strike": 630.0,
-            "openInterest": 909
-          }
-        },
-        "AXP": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 306.66,
-          "callVolume": 1245,
-          "putVolume": 1759,
-          "putCallVolumeRatio": 1.4129,
-          "callOpenInterest": 4344,
-          "putOpenInterest": 2498,
-          "putCallOiRatio": 0.575,
-          "approxIvPct": 20.84,
-          "callWall": {
-            "strike": 330.0,
-            "openInterest": 312
-          },
-          "putWall": {
-            "strike": 290.0,
-            "openInterest": 619
-          }
-        },
-        "XYZ": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 74.35,
-          "callVolume": 1488,
-          "putVolume": 227,
-          "putCallVolumeRatio": 0.1526,
-          "callOpenInterest": 1448,
-          "putOpenInterest": 1390,
-          "putCallOiRatio": 0.9599,
-          "approxIvPct": 33.01,
-          "callWall": {
-            "strike": 85.0,
-            "openInterest": 240
-          },
-          "putWall": {
-            "strike": 72.0,
-            "openInterest": 671
+            "strike": 405.0,
+            "openInterest": 361
           }
         },
         "PYPL": {
@@ -35677,20 +35614,83 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 57.17,
-          "callVolume": 1702,
+          "callVolume": 1712,
           "putVolume": 737,
-          "putCallVolumeRatio": 0.433,
-          "callOpenInterest": 11709,
-          "putOpenInterest": 3545,
-          "putCallOiRatio": 0.3028,
-          "approxIvPct": 26.12,
+          "putCallVolumeRatio": 0.4305,
+          "callOpenInterest": 19005,
+          "putOpenInterest": 5869,
+          "putCallOiRatio": 0.3088,
+          "approxIvPct": 28.59,
           "callWall": {
-            "strike": 56.0,
-            "openInterest": 4576
+            "strike": 57.0,
+            "openInterest": 9085
           },
           "putWall": {
-            "strike": 55.0,
-            "openInterest": 788
+            "strike": 51.0,
+            "openInterest": 1143
+          }
+        },
+        "MA": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 685.49,
+          "callVolume": 1784,
+          "putVolume": 1954,
+          "putCallVolumeRatio": 1.0953,
+          "callOpenInterest": 2832,
+          "putOpenInterest": 3732,
+          "putCallOiRatio": 1.3178,
+          "approxIvPct": 20.31,
+          "callWall": {
+            "strike": 675.0,
+            "openInterest": 781
+          },
+          "putWall": {
+            "strike": 630.0,
+            "openInterest": 913
+          }
+        },
+        "AXP": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 306.66,
+          "callVolume": 1251,
+          "putVolume": 1759,
+          "putCallVolumeRatio": 1.4061,
+          "callOpenInterest": 9342,
+          "putOpenInterest": 3479,
+          "putCallOiRatio": 0.3724,
+          "approxIvPct": 22.83,
+          "callWall": {
+            "strike": 305.0,
+            "openInterest": 2170
+          },
+          "putWall": {
+            "strike": 290.0,
+            "openInterest": 652
+          }
+        },
+        "XYZ": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 74.35,
+          "callVolume": 1496,
+          "putVolume": 228,
+          "putCallVolumeRatio": 0.1524,
+          "callOpenInterest": 6805,
+          "putOpenInterest": 3977,
+          "putCallOiRatio": 0.5844,
+          "approxIvPct": 36.89,
+          "callWall": {
+            "strike": 76.0,
+            "openInterest": 2455
+          },
+          "putWall": {
+            "strike": 74.0,
+            "openInterest": 996
           }
         },
         "HOOD": {
@@ -35698,20 +35698,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 76.64,
-          "callVolume": 41060,
-          "putVolume": 9814,
-          "putCallVolumeRatio": 0.239,
-          "callOpenInterest": 33500,
-          "putOpenInterest": 21483,
-          "putCallOiRatio": 0.6413,
-          "approxIvPct": 55.32,
+          "callVolume": 41065,
+          "putVolume": 9798,
+          "putCallVolumeRatio": 0.2386,
+          "callOpenInterest": 61773,
+          "putOpenInterest": 28617,
+          "putCallOiRatio": 0.4633,
+          "approxIvPct": 60.86,
           "callWall": {
             "strike": 80.0,
-            "openInterest": 6808
+            "openInterest": 9693
           },
           "putWall": {
             "strike": 55.0,
-            "openInterest": 10143
+            "openInterest": 10126
           }
         },
         "SOFI": {
@@ -35722,17 +35722,17 @@
           "callVolume": 19142,
           "putVolume": 6296,
           "putCallVolumeRatio": 0.3289,
-          "callOpenInterest": 53254,
-          "putOpenInterest": 29381,
-          "putCallOiRatio": 0.5517,
-          "approxIvPct": 40.63,
+          "callOpenInterest": 65241,
+          "putOpenInterest": 29212,
+          "putCallOiRatio": 0.4478,
+          "approxIvPct": 44.53,
           "callWall": {
-            "strike": 15.0,
-            "openInterest": 7278
+            "strike": 14.0,
+            "openInterest": 12557
           },
           "putWall": {
             "strike": 12.5,
-            "openInterest": 7134
+            "openInterest": 7951
           }
         },
         "UPST": {
@@ -35741,19 +35741,19 @@
           "expirationDate": "2026-12-31",
           "spotPrice": 18.38,
           "callVolume": 6034,
-          "putVolume": 377,
-          "putCallVolumeRatio": 0.0625,
-          "callOpenInterest": 2455,
-          "putOpenInterest": 757,
-          "putCallOiRatio": 0.3084,
-          "approxIvPct": 53.03,
+          "putVolume": 378,
+          "putCallVolumeRatio": 0.0626,
+          "callOpenInterest": 6271,
+          "putOpenInterest": 972,
+          "putCallOiRatio": 0.155,
+          "approxIvPct": 52.25,
           "callWall": {
-            "strike": 23.5,
-            "openInterest": 815
+            "strike": 20.0,
+            "openInterest": 2036
           },
           "putWall": {
-            "strike": 21.0,
-            "openInterest": 199
+            "strike": 17.5,
+            "openInterest": 221
           }
         },
         "AFRM": {
@@ -35762,19 +35762,40 @@
           "expirationDate": "2026-12-31",
           "spotPrice": 68.82,
           "callVolume": 656,
-          "putVolume": 1407,
-          "putCallVolumeRatio": 2.1448,
-          "callOpenInterest": 1377,
-          "putOpenInterest": 899,
-          "putCallOiRatio": 0.6529,
-          "approxIvPct": 45.8,
+          "putVolume": 1415,
+          "putCallVolumeRatio": 2.157,
+          "callOpenInterest": 2103,
+          "putOpenInterest": 2308,
+          "putCallOiRatio": 1.0975,
+          "approxIvPct": 52.78,
           "callWall": {
-            "strike": 75.0,
-            "openInterest": 146
+            "strike": 72.0,
+            "openInterest": 221
           },
           "putWall": {
-            "strike": 61.0,
-            "openInterest": 188
+            "strike": 65.0,
+            "openInterest": 483
+          }
+        },
+        "RIOT": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 17.63,
+          "callVolume": 38770,
+          "putVolume": 3641,
+          "putCallVolumeRatio": 0.0939,
+          "callOpenInterest": 25911,
+          "putOpenInterest": 15365,
+          "putCallOiRatio": 0.593,
+          "approxIvPct": 75.29,
+          "callWall": {
+            "strike": 18.0,
+            "openInterest": 6074
+          },
+          "putWall": {
+            "strike": 18.0,
+            "openInterest": 3918
           }
         },
         "MSTR": {
@@ -35782,20 +35803,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 65.9,
-          "callVolume": 150579,
-          "putVolume": 51805,
-          "putCallVolumeRatio": 0.344,
-          "callOpenInterest": 41774,
-          "putOpenInterest": 92325,
-          "putCallOiRatio": 2.2101,
-          "approxIvPct": 84.67,
+          "callVolume": 157367,
+          "putVolume": 63078,
+          "putCallVolumeRatio": 0.4008,
+          "callOpenInterest": 136005,
+          "putOpenInterest": 176169,
+          "putCallOiRatio": 1.2953,
+          "approxIvPct": 92.75,
           "callWall": {
-            "strike": 215.0,
-            "openInterest": 4160
+            "strike": 65.0,
+            "openInterest": 20531
           },
           "putWall": {
             "strike": 40.0,
-            "openInterest": 23994
+            "openInterest": 24925
           }
         },
         "MARA": {
@@ -35806,17 +35827,17 @@
           "callVolume": 23506,
           "putVolume": 3480,
           "putCallVolumeRatio": 0.148,
-          "callOpenInterest": 32168,
-          "putOpenInterest": 23406,
-          "putCallOiRatio": 0.7276,
-          "approxIvPct": 90.63,
+          "callOpenInterest": 127970,
+          "putOpenInterest": 32188,
+          "putCallOiRatio": 0.2515,
+          "approxIvPct": 99.22,
           "callWall": {
-            "strike": 5.5,
-            "openInterest": 7053
+            "strike": 5.0,
+            "openInterest": 51810
           },
           "putWall": {
-            "strike": 6.0,
-            "openInterest": 4158
+            "strike": 4.0,
+            "openInterest": 11351
           }
         },
         "CLSK": {
@@ -35827,59 +35848,17 @@
           "callVolume": 7554,
           "putVolume": 1514,
           "putCallVolumeRatio": 0.2004,
-          "callOpenInterest": 6103,
-          "putOpenInterest": 4645,
-          "putCallOiRatio": 0.7611,
-          "approxIvPct": 98.83,
+          "callOpenInterest": 20443,
+          "putOpenInterest": 5090,
+          "putCallOiRatio": 0.249,
+          "approxIvPct": 105.86,
           "callWall": {
-            "strike": 7.0,
-            "openInterest": 2431
+            "strike": 6.0,
+            "openInterest": 8321
           },
           "putWall": {
             "strike": 5.0,
-            "openInterest": 1557
-          }
-        },
-        "NU": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 13.41,
-          "callVolume": 2465,
-          "putVolume": 808,
-          "putCallVolumeRatio": 0.3278,
-          "callOpenInterest": 7256,
-          "putOpenInterest": 18878,
-          "putCallOiRatio": 2.6017,
-          "approxIvPct": 33.11,
-          "callWall": {
-            "strike": 13.0,
-            "openInterest": 3220
-          },
-          "putWall": {
-            "strike": 12.5,
-            "openInterest": 8710
-          }
-        },
-        "RIOT": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 17.63,
-          "callVolume": 38766,
-          "putVolume": 3641,
-          "putCallVolumeRatio": 0.0939,
-          "callOpenInterest": 11950,
-          "putOpenInterest": 12252,
-          "putCallOiRatio": 1.0253,
-          "approxIvPct": 68.85,
-          "callWall": {
-            "strike": 20.0,
-            "openInterest": 3018
-          },
-          "putWall": {
-            "strike": 18.0,
-            "openInterest": 3531
+            "openInterest": 1127
           }
         },
         "BLK": {
@@ -35887,20 +35866,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 1142.03,
-          "callVolume": 158,
-          "putVolume": 178,
-          "putCallVolumeRatio": 1.1266,
-          "callOpenInterest": 409,
-          "putOpenInterest": 754,
-          "putCallOiRatio": 1.8435,
-          "approxIvPct": 23.6,
+          "callVolume": 165,
+          "putVolume": 234,
+          "putCallVolumeRatio": 1.4182,
+          "callOpenInterest": 580,
+          "putOpenInterest": 934,
+          "putCallOiRatio": 1.6103,
+          "approxIvPct": 25.86,
           "callWall": {
             "strike": 1135.0,
-            "openInterest": 95
+            "openInterest": 105
           },
           "putWall": {
             "strike": 1070.0,
-            "openInterest": 130
+            "openInterest": 127
           }
         },
         "UBER": {
@@ -35908,20 +35887,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 61.67,
-          "callVolume": 5958,
+          "callVolume": 5959,
           "putVolume": 3475,
           "putCallVolumeRatio": 0.5832,
-          "callOpenInterest": 12695,
-          "putOpenInterest": 10134,
-          "putCallOiRatio": 0.7983,
-          "approxIvPct": 29.27,
+          "callOpenInterest": 38586,
+          "putOpenInterest": 10397,
+          "putCallOiRatio": 0.2695,
+          "approxIvPct": 31.37,
           "callWall": {
-            "strike": 65.0,
-            "openInterest": 2515
+            "strike": 64.0,
+            "openInterest": 16345
           },
           "putWall": {
             "strike": 59.0,
-            "openInterest": 4099
+            "openInterest": 4124
           }
         },
         "LYFT": {
@@ -35929,41 +35908,62 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 16.22,
-          "callVolume": 3100,
-          "putVolume": 2472,
-          "putCallVolumeRatio": 0.7974,
-          "callOpenInterest": 2208,
-          "putOpenInterest": 1168,
-          "putCallOiRatio": 0.529,
-          "approxIvPct": 51.07,
+          "callVolume": 3102,
+          "putVolume": 2473,
+          "putCallVolumeRatio": 0.7972,
+          "callOpenInterest": 4534,
+          "putOpenInterest": 1666,
+          "putCallOiRatio": 0.3674,
+          "approxIvPct": 55.86,
           "callWall": {
-            "strike": 17.0,
-            "openInterest": 392
+            "strike": 16.0,
+            "openInterest": 1360
           },
           "putWall": {
             "strike": 14.5,
-            "openInterest": 664
+            "openInterest": 676
           }
         },
-        "DASH": {
+        "NU": {
           "status": "ok",
           "reason": null,
           "expirationDate": "2026-12-31",
-          "spotPrice": 177.34,
-          "callVolume": 605,
-          "putVolume": 258,
-          "putCallVolumeRatio": 0.4264,
-          "callOpenInterest": 1035,
-          "putOpenInterest": 1051,
-          "putCallOiRatio": 1.0155,
-          "approxIvPct": 43.25,
+          "spotPrice": 13.41,
+          "callVolume": 2467,
+          "putVolume": 808,
+          "putCallVolumeRatio": 0.3275,
+          "callOpenInterest": 10780,
+          "putOpenInterest": 14049,
+          "putCallOiRatio": 1.3032,
+          "approxIvPct": 36.23,
           "callWall": {
-            "strike": 200.0,
-            "openInterest": 221
+            "strike": 13.5,
+            "openInterest": 4019
           },
           "putWall": {
-            "strike": 172.5,
-            "openInterest": 422
+            "strike": 12.5,
+            "openInterest": 8874
+          }
+        },
+        "ABNB": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 184.62,
+          "callVolume": 945,
+          "putVolume": 158,
+          "putCallVolumeRatio": 0.1672,
+          "callOpenInterest": 1325,
+          "putOpenInterest": 1282,
+          "putCallOiRatio": 0.9675,
+          "approxIvPct": 30.48,
+          "callWall": {
+            "strike": 195.0,
+            "openInterest": 167
+          },
+          "putWall": {
+            "strike": 175.0,
+            "openInterest": 499
           }
         },
         "BKNG": {
@@ -35972,40 +35972,82 @@
           "expirationDate": "2026-12-31",
           "spotPrice": 153.0,
           "callVolume": 862,
-          "putVolume": 349,
-          "putCallVolumeRatio": 0.4049,
-          "callOpenInterest": 2097,
-          "putOpenInterest": 922,
-          "putCallOiRatio": 0.4397,
-          "approxIvPct": 34.55,
+          "putVolume": 365,
+          "putCallVolumeRatio": 0.4234,
+          "callOpenInterest": 2814,
+          "putOpenInterest": 1326,
+          "putCallOiRatio": 0.4712,
+          "approxIvPct": 39.51,
           "callWall": {
             "strike": 160.0,
-            "openInterest": 859
+            "openInterest": 884
           },
           "putWall": {
             "strike": 140.0,
-            "openInterest": 392
+            "openInterest": 423
           }
         },
-        "ABNB": {
+        "DASH": {
           "status": "ok",
           "reason": null,
           "expirationDate": "2026-12-31",
-          "spotPrice": 184.62,
-          "callVolume": 810,
-          "putVolume": 158,
-          "putCallVolumeRatio": 0.1951,
-          "callOpenInterest": 947,
-          "putOpenInterest": 1120,
-          "putCallOiRatio": 1.1827,
-          "approxIvPct": 27.83,
+          "spotPrice": 177.34,
+          "callVolume": 606,
+          "putVolume": 258,
+          "putCallVolumeRatio": 0.4257,
+          "callOpenInterest": 1731,
+          "putOpenInterest": 1641,
+          "putCallOiRatio": 0.948,
+          "approxIvPct": 47.38,
           "callWall": {
-            "strike": 195.0,
-            "openInterest": 134
+            "strike": 200.0,
+            "openInterest": 225
           },
           "putWall": {
-            "strike": 175.0,
-            "openInterest": 493
+            "strike": 172.5,
+            "openInterest": 422
+          }
+        },
+        "EXPE": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 235.88,
+          "callVolume": 266,
+          "putVolume": 193,
+          "putCallVolumeRatio": 0.7256,
+          "callOpenInterest": 299,
+          "putOpenInterest": 531,
+          "putCallOiRatio": 1.7759,
+          "approxIvPct": 45.37,
+          "callWall": {
+            "strike": 247.5,
+            "openInterest": 64
+          },
+          "putWall": {
+            "strike": 225.0,
+            "openInterest": 258
+          }
+        },
+        "DIS": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 136.27,
+          "callVolume": 4669,
+          "putVolume": 1165,
+          "putCallVolumeRatio": 0.2495,
+          "callOpenInterest": 6484,
+          "putOpenInterest": 8906,
+          "putCallOiRatio": 1.3735,
+          "approxIvPct": 20.61,
+          "callWall": {
+            "strike": 135.0,
+            "openInterest": 1366
+          },
+          "putWall": {
+            "strike": 125.0,
+            "openInterest": 2423
           }
         },
         "ROKU": {
@@ -36023,88 +36065,25 @@
           "callWall": null,
           "putWall": null
         },
-        "DIS": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 136.27,
-          "callVolume": 4598,
-          "putVolume": 915,
-          "putCallVolumeRatio": 0.199,
-          "callOpenInterest": 3869,
-          "putOpenInterest": 7615,
-          "putCallOiRatio": 1.9682,
-          "approxIvPct": 18.45,
-          "callWall": {
-            "strike": 135.0,
-            "openInterest": 945
-          },
-          "putWall": {
-            "strike": 125.0,
-            "openInterest": 2048
-          }
-        },
-        "EXPE": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 235.88,
-          "callVolume": 261,
-          "putVolume": 171,
-          "putCallVolumeRatio": 0.6552,
-          "callOpenInterest": 156,
-          "putOpenInterest": 422,
-          "putCallOiRatio": 2.7051,
-          "approxIvPct": 41.42,
-          "callWall": {
-            "strike": 250.0,
-            "openInterest": 54
-          },
-          "putWall": {
-            "strike": 225.0,
-            "openInterest": 223
-          }
-        },
         "SPOT": {
           "status": "ok",
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 621.6,
-          "callVolume": 545,
-          "putVolume": 211,
-          "putCallVolumeRatio": 0.3872,
-          "callOpenInterest": 636,
-          "putOpenInterest": 1081,
-          "putCallOiRatio": 1.6997,
-          "approxIvPct": 35.18,
+          "callVolume": 575,
+          "putVolume": 230,
+          "putCallVolumeRatio": 0.4,
+          "callOpenInterest": 1044,
+          "putOpenInterest": 1585,
+          "putCallOiRatio": 1.5182,
+          "approxIvPct": 38.54,
           "callWall": {
             "strike": 620.0,
-            "openInterest": 72
+            "openInterest": 79
           },
           "putWall": {
-            "strike": 620.0,
-            "openInterest": 208
-          }
-        },
-        "SNAP": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 5.85,
-          "callVolume": 6154,
-          "putVolume": 744,
-          "putCallVolumeRatio": 0.1209,
-          "callOpenInterest": 13122,
-          "putOpenInterest": 4054,
-          "putCallOiRatio": 0.3089,
-          "approxIvPct": 52.34,
-          "callWall": {
-            "strike": 6.5,
-            "openInterest": 3356
-          },
-          "putWall": {
-            "strike": 5.5,
-            "openInterest": 1173
+            "strike": 580.0,
+            "openInterest": 252
           }
         },
         "PINS": {
@@ -36113,61 +36092,40 @@
           "expirationDate": "2026-12-31",
           "spotPrice": 20.61,
           "callVolume": 652,
-          "putVolume": 979,
-          "putCallVolumeRatio": 1.5015,
-          "callOpenInterest": 6111,
-          "putOpenInterest": 1178,
+          "putVolume": 981,
+          "putCallVolumeRatio": 1.5046,
+          "callOpenInterest": 14179,
+          "putOpenInterest": 2734,
           "putCallOiRatio": 0.1928,
-          "approxIvPct": 43.56,
+          "approxIvPct": 48.24,
           "callWall": {
-            "strike": 21.0,
-            "openInterest": 1080
+            "strike": 21.5,
+            "openInterest": 4624
           },
           "putWall": {
-            "strike": 17.5,
-            "openInterest": 256
+            "strike": 20.0,
+            "openInterest": 1308
           }
         },
-        "RDDT": {
+        "SNAP": {
           "status": "ok",
           "reason": null,
           "expirationDate": "2026-12-31",
-          "spotPrice": 115.27,
-          "callVolume": 2755,
-          "putVolume": 1297,
-          "putCallVolumeRatio": 0.4708,
-          "callOpenInterest": 4857,
-          "putOpenInterest": 3142,
-          "putCallOiRatio": 0.6469,
-          "approxIvPct": 48.33,
+          "spotPrice": 5.85,
+          "callVolume": 6154,
+          "putVolume": 745,
+          "putCallVolumeRatio": 0.1211,
+          "callOpenInterest": 19682,
+          "putOpenInterest": 5791,
+          "putCallOiRatio": 0.2942,
+          "approxIvPct": 57.42,
           "callWall": {
-            "strike": 110.0,
-            "openInterest": 638
+            "strike": 6.0,
+            "openInterest": 8034
           },
           "putWall": {
-            "strike": 90.0,
-            "openInterest": 630
-          }
-        },
-        "WMT": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 124.71,
-          "callVolume": 7499,
-          "putVolume": 3508,
-          "putCallVolumeRatio": 0.4678,
-          "callOpenInterest": 13197,
-          "putOpenInterest": 14982,
-          "putCallOiRatio": 1.1353,
-          "approxIvPct": 20.44,
-          "callWall": {
-            "strike": 133.0,
-            "openInterest": 1313
-          },
-          "putWall": {
-            "strike": 114.0,
-            "openInterest": 8561
+            "strike": 5.5,
+            "openInterest": 2364
           }
         },
         "DKNG": {
@@ -36176,19 +36134,82 @@
           "expirationDate": "2026-12-31",
           "spotPrice": 17.7,
           "callVolume": 6254,
-          "putVolume": 601,
-          "putCallVolumeRatio": 0.0961,
-          "callOpenInterest": 5477,
-          "putOpenInterest": 3206,
-          "putCallOiRatio": 0.5854,
-          "approxIvPct": 48.63,
+          "putVolume": 608,
+          "putCallVolumeRatio": 0.0972,
+          "callOpenInterest": 10078,
+          "putOpenInterest": 3618,
+          "putCallOiRatio": 0.359,
+          "approxIvPct": 51.47,
           "callWall": {
             "strike": 17.5,
-            "openInterest": 2040
+            "openInterest": 2940
           },
           "putWall": {
             "strike": 14.5,
-            "openInterest": 1130
+            "openInterest": 1131
+          }
+        },
+        "RDDT": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 115.27,
+          "callVolume": 3011,
+          "putVolume": 1424,
+          "putCallVolumeRatio": 0.4729,
+          "callOpenInterest": 7670,
+          "putOpenInterest": 4817,
+          "putCallOiRatio": 0.628,
+          "approxIvPct": 54.74,
+          "callWall": {
+            "strike": 120.0,
+            "openInterest": 932
+          },
+          "putWall": {
+            "strike": 90.0,
+            "openInterest": 629
+          }
+        },
+        "WMT": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 124.71,
+          "callVolume": 7499,
+          "putVolume": 3511,
+          "putCallVolumeRatio": 0.4682,
+          "callOpenInterest": 15986,
+          "putOpenInterest": 19451,
+          "putCallOiRatio": 1.2168,
+          "approxIvPct": 22.39,
+          "callWall": {
+            "strike": 125.0,
+            "openInterest": 1777
+          },
+          "putWall": {
+            "strike": 114.0,
+            "openInterest": 8667
+          }
+        },
+        "COST": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 1051.81,
+          "callVolume": 1791,
+          "putVolume": 3710,
+          "putCallVolumeRatio": 2.0715,
+          "callOpenInterest": 6901,
+          "putOpenInterest": 22112,
+          "putCallOiRatio": 3.2042,
+          "approxIvPct": 18.38,
+          "callWall": {
+            "strike": 1310.0,
+            "openInterest": 495
+          },
+          "putWall": {
+            "strike": 530.0,
+            "openInterest": 3091
           }
         },
         "TGT": {
@@ -36196,20 +36217,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 157.95,
-          "callVolume": 5268,
-          "putVolume": 1142,
-          "putCallVolumeRatio": 0.2168,
-          "callOpenInterest": 2162,
-          "putOpenInterest": 1156,
-          "putCallOiRatio": 0.5347,
-          "approxIvPct": 29.91,
+          "callVolume": 5322,
+          "putVolume": 1319,
+          "putCallVolumeRatio": 0.2478,
+          "callOpenInterest": 3003,
+          "putOpenInterest": 1885,
+          "putCallOiRatio": 0.6277,
+          "approxIvPct": 32.76,
           "callWall": {
-            "strike": 180.0,
-            "openInterest": 367
+            "strike": 165.0,
+            "openInterest": 469
           },
           "putWall": {
             "strike": 155.0,
-            "openInterest": 239
+            "openInterest": 399
           }
         },
         "HD": {
@@ -36218,40 +36239,19 @@
           "expirationDate": "2026-12-31",
           "spotPrice": 332.4,
           "callVolume": 1251,
-          "putVolume": 1021,
-          "putCallVolumeRatio": 0.8161,
-          "callOpenInterest": 2337,
-          "putOpenInterest": 2522,
-          "putCallOiRatio": 1.0792,
-          "approxIvPct": 18.96,
+          "putVolume": 1026,
+          "putCallVolumeRatio": 0.8201,
+          "callOpenInterest": 3928,
+          "putOpenInterest": 3033,
+          "putCallOiRatio": 0.7721,
+          "approxIvPct": 22.07,
           "callWall": {
-            "strike": 385.0,
-            "openInterest": 230
+            "strike": 337.5,
+            "openInterest": 397
           },
           "putWall": {
             "strike": 315.0,
-            "openInterest": 606
-          }
-        },
-        "COST": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 1051.81,
-          "callVolume": 1775,
-          "putVolume": 3710,
-          "putCallVolumeRatio": 2.0901,
-          "callOpenInterest": 5145,
-          "putOpenInterest": 18773,
-          "putCallOiRatio": 3.6488,
-          "approxIvPct": 16.78,
-          "callWall": {
-            "strike": 1310.0,
-            "openInterest": 497
-          },
-          "putWall": {
-            "strike": 530.0,
-            "openInterest": 3002
+            "openInterest": 640
           }
         },
         "LOW": {
@@ -36262,10 +36262,10 @@
           "callVolume": 417,
           "putVolume": 172,
           "putCallVolumeRatio": 0.4125,
-          "callOpenInterest": 481,
-          "putOpenInterest": 986,
-          "putCallOiRatio": 2.0499,
-          "approxIvPct": 22.82,
+          "callOpenInterest": 769,
+          "putOpenInterest": 1005,
+          "putCallOiRatio": 1.3069,
+          "approxIvPct": 25.73,
           "callWall": {
             "strike": 245.0,
             "openInterest": 147
@@ -36275,67 +36275,25 @@
             "openInterest": 557
           }
         },
-        "SBUX": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 106.66,
-          "callVolume": 786,
-          "putVolume": 417,
-          "putCallVolumeRatio": 0.5305,
-          "callOpenInterest": 2057,
-          "putOpenInterest": 977,
-          "putCallOiRatio": 0.475,
-          "approxIvPct": 22.84,
-          "callWall": {
-            "strike": 110.0,
-            "openInterest": 388
-          },
-          "putWall": {
-            "strike": 97.0,
-            "openInterest": 136
-          }
-        },
         "NKE": {
           "status": "ok",
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 33.29,
           "callVolume": 11318,
-          "putVolume": 1679,
-          "putCallVolumeRatio": 0.1483,
-          "callOpenInterest": 14417,
-          "putOpenInterest": 11295,
-          "putCallOiRatio": 0.7835,
-          "approxIvPct": 29.74,
+          "putVolume": 1691,
+          "putCallVolumeRatio": 0.1494,
+          "callOpenInterest": 21889,
+          "putOpenInterest": 15513,
+          "putCallOiRatio": 0.7087,
+          "approxIvPct": 32.57,
           "callWall": {
-            "strike": 33.0,
-            "openInterest": 2147
+            "strike": 34.0,
+            "openInterest": 3836
           },
           "putWall": {
             "strike": 32.0,
-            "openInterest": 3459
-          }
-        },
-        "MCD": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 287.03,
-          "callVolume": 2341,
-          "putVolume": 1080,
-          "putCallVolumeRatio": 0.4613,
-          "callOpenInterest": 2583,
-          "putOpenInterest": 1743,
-          "putCallOiRatio": 0.6748,
-          "approxIvPct": 18.06,
-          "callWall": {
-            "strike": 295.0,
-            "openInterest": 716
-          },
-          "putWall": {
-            "strike": 270.0,
-            "openInterest": 353
+            "openInterest": 3497
           }
         },
         "LULU": {
@@ -36346,38 +36304,59 @@
           "callVolume": 1754,
           "putVolume": 982,
           "putCallVolumeRatio": 0.5599,
-          "callOpenInterest": 4325,
-          "putOpenInterest": 4249,
-          "putCallOiRatio": 0.9824,
-          "approxIvPct": 39.36,
+          "callOpenInterest": 5919,
+          "putOpenInterest": 4692,
+          "putCallOiRatio": 0.7927,
+          "approxIvPct": 43.43,
           "callWall": {
             "strike": 100.0,
-            "openInterest": 963
+            "openInterest": 1079
           },
           "putWall": {
             "strike": 85.0,
-            "openInterest": 1384
+            "openInterest": 1359
           }
         },
-        "CMG": {
+        "MCD": {
           "status": "ok",
           "reason": null,
           "expirationDate": "2026-12-31",
-          "spotPrice": 37.17,
-          "callVolume": 1999,
-          "putVolume": 1427,
-          "putCallVolumeRatio": 0.7139,
-          "callOpenInterest": 6034,
-          "putOpenInterest": 7923,
-          "putCallOiRatio": 1.3131,
-          "approxIvPct": 30.08,
+          "spotPrice": 287.03,
+          "callVolume": 2341,
+          "putVolume": 1081,
+          "putCallVolumeRatio": 0.4618,
+          "callOpenInterest": 3505,
+          "putOpenInterest": 2259,
+          "putCallOiRatio": 0.6445,
+          "approxIvPct": 19.79,
           "callWall": {
-            "strike": 40.0,
-            "openInterest": 1050
+            "strike": 295.0,
+            "openInterest": 757
           },
           "putWall": {
-            "strike": 36.0,
-            "openInterest": 1677
+            "strike": 282.5,
+            "openInterest": 409
+          }
+        },
+        "SBUX": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 106.66,
+          "callVolume": 786,
+          "putVolume": 417,
+          "putCallVolumeRatio": 0.5305,
+          "callOpenInterest": 4006,
+          "putOpenInterest": 1790,
+          "putCallOiRatio": 0.4468,
+          "approxIvPct": 25.01,
+          "callWall": {
+            "strike": 106.0,
+            "openInterest": 870
+          },
+          "putWall": {
+            "strike": 104.0,
+            "openInterest": 515
           }
         },
         "CVNA": {
@@ -36386,19 +36365,40 @@
           "expirationDate": "2026-12-31",
           "spotPrice": 80.65,
           "callVolume": 12604,
-          "putVolume": 2218,
-          "putCallVolumeRatio": 0.176,
-          "callOpenInterest": 3735,
-          "putOpenInterest": 3038,
-          "putCallOiRatio": 0.8134,
-          "approxIvPct": 36.0,
+          "putVolume": 2219,
+          "putCallVolumeRatio": 0.1761,
+          "callOpenInterest": 6303,
+          "putOpenInterest": 5299,
+          "putCallOiRatio": 0.8407,
+          "approxIvPct": 40.23,
           "callWall": {
-            "strike": 89.0,
-            "openInterest": 1074
+            "strike": 85.0,
+            "openInterest": 1266
           },
           "putWall": {
-            "strike": 80.0,
-            "openInterest": 531
+            "strike": 74.0,
+            "openInterest": 743
+          }
+        },
+        "CMG": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 37.17,
+          "callVolume": 2006,
+          "putVolume": 1428,
+          "putCallVolumeRatio": 0.7119,
+          "callOpenInterest": 9413,
+          "putOpenInterest": 8775,
+          "putCallOiRatio": 0.9322,
+          "approxIvPct": 33.01,
+          "callWall": {
+            "strike": 36.0,
+            "openInterest": 2071
+          },
+          "putWall": {
+            "strike": 36.0,
+            "openInterest": 1684
           }
         },
         "GM": {
@@ -36406,20 +36406,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 91.67,
-          "callVolume": 844,
-          "putVolume": 386,
-          "putCallVolumeRatio": 0.4573,
-          "callOpenInterest": 3913,
-          "putOpenInterest": 2053,
-          "putCallOiRatio": 0.5247,
-          "approxIvPct": 27.86,
+          "callVolume": 898,
+          "putVolume": 686,
+          "putCallVolumeRatio": 0.7639,
+          "callOpenInterest": 6544,
+          "putOpenInterest": 3663,
+          "putCallOiRatio": 0.5597,
+          "approxIvPct": 31.69,
           "callWall": {
-            "strike": 84.0,
-            "openInterest": 861
+            "strike": 90.0,
+            "openInterest": 1100
           },
           "putWall": {
-            "strike": 80.0,
-            "openInterest": 290
+            "strike": 87.0,
+            "openInterest": 518
           }
         },
         "F": {
@@ -36427,20 +36427,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 12.75,
-          "callVolume": 5579,
-          "putVolume": 1945,
-          "putCallVolumeRatio": 0.3486,
-          "callOpenInterest": 15971,
-          "putOpenInterest": 7552,
-          "putCallOiRatio": 0.4729,
-          "approxIvPct": 26.37,
+          "callVolume": 5588,
+          "putVolume": 1949,
+          "putCallVolumeRatio": 0.3488,
+          "callOpenInterest": 33885,
+          "putOpenInterest": 11614,
+          "putCallOiRatio": 0.3427,
+          "approxIvPct": 30.08,
           "callWall": {
-            "strike": 12.0,
-            "openInterest": 3165
+            "strike": 12.5,
+            "openInterest": 9486
           },
           "putWall": {
-            "strike": 10.0,
-            "openInterest": 2047
+            "strike": 12.0,
+            "openInterest": 2649
           }
         },
         "RIVN": {
@@ -36448,20 +36448,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 13.15,
-          "callVolume": 7639,
-          "putVolume": 3138,
-          "putCallVolumeRatio": 0.4108,
-          "callOpenInterest": 28895,
-          "putOpenInterest": 8994,
-          "putCallOiRatio": 0.3113,
-          "approxIvPct": 48.44,
+          "callVolume": 7734,
+          "putVolume": 3144,
+          "putCallVolumeRatio": 0.4065,
+          "callOpenInterest": 38488,
+          "putOpenInterest": 16006,
+          "putCallOiRatio": 0.4159,
+          "approxIvPct": 51.95,
           "callWall": {
             "strike": 14.0,
-            "openInterest": 7710
+            "openInterest": 8202
           },
           "putWall": {
             "strike": 12.0,
-            "openInterest": 2170
+            "openInterest": 4729
           }
         },
         "ONON": {
@@ -36469,20 +36469,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 28.65,
-          "callVolume": 823,
+          "callVolume": 883,
           "putVolume": 483,
-          "putCallVolumeRatio": 0.5869,
-          "callOpenInterest": 753,
-          "putOpenInterest": 1379,
-          "putCallOiRatio": 1.8313,
-          "approxIvPct": 47.41,
+          "putCallVolumeRatio": 0.547,
+          "callOpenInterest": 4155,
+          "putOpenInterest": 5724,
+          "putCallOiRatio": 1.3776,
+          "approxIvPct": 51.86,
           "callWall": {
-            "strike": 36.0,
-            "openInterest": 153
+            "strike": 31.0,
+            "openInterest": 1084
           },
           "putWall": {
-            "strike": 30.0,
-            "openInterest": 553
+            "strike": 27.5,
+            "openInterest": 1495
           }
         },
         "BA": {
@@ -36490,20 +36490,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 162.22,
-          "callVolume": 5164,
-          "putVolume": 2993,
-          "putCallVolumeRatio": 0.5796,
-          "callOpenInterest": 9365,
-          "putOpenInterest": 4813,
-          "putCallOiRatio": 0.5139,
-          "approxIvPct": 26.82,
+          "callVolume": 5169,
+          "putVolume": 2999,
+          "putCallVolumeRatio": 0.5802,
+          "callOpenInterest": 12731,
+          "putOpenInterest": 6117,
+          "putCallOiRatio": 0.4805,
+          "approxIvPct": 29.38,
           "callWall": {
-            "strike": 190.0,
-            "openInterest": 1308
+            "strike": 165.0,
+            "openInterest": 1744
           },
           "putWall": {
-            "strike": 150.0,
-            "openInterest": 658
+            "strike": 155.0,
+            "openInterest": 924
           }
         },
         "GE": {
@@ -36511,41 +36511,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 360.12,
-          "callVolume": 1256,
-          "putVolume": 496,
-          "putCallVolumeRatio": 0.3949,
-          "callOpenInterest": 1858,
-          "putOpenInterest": 1060,
-          "putCallOiRatio": 0.5705,
-          "approxIvPct": 23.96,
+          "callVolume": 1447,
+          "putVolume": 593,
+          "putCallVolumeRatio": 0.4098,
+          "callOpenInterest": 2705,
+          "putOpenInterest": 1832,
+          "putCallOiRatio": 0.6773,
+          "approxIvPct": 26.47,
           "callWall": {
             "strike": 350.0,
-            "openInterest": 378
+            "openInterest": 411
           },
           "putWall": {
-            "strike": 295.0,
-            "openInterest": 123
-          }
-        },
-        "CAT": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 588.78,
-          "callVolume": 1051,
-          "putVolume": 1419,
-          "putCallVolumeRatio": 1.3501,
-          "callOpenInterest": 4636,
-          "putOpenInterest": 4125,
-          "putCallOiRatio": 0.8898,
-          "approxIvPct": 31.89,
-          "callWall": {
-            "strike": 870.0,
-            "openInterest": 1144
-          },
-          "putWall": {
-            "strike": 555.0,
-            "openInterest": 468
+            "strike": 345.0,
+            "openInterest": 240
           }
         },
         "DE": {
@@ -36553,20 +36532,41 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 641.24,
-          "callVolume": 521,
-          "putVolume": 220,
-          "putCallVolumeRatio": 0.4223,
-          "callOpenInterest": 444,
-          "putOpenInterest": 604,
-          "putCallOiRatio": 1.3604,
-          "approxIvPct": 30.79,
+          "callVolume": 552,
+          "putVolume": 231,
+          "putCallVolumeRatio": 0.4185,
+          "callOpenInterest": 748,
+          "putOpenInterest": 780,
+          "putCallOiRatio": 1.0428,
+          "approxIvPct": 33.73,
           "callWall": {
-            "strike": 660.0,
-            "openInterest": 79
+            "strike": 670.0,
+            "openInterest": 60
           },
           "putWall": {
             "strike": 450.0,
             "openInterest": 82
+          }
+        },
+        "CAT": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 588.78,
+          "callVolume": 1175,
+          "putVolume": 1656,
+          "putCallVolumeRatio": 1.4094,
+          "callOpenInterest": 6202,
+          "putOpenInterest": 5203,
+          "putCallOiRatio": 0.8389,
+          "approxIvPct": 35.3,
+          "callWall": {
+            "strike": 870.0,
+            "openInterest": 1144
+          },
+          "putWall": {
+            "strike": 550.0,
+            "openInterest": 517
           }
         },
         "LMT": {
@@ -36574,16 +36574,16 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 624.79,
-          "callVolume": 186,
-          "putVolume": 304,
-          "putCallVolumeRatio": 1.6344,
-          "callOpenInterest": 781,
-          "putOpenInterest": 950,
-          "putCallOiRatio": 1.2164,
-          "approxIvPct": 23.78,
+          "callVolume": 211,
+          "putVolume": 380,
+          "putCallVolumeRatio": 1.8009,
+          "callOpenInterest": 1290,
+          "putOpenInterest": 1335,
+          "putCallOiRatio": 1.0349,
+          "approxIvPct": 25.02,
           "callWall": {
             "strike": 610.0,
-            "openInterest": 292
+            "openInterest": 305
           },
           "putWall": {
             "strike": 455.0,
@@ -36595,41 +36595,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 211.38,
-          "callVolume": 592,
-          "putVolume": 589,
-          "putCallVolumeRatio": 0.9949,
-          "callOpenInterest": 1247,
-          "putOpenInterest": 1391,
-          "putCallOiRatio": 1.1155,
-          "approxIvPct": 20.91,
+          "callVolume": 593,
+          "putVolume": 637,
+          "putCallVolumeRatio": 1.0742,
+          "callOpenInterest": 1780,
+          "putOpenInterest": 1644,
+          "putCallOiRatio": 0.9236,
+          "approxIvPct": 24.09,
           "callWall": {
             "strike": 215.0,
-            "openInterest": 457
+            "openInterest": 471
           },
           "putWall": {
             "strike": 120.0,
             "openInterest": 250
-          }
-        },
-        "HON": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 234.48,
-          "callVolume": 103,
-          "putVolume": 105,
-          "putCallVolumeRatio": 1.0194,
-          "callOpenInterest": 349,
-          "putOpenInterest": 379,
-          "putCallOiRatio": 1.086,
-          "approxIvPct": 27.01,
-          "callWall": {
-            "strike": 240.0,
-            "openInterest": 143
-          },
-          "putWall": {
-            "strike": 210.0,
-            "openInterest": 126
           }
         },
         "FDX": {
@@ -36637,20 +36616,41 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 311.5,
-          "callVolume": 111,
-          "putVolume": 356,
-          "putCallVolumeRatio": 3.2072,
-          "callOpenInterest": 1032,
-          "putOpenInterest": 576,
-          "putCallOiRatio": 0.5581,
-          "approxIvPct": 27.45,
+          "callVolume": 112,
+          "putVolume": 364,
+          "putCallVolumeRatio": 3.25,
+          "callOpenInterest": 1183,
+          "putOpenInterest": 669,
+          "putCallOiRatio": 0.5655,
+          "approxIvPct": 30.08,
           "callWall": {
             "strike": 325.0,
             "openInterest": 549
           },
           "putWall": {
-            "strike": 290.0,
-            "openInterest": 76
+            "strike": 310.0,
+            "openInterest": 119
+          }
+        },
+        "UNP": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 290.1,
+          "callVolume": 318,
+          "putVolume": 78,
+          "putCallVolumeRatio": 0.2453,
+          "callOpenInterest": 10042,
+          "putOpenInterest": 279,
+          "putCallOiRatio": 0.0278,
+          "approxIvPct": 21.04,
+          "callWall": {
+            "strike": 300.0,
+            "openInterest": 4502
+          },
+          "putWall": {
+            "strike": 275.0,
+            "openInterest": 65
           }
         },
         "UPS": {
@@ -36661,38 +36661,38 @@
           "callVolume": 1202,
           "putVolume": 673,
           "putCallVolumeRatio": 0.5599,
-          "callOpenInterest": 2038,
-          "putOpenInterest": 1148,
-          "putCallOiRatio": 0.5633,
-          "approxIvPct": 21.14,
+          "callOpenInterest": 2684,
+          "putOpenInterest": 1546,
+          "putCallOiRatio": 0.576,
+          "approxIvPct": 22.32,
           "callWall": {
             "strike": 119.0,
-            "openInterest": 526
+            "openInterest": 549
           },
           "putWall": {
             "strike": 113.0,
-            "openInterest": 498
+            "openInterest": 582
           }
         },
-        "UNP": {
+        "HON": {
           "status": "ok",
           "reason": null,
           "expirationDate": "2026-12-31",
-          "spotPrice": 290.1,
-          "callVolume": 318,
-          "putVolume": 59,
-          "putCallVolumeRatio": 0.1855,
-          "callOpenInterest": 5807,
-          "putOpenInterest": 137,
-          "putCallOiRatio": 0.0236,
-          "approxIvPct": 18.7,
+          "spotPrice": 234.48,
+          "callVolume": 110,
+          "putVolume": 130,
+          "putCallVolumeRatio": 1.1818,
+          "callOpenInterest": 437,
+          "putOpenInterest": 486,
+          "putCallOiRatio": 1.1121,
+          "approxIvPct": 28.22,
           "callWall": {
-            "strike": 300.0,
-            "openInterest": 3018
+            "strike": 240.0,
+            "openInterest": 148
           },
           "putWall": {
-            "strike": 275.0,
-            "openInterest": 63
+            "strike": 210.0,
+            "openInterest": 126
           }
         },
         "DAL": {
@@ -36701,19 +36701,19 @@
           "expirationDate": "2026-12-31",
           "spotPrice": 84.25,
           "callVolume": 1236,
-          "putVolume": 712,
-          "putCallVolumeRatio": 0.5761,
-          "callOpenInterest": 4000,
-          "putOpenInterest": 3069,
-          "putCallOiRatio": 0.7672,
-          "approxIvPct": 28.25,
+          "putVolume": 713,
+          "putCallVolumeRatio": 0.5769,
+          "callOpenInterest": 17429,
+          "putOpenInterest": 4142,
+          "putCallOiRatio": 0.2376,
+          "approxIvPct": 33.13,
           "callWall": {
-            "strike": 90.0,
-            "openInterest": 658
+            "strike": 83.0,
+            "openInterest": 6518
           },
           "putWall": {
             "strike": 75.0,
-            "openInterest": 678
+            "openInterest": 718
           }
         },
         "UAL": {
@@ -36724,17 +36724,38 @@
           "callVolume": 1179,
           "putVolume": 697,
           "putCallVolumeRatio": 0.5912,
-          "callOpenInterest": 9502,
-          "putOpenInterest": 5173,
-          "putCallOiRatio": 0.5444,
-          "approxIvPct": 39.91,
+          "callOpenInterest": 9834,
+          "putOpenInterest": 5076,
+          "putCallOiRatio": 0.5162,
+          "approxIvPct": 43.71,
           "callWall": {
             "strike": 112.0,
-            "openInterest": 962
+            "openInterest": 990
           },
           "putWall": {
             "strike": 112.0,
             "openInterest": 435
+          }
+        },
+        "RCL": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 309.44,
+          "callVolume": 149,
+          "putVolume": 237,
+          "putCallVolumeRatio": 1.5906,
+          "callOpenInterest": 701,
+          "putOpenInterest": 2987,
+          "putCallOiRatio": 4.2611,
+          "approxIvPct": 38.35,
+          "callWall": {
+            "strike": 355.0,
+            "openInterest": 126
+          },
+          "putWall": {
+            "strike": 320.0,
+            "openInterest": 2127
           }
         },
         "CCL": {
@@ -36745,38 +36766,17 @@
           "callVolume": 945,
           "putVolume": 826,
           "putCallVolumeRatio": 0.8741,
-          "callOpenInterest": 3403,
-          "putOpenInterest": 1517,
-          "putCallOiRatio": 0.4458,
-          "approxIvPct": 29.44,
+          "callOpenInterest": 5265,
+          "putOpenInterest": 3236,
+          "putCallOiRatio": 0.6146,
+          "approxIvPct": 31.93,
           "callWall": {
-            "strike": 31.0,
-            "openInterest": 435
+            "strike": 31.5,
+            "openInterest": 1253
           },
           "putWall": {
-            "strike": 24.0,
-            "openInterest": 357
-          }
-        },
-        "AXON": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 440.53,
-          "callVolume": 276,
-          "putVolume": 291,
-          "putCallVolumeRatio": 1.0543,
-          "callOpenInterest": 1138,
-          "putOpenInterest": 856,
-          "putCallOiRatio": 0.7522,
-          "approxIvPct": 52.73,
-          "callWall": {
-            "strike": 450.0,
-            "openInterest": 285
-          },
-          "putWall": {
-            "strike": 325.0,
-            "openInterest": 269
+            "strike": 30.5,
+            "openInterest": 1143
           }
         },
         "RKLB": {
@@ -36785,40 +36785,40 @@
           "expirationDate": "2026-12-31",
           "spotPrice": 56.44,
           "callVolume": 6694,
-          "putVolume": 4661,
-          "putCallVolumeRatio": 0.6963,
-          "callOpenInterest": 18558,
-          "putOpenInterest": 11767,
-          "putCallOiRatio": 0.6341,
-          "approxIvPct": 60.13,
+          "putVolume": 4669,
+          "putCallVolumeRatio": 0.6975,
+          "callOpenInterest": 26583,
+          "putOpenInterest": 14994,
+          "putCallOiRatio": 0.564,
+          "approxIvPct": 65.87,
           "callWall": {
-            "strike": 65.0,
-            "openInterest": 2019
+            "strike": 69.0,
+            "openInterest": 3177
           },
           "putWall": {
             "strike": 40.0,
-            "openInterest": 2466
+            "openInterest": 2390
           }
         },
-        "RCL": {
+        "AXON": {
           "status": "ok",
           "reason": null,
           "expirationDate": "2026-12-31",
-          "spotPrice": 309.44,
-          "callVolume": 142,
-          "putVolume": 202,
-          "putCallVolumeRatio": 1.4225,
-          "callOpenInterest": 538,
-          "putOpenInterest": 940,
-          "putCallOiRatio": 1.7472,
-          "approxIvPct": 35.64,
+          "spotPrice": 440.53,
+          "callVolume": 373,
+          "putVolume": 375,
+          "putCallVolumeRatio": 1.0054,
+          "callOpenInterest": 1515,
+          "putOpenInterest": 2039,
+          "putCallOiRatio": 1.3459,
+          "approxIvPct": 55.95,
           "callWall": {
-            "strike": 355.0,
-            "openInterest": 101
+            "strike": 450.0,
+            "openInterest": 287
           },
           "putWall": {
-            "strike": 320.0,
-            "openInterest": 364
+            "strike": 450.0,
+            "openInterest": 523
           }
         },
         "ETN": {
@@ -36826,20 +36826,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 335.28,
-          "callVolume": 405,
-          "putVolume": 164,
-          "putCallVolumeRatio": 0.4049,
-          "callOpenInterest": 984,
-          "putOpenInterest": 658,
-          "putCallOiRatio": 0.6687,
-          "approxIvPct": 34.42,
+          "callVolume": 410,
+          "putVolume": 193,
+          "putCallVolumeRatio": 0.4707,
+          "callOpenInterest": 1206,
+          "putOpenInterest": 920,
+          "putCallOiRatio": 0.7629,
+          "approxIvPct": 38.98,
           "callWall": {
             "strike": 360.0,
-            "openInterest": 232
+            "openInterest": 222
           },
           "putWall": {
             "strike": 300.0,
-            "openInterest": 153
+            "openInterest": 182
           }
         },
         "URI": {
@@ -36847,20 +36847,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 1139.31,
-          "callVolume": 220,
-          "putVolume": 1573,
-          "putCallVolumeRatio": 7.15,
-          "callOpenInterest": 554,
-          "putOpenInterest": 353,
-          "putCallOiRatio": 0.6372,
-          "approxIvPct": 37.4,
+          "callVolume": 324,
+          "putVolume": 1973,
+          "putCallVolumeRatio": 6.0895,
+          "callOpenInterest": 747,
+          "putOpenInterest": 1293,
+          "putCallOiRatio": 1.7309,
+          "approxIvPct": 40.87,
           "callWall": {
             "strike": 1120.0,
-            "openInterest": 145
+            "openInterest": 146
           },
           "putWall": {
-            "strike": 890.0,
-            "openInterest": 38
+            "strike": 1080.0,
+            "openInterest": 104
           }
         },
         "UNH": {
@@ -36868,41 +36868,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 350.35,
-          "callVolume": 3981,
-          "putVolume": 4776,
-          "putCallVolumeRatio": 1.1997,
-          "callOpenInterest": 5416,
-          "putOpenInterest": 5489,
-          "putCallOiRatio": 1.0135,
-          "approxIvPct": 24.69,
+          "callVolume": 3992,
+          "putVolume": 4784,
+          "putCallVolumeRatio": 1.1984,
+          "callOpenInterest": 10263,
+          "putOpenInterest": 9717,
+          "putCallOiRatio": 0.9468,
+          "approxIvPct": 26.75,
           "callWall": {
             "strike": 355.0,
-            "openInterest": 1115
+            "openInterest": 1470
           },
           "putWall": {
             "strike": 300.0,
-            "openInterest": 2297
-          }
-        },
-        "NVO": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 39.61,
-          "callVolume": 2378,
-          "putVolume": 1694,
-          "putCallVolumeRatio": 0.7124,
-          "callOpenInterest": 5925,
-          "putOpenInterest": 3784,
-          "putCallOiRatio": 0.6386,
-          "approxIvPct": 24.37,
-          "callWall": {
-            "strike": 42.0,
-            "openInterest": 1173
-          },
-          "putWall": {
-            "strike": 41.0,
-            "openInterest": 639
+            "openInterest": 2361
           }
         },
         "LLY": {
@@ -36910,16 +36889,16 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 1349.81,
-          "callVolume": 2779,
-          "putVolume": 3361,
-          "putCallVolumeRatio": 1.2094,
-          "callOpenInterest": 3323,
-          "putOpenInterest": 6123,
-          "putCallOiRatio": 1.8426,
-          "approxIvPct": 26.76,
+          "callVolume": 2783,
+          "putVolume": 3376,
+          "putCallVolumeRatio": 1.2131,
+          "callOpenInterest": 4757,
+          "putOpenInterest": 9225,
+          "putCallOiRatio": 1.9392,
+          "approxIvPct": 29.31,
           "callWall": {
-            "strike": 1560.0,
-            "openInterest": 314
+            "strike": 1400.0,
+            "openInterest": 411
           },
           "putWall": {
             "strike": 1380.0,
@@ -36934,17 +36913,38 @@
           "callVolume": 1279,
           "putVolume": 1062,
           "putCallVolumeRatio": 0.8303,
-          "callOpenInterest": 2797,
-          "putOpenInterest": 1303,
-          "putCallOiRatio": 0.4659,
-          "approxIvPct": 18.99,
+          "callOpenInterest": 3622,
+          "putOpenInterest": 3401,
+          "putCallOiRatio": 0.939,
+          "approxIvPct": 21.85,
           "callWall": {
-            "strike": 290.0,
-            "openInterest": 473
+            "strike": 260.0,
+            "openInterest": 526
           },
           "putWall": {
-            "strike": 240.0,
-            "openInterest": 298
+            "strike": 242.5,
+            "openInterest": 779
+          }
+        },
+        "NVO": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 39.61,
+          "callVolume": 2379,
+          "putVolume": 1694,
+          "putCallVolumeRatio": 0.7121,
+          "callOpenInterest": 9834,
+          "putOpenInterest": 6604,
+          "putCallOiRatio": 0.6715,
+          "approxIvPct": 26.66,
+          "callWall": {
+            "strike": 40.0,
+            "openInterest": 2362
+          },
+          "putWall": {
+            "strike": 38.0,
+            "openInterest": 1512
           }
         },
         "ABBV": {
@@ -36952,41 +36952,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 292.62,
-          "callVolume": 1148,
-          "putVolume": 1654,
-          "putCallVolumeRatio": 1.4408,
-          "callOpenInterest": 2667,
-          "putOpenInterest": 6749,
-          "putCallOiRatio": 2.5306,
-          "approxIvPct": 27.34,
+          "callVolume": 1149,
+          "putVolume": 1756,
+          "putCallVolumeRatio": 1.5283,
+          "callOpenInterest": 4093,
+          "putOpenInterest": 8554,
+          "putCallOiRatio": 2.0899,
+          "approxIvPct": 24.88,
           "callWall": {
             "strike": 305.0,
-            "openInterest": 539
+            "openInterest": 578
           },
           "putWall": {
-            "strike": 160.0,
-            "openInterest": 757
-          }
-        },
-        "PFE": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 26.71,
-          "callVolume": 4728,
-          "putVolume": 1762,
-          "putCallVolumeRatio": 0.3727,
-          "callOpenInterest": 16276,
-          "putOpenInterest": 5059,
-          "putCallOiRatio": 0.3108,
-          "approxIvPct": 18.8,
-          "callWall": {
-            "strike": 30.0,
-            "openInterest": 6921
-          },
-          "putWall": {
-            "strike": 28.0,
-            "openInterest": 1446
+            "strike": 275.0,
+            "openInterest": 807
           }
         },
         "MRK": {
@@ -36994,20 +36973,41 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 138.86,
-          "callVolume": 1293,
-          "putVolume": 600,
-          "putCallVolumeRatio": 0.464,
-          "callOpenInterest": 2866,
-          "putOpenInterest": 2177,
-          "putCallOiRatio": 0.7596,
-          "approxIvPct": 23.91,
+          "callVolume": 1294,
+          "putVolume": 601,
+          "putCallVolumeRatio": 0.4645,
+          "callOpenInterest": 3442,
+          "putOpenInterest": 2793,
+          "putCallOiRatio": 0.8114,
+          "approxIvPct": 27.74,
           "callWall": {
             "strike": 144.0,
-            "openInterest": 486
+            "openInterest": 508
           },
           "putWall": {
             "strike": 135.0,
-            "openInterest": 577
+            "openInterest": 661
+          }
+        },
+        "PFE": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 26.71,
+          "callVolume": 4748,
+          "putVolume": 1776,
+          "putCallVolumeRatio": 0.3741,
+          "callOpenInterest": 26981,
+          "putOpenInterest": 6581,
+          "putCallOiRatio": 0.2439,
+          "approxIvPct": 20.66,
+          "callWall": {
+            "strike": 27.0,
+            "openInterest": 7537
+          },
+          "putWall": {
+            "strike": 25.0,
+            "openInterest": 1604
           }
         },
         "BMY": {
@@ -37015,41 +37015,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 56.53,
-          "callVolume": 1141,
+          "callVolume": 1155,
           "putVolume": 2608,
-          "putCallVolumeRatio": 2.2857,
-          "callOpenInterest": 16334,
-          "putOpenInterest": 11558,
-          "putCallOiRatio": 0.7076,
-          "approxIvPct": 32.15,
+          "putCallVolumeRatio": 2.258,
+          "callOpenInterest": 16728,
+          "putOpenInterest": 10995,
+          "putCallOiRatio": 0.6573,
+          "approxIvPct": 35.6,
           "callWall": {
             "strike": 66.0,
             "openInterest": 6627
           },
           "putWall": {
             "strike": 55.0,
-            "openInterest": 3074
-          }
-        },
-        "AMGN": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 476.44,
-          "callVolume": 569,
-          "putVolume": 379,
-          "putCallVolumeRatio": 0.6661,
-          "callOpenInterest": 876,
-          "putOpenInterest": 1296,
-          "putCallOiRatio": 1.4795,
-          "approxIvPct": 27.1,
-          "callWall": {
-            "strike": 495.0,
-            "openInterest": 143
-          },
-          "putWall": {
-            "strike": 470.0,
-            "openInterest": 704
+            "openInterest": 3480
           }
         },
         "GILD": {
@@ -37060,38 +37039,59 @@
           "callVolume": 331,
           "putVolume": 137,
           "putCallVolumeRatio": 0.4139,
-          "callOpenInterest": 1627,
-          "putOpenInterest": 1051,
-          "putCallOiRatio": 0.646,
-          "approxIvPct": 27.37,
+          "callOpenInterest": 2346,
+          "putOpenInterest": 1159,
+          "putCallOiRatio": 0.494,
+          "approxIvPct": 30.04,
           "callWall": {
             "strike": 160.0,
-            "openInterest": 371
+            "openInterest": 628
           },
           "putWall": {
             "strike": 162.5,
-            "openInterest": 220
+            "openInterest": 218
           }
         },
-        "REGN": {
+        "AMGN": {
           "status": "ok",
           "reason": null,
           "expirationDate": "2026-12-31",
-          "spotPrice": 1049.51,
-          "callVolume": 106,
-          "putVolume": 126,
-          "putCallVolumeRatio": 1.1887,
-          "callOpenInterest": 208,
-          "putOpenInterest": 143,
-          "putCallOiRatio": 0.6875,
-          "approxIvPct": 28.56,
+          "spotPrice": 476.44,
+          "callVolume": 570,
+          "putVolume": 389,
+          "putCallVolumeRatio": 0.6825,
+          "callOpenInterest": 1477,
+          "putOpenInterest": 2509,
+          "putCallOiRatio": 1.6987,
+          "approxIvPct": 31.82,
           "callWall": {
-            "strike": 1070.0,
-            "openInterest": 59
+            "strike": 472.5,
+            "openInterest": 215
           },
           "putWall": {
-            "strike": 950.0,
-            "openInterest": 27
+            "strike": 450.0,
+            "openInterest": 1031
+          }
+        },
+        "ISRG": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 438.28,
+          "callVolume": 482,
+          "putVolume": 494,
+          "putCallVolumeRatio": 1.0249,
+          "callOpenInterest": 1460,
+          "putOpenInterest": 1309,
+          "putCallOiRatio": 0.8966,
+          "approxIvPct": 33.48,
+          "callWall": {
+            "strike": 450.0,
+            "openInterest": 200
+          },
+          "putWall": {
+            "strike": 400.0,
+            "openInterest": 295
           }
         },
         "VRTX": {
@@ -37099,13 +37099,13 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 525.41,
-          "callVolume": 154,
-          "putVolume": 231,
-          "putCallVolumeRatio": 1.5,
-          "callOpenInterest": 607,
-          "putOpenInterest": 331,
-          "putCallOiRatio": 0.5453,
-          "approxIvPct": 33.31,
+          "callVolume": 158,
+          "putVolume": 370,
+          "putCallVolumeRatio": 2.3418,
+          "callOpenInterest": 638,
+          "putOpenInterest": 429,
+          "putCallOiRatio": 0.6724,
+          "approxIvPct": 34.86,
           "callWall": {
             "strike": 525.0,
             "openInterest": 100
@@ -37115,25 +37115,25 @@
             "openInterest": 73
           }
         },
-        "ISRG": {
+        "REGN": {
           "status": "ok",
           "reason": null,
           "expirationDate": "2026-12-31",
-          "spotPrice": 438.28,
-          "callVolume": 432,
-          "putVolume": 479,
-          "putCallVolumeRatio": 1.1088,
-          "callOpenInterest": 872,
-          "putOpenInterest": 996,
-          "putCallOiRatio": 1.1422,
-          "approxIvPct": 29.0,
+          "spotPrice": 1049.51,
+          "callVolume": 109,
+          "putVolume": 129,
+          "putCallVolumeRatio": 1.1835,
+          "callOpenInterest": 248,
+          "putOpenInterest": 331,
+          "putCallOiRatio": 1.3347,
+          "approxIvPct": 31.28,
           "callWall": {
-            "strike": 450.0,
-            "openInterest": 194
+            "strike": 1070.0,
+            "openInterest": 59
           },
           "putWall": {
-            "strike": 400.0,
-            "openInterest": 295
+            "strike": 985.0,
+            "openInterest": 98
           }
         },
         "MRNA": {
@@ -37141,20 +37141,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 250.86,
-          "callVolume": 18738,
-          "putVolume": 5539,
-          "putCallVolumeRatio": 0.2956,
-          "callOpenInterest": 6175,
-          "putOpenInterest": 4758,
-          "putCallOiRatio": 0.7705,
-          "approxIvPct": 67.1,
+          "callVolume": 18747,
+          "putVolume": 5540,
+          "putCallVolumeRatio": 0.2955,
+          "callOpenInterest": 23739,
+          "putOpenInterest": 10780,
+          "putCallOiRatio": 0.4541,
+          "approxIvPct": 73.51,
           "callWall": {
-            "strike": 300.0,
-            "openInterest": 947
+            "strike": 270.0,
+            "openInterest": 3668
           },
           "putWall": {
-            "strike": 220.0,
-            "openInterest": 521
+            "strike": 180.0,
+            "openInterest": 1700
           }
         },
         "HIMS": {
@@ -37162,62 +37162,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 13.26,
-          "callVolume": 17810,
-          "putVolume": 2659,
+          "callVolume": 17820,
+          "putVolume": 2661,
           "putCallVolumeRatio": 0.1493,
-          "callOpenInterest": 12644,
-          "putOpenInterest": 4209,
-          "putCallOiRatio": 0.3329,
-          "approxIvPct": 59.77,
+          "callOpenInterest": 16014,
+          "putOpenInterest": 5863,
+          "putCallOiRatio": 0.3661,
+          "approxIvPct": 65.53,
           "callWall": {
             "strike": 20.0,
-            "openInterest": 2659
+            "openInterest": 2660
           },
           "putWall": {
             "strike": 12.0,
-            "openInterest": 890
-          }
-        },
-        "CVS": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 80.43,
-          "callVolume": 604,
-          "putVolume": 473,
-          "putCallVolumeRatio": 0.7831,
-          "callOpenInterest": 2658,
-          "putOpenInterest": 4616,
-          "putCallOiRatio": 1.7366,
-          "approxIvPct": 26.0,
-          "callWall": {
-            "strike": 80.0,
-            "openInterest": 526
-          },
-          "putWall": {
-            "strike": 75.0,
-            "openInterest": 2033
-          }
-        },
-        "TMO": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 728.27,
-          "callVolume": 145,
-          "putVolume": 31,
-          "putCallVolumeRatio": 0.2138,
-          "callOpenInterest": 261,
-          "putOpenInterest": 127,
-          "putCallOiRatio": 0.4866,
-          "approxIvPct": 33.27,
-          "callWall": {
-            "strike": 725.0,
-            "openInterest": 59
-          },
-          "putWall": {
-            "strike": 672.5,
-            "openInterest": 20
+            "openInterest": 1044
           }
         },
         "VKTX": {
@@ -37225,20 +37183,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 28.77,
-          "callVolume": 2007,
-          "putVolume": 618,
-          "putCallVolumeRatio": 0.3079,
-          "callOpenInterest": 7222,
-          "putOpenInterest": 2956,
-          "putCallOiRatio": 0.4093,
-          "approxIvPct": 52.44,
+          "callVolume": 2272,
+          "putVolume": 649,
+          "putCallVolumeRatio": 0.2857,
+          "callOpenInterest": 10106,
+          "putOpenInterest": 3458,
+          "putCallOiRatio": 0.3422,
+          "approxIvPct": 54.39,
           "callWall": {
             "strike": 30.0,
-            "openInterest": 2049
+            "openInterest": 2236
           },
           "putWall": {
             "strike": 28.0,
-            "openInterest": 581
+            "openInterest": 697
           }
         },
         "XOM": {
@@ -37246,20 +37204,83 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 160.16,
-          "callVolume": 4955,
+          "callVolume": 4957,
           "putVolume": 2239,
-          "putCallVolumeRatio": 0.4519,
-          "callOpenInterest": 5725,
-          "putOpenInterest": 3021,
-          "putCallOiRatio": 0.5277,
-          "approxIvPct": 21.67,
+          "putCallVolumeRatio": 0.4517,
+          "callOpenInterest": 12788,
+          "putOpenInterest": 5582,
+          "putCallOiRatio": 0.4365,
+          "approxIvPct": 23.73,
           "callWall": {
-            "strike": 175.0,
-            "openInterest": 1187
+            "strike": 165.0,
+            "openInterest": 2788
           },
           "putWall": {
             "strike": 152.5,
-            "openInterest": 1055
+            "openInterest": 1067
+          }
+        },
+        "TMO": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 728.27,
+          "callVolume": 185,
+          "putVolume": 33,
+          "putCallVolumeRatio": 0.1784,
+          "callOpenInterest": 489,
+          "putOpenInterest": 602,
+          "putCallOiRatio": 1.2311,
+          "approxIvPct": 31.79,
+          "callWall": {
+            "strike": 765.0,
+            "openInterest": 231
+          },
+          "putWall": {
+            "strike": 685.0,
+            "openInterest": 220
+          }
+        },
+        "CVS": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 80.43,
+          "callVolume": 612,
+          "putVolume": 473,
+          "putCallVolumeRatio": 0.7729,
+          "callOpenInterest": 3986,
+          "putOpenInterest": 5484,
+          "putCallOiRatio": 1.3758,
+          "approxIvPct": 28.47,
+          "callWall": {
+            "strike": 81.0,
+            "openInterest": 921
+          },
+          "putWall": {
+            "strike": 75.0,
+            "openInterest": 2046
+          }
+        },
+        "CVX": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 209.73,
+          "callVolume": 2251,
+          "putVolume": 949,
+          "putCallVolumeRatio": 0.4216,
+          "callOpenInterest": 9727,
+          "putOpenInterest": 3016,
+          "putCallOiRatio": 0.3101,
+          "approxIvPct": 23.34,
+          "callWall": {
+            "strike": 210.0,
+            "openInterest": 3202
+          },
+          "putWall": {
+            "strike": 200.0,
+            "openInterest": 634
           }
         },
         "COP": {
@@ -37270,17 +37291,17 @@
           "callVolume": 941,
           "putVolume": 479,
           "putCallVolumeRatio": 0.509,
-          "callOpenInterest": 1963,
-          "putOpenInterest": 1009,
-          "putCallOiRatio": 0.514,
-          "approxIvPct": 25.1,
+          "callOpenInterest": 2611,
+          "putOpenInterest": 1786,
+          "putCallOiRatio": 0.684,
+          "approxIvPct": 28.28,
           "callWall": {
             "strike": 129.0,
-            "openInterest": 490
+            "openInterest": 491
           },
           "putWall": {
-            "strike": 120.0,
-            "openInterest": 491
+            "strike": 130.0,
+            "openInterest": 507
           }
         },
         "HAL": {
@@ -37288,41 +37309,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 31.01,
-          "callVolume": 239,
-          "putVolume": 266,
-          "putCallVolumeRatio": 1.113,
-          "callOpenInterest": 1625,
-          "putOpenInterest": 558,
-          "putCallOiRatio": 0.3434,
-          "approxIvPct": 29.0,
+          "callVolume": 281,
+          "putVolume": 280,
+          "putCallVolumeRatio": 0.9964,
+          "callOpenInterest": 2223,
+          "putOpenInterest": 1017,
+          "putCallOiRatio": 0.4575,
+          "approxIvPct": 33.5,
           "callWall": {
             "strike": 27.0,
-            "openInterest": 720
+            "openInterest": 724
           },
           "putWall": {
-            "strike": 26.0,
-            "openInterest": 100
-          }
-        },
-        "CVX": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 209.73,
-          "callVolume": 1644,
-          "putVolume": 946,
-          "putCallVolumeRatio": 0.5754,
-          "callOpenInterest": 2909,
-          "putOpenInterest": 2016,
-          "putCallOiRatio": 0.693,
-          "approxIvPct": 21.08,
-          "callWall": {
-            "strike": 235.0,
-            "openInterest": 412
-          },
-          "putWall": {
-            "strike": 205.0,
-            "openInterest": 392
+            "strike": 29.5,
+            "openInterest": 316
           }
         },
         "SLB": {
@@ -37330,20 +37330,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 47.03,
-          "callVolume": 474,
+          "callVolume": 475,
           "putVolume": 492,
-          "putCallVolumeRatio": 1.038,
-          "callOpenInterest": 1703,
-          "putOpenInterest": 1651,
-          "putCallOiRatio": 0.9695,
-          "approxIvPct": 31.4,
+          "putCallVolumeRatio": 1.0358,
+          "callOpenInterest": 2072,
+          "putOpenInterest": 2556,
+          "putCallOiRatio": 1.2336,
+          "approxIvPct": 33.25,
           "callWall": {
             "strike": 48.0,
-            "openInterest": 378
+            "openInterest": 471
           },
           "putWall": {
             "strike": 46.0,
-            "openInterest": 413
+            "openInterest": 513
           }
         },
         "OXY": {
@@ -37351,16 +37351,16 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 52.54,
-          "callVolume": 1464,
+          "callVolume": 1470,
           "putVolume": 666,
-          "putCallVolumeRatio": 0.4549,
-          "callOpenInterest": 4233,
-          "putOpenInterest": 1916,
-          "putCallOiRatio": 0.4526,
-          "approxIvPct": 24.05,
+          "putCallVolumeRatio": 0.4531,
+          "callOpenInterest": 22788,
+          "putOpenInterest": 2266,
+          "putCallOiRatio": 0.0994,
+          "approxIvPct": 27.59,
           "callWall": {
             "strike": 54.0,
-            "openInterest": 898
+            "openInterest": 9802
           },
           "putWall": {
             "strike": 49.5,
@@ -37375,59 +37375,17 @@
           "callVolume": 592,
           "putVolume": 1122,
           "putCallVolumeRatio": 1.8953,
-          "callOpenInterest": 17850,
-          "putOpenInterest": 19452,
-          "putCallOiRatio": 1.0897,
-          "approxIvPct": 37.52,
+          "callOpenInterest": 19401,
+          "putOpenInterest": 19666,
+          "putCallOiRatio": 1.0137,
+          "approxIvPct": 38.59,
           "callWall": {
-            "strike": 400.0,
-            "openInterest": 1144
+            "strike": 380.0,
+            "openInterest": 1836
           },
           "putWall": {
             "strike": 350.0,
-            "openInterest": 3375
-          }
-        },
-        "VLO": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 365.52,
-          "callVolume": 378,
-          "putVolume": 119,
-          "putCallVolumeRatio": 0.3148,
-          "callOpenInterest": 550,
-          "putOpenInterest": 582,
-          "putCallOiRatio": 1.0582,
-          "approxIvPct": 36.38,
-          "callWall": {
-            "strike": 370.0,
-            "openInterest": 101
-          },
-          "putWall": {
-            "strike": 315.0,
-            "openInterest": 106
-          }
-        },
-        "FCX": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 51.18,
-          "callVolume": 3421,
-          "putVolume": 1215,
-          "putCallVolumeRatio": 0.3552,
-          "callOpenInterest": 8724,
-          "putOpenInterest": 3620,
-          "putCallOiRatio": 0.4149,
-          "approxIvPct": 38.94,
-          "callWall": {
-            "strike": 59.0,
-            "openInterest": 2442
-          },
-          "putWall": {
-            "strike": 53.0,
-            "openInterest": 1074
+            "openInterest": 3355
           }
         },
         "EOG": {
@@ -37436,19 +37394,61 @@
           "expirationDate": "2026-12-31",
           "spotPrice": 147.72,
           "callVolume": 85,
-          "putVolume": 75,
-          "putCallVolumeRatio": 0.8824,
-          "callOpenInterest": 467,
-          "putOpenInterest": 368,
-          "putCallOiRatio": 0.788,
-          "approxIvPct": 27.97,
+          "putVolume": 87,
+          "putCallVolumeRatio": 1.0235,
+          "callOpenInterest": 855,
+          "putOpenInterest": 444,
+          "putCallOiRatio": 0.5193,
+          "approxIvPct": 30.74,
           "callWall": {
             "strike": 142.0,
-            "openInterest": 323
+            "openInterest": 320
           },
           "putWall": {
             "strike": 130.0,
-            "openInterest": 273
+            "openInterest": 270
+          }
+        },
+        "VLO": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 365.52,
+          "callVolume": 404,
+          "putVolume": 172,
+          "putCallVolumeRatio": 0.4257,
+          "callOpenInterest": 927,
+          "putOpenInterest": 1006,
+          "putCallOiRatio": 1.0852,
+          "approxIvPct": 39.86,
+          "callWall": {
+            "strike": 360.0,
+            "openInterest": 147
+          },
+          "putWall": {
+            "strike": 325.0,
+            "openInterest": 208
+          }
+        },
+        "FCX": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 51.18,
+          "callVolume": 3421,
+          "putVolume": 1216,
+          "putCallVolumeRatio": 0.3555,
+          "callOpenInterest": 13503,
+          "putOpenInterest": 7271,
+          "putCallOiRatio": 0.5385,
+          "approxIvPct": 42.68,
+          "callWall": {
+            "strike": 52.0,
+            "openInterest": 2912
+          },
+          "putWall": {
+            "strike": 51.0,
+            "openInterest": 1792
           }
         },
         "NEM": {
@@ -37456,20 +37456,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 108.69,
-          "callVolume": 923,
-          "putVolume": 362,
-          "putCallVolumeRatio": 0.3922,
-          "callOpenInterest": 2992,
-          "putOpenInterest": 1197,
-          "putCallOiRatio": 0.4001,
-          "approxIvPct": 37.11,
+          "callVolume": 926,
+          "putVolume": 367,
+          "putCallVolumeRatio": 0.3963,
+          "callOpenInterest": 3880,
+          "putOpenInterest": 1468,
+          "putCallOiRatio": 0.3784,
+          "approxIvPct": 40.66,
           "callWall": {
             "strike": 120.0,
-            "openInterest": 1958
+            "openInterest": 2435
           },
           "putWall": {
             "strike": 90.0,
-            "openInterest": 322
+            "openInterest": 372
           }
         },
         "NUE": {
@@ -37480,17 +37480,38 @@
           "callVolume": 303,
           "putVolume": 403,
           "putCallVolumeRatio": 1.33,
-          "callOpenInterest": 14520,
-          "putOpenInterest": 11079,
-          "putCallOiRatio": 0.763,
-          "approxIvPct": 34.97,
+          "callOpenInterest": 15667,
+          "putOpenInterest": 10970,
+          "putCallOiRatio": 0.7002,
+          "approxIvPct": 35.84,
           "callWall": {
             "strike": 250.0,
-            "openInterest": 1639
+            "openInterest": 1629
           },
           "putWall": {
             "strike": 50.0,
-            "openInterest": 1485
+            "openInterest": 1484
+          }
+        },
+        "FSLR": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 149.78,
+          "callVolume": 2529,
+          "putVolume": 1018,
+          "putCallVolumeRatio": 0.4025,
+          "callOpenInterest": 5194,
+          "putOpenInterest": 3389,
+          "putCallOiRatio": 0.6525,
+          "approxIvPct": 47.13,
+          "callWall": {
+            "strike": 157.5,
+            "openInterest": 1646
+          },
+          "putWall": {
+            "strike": 145.0,
+            "openInterest": 847
           }
         },
         "AA": {
@@ -37498,20 +37519,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 35.89,
-          "callVolume": 608,
-          "putVolume": 787,
-          "putCallVolumeRatio": 1.2944,
-          "callOpenInterest": 2373,
-          "putOpenInterest": 1784,
-          "putCallOiRatio": 0.7518,
-          "approxIvPct": 36.38,
+          "callVolume": 611,
+          "putVolume": 801,
+          "putCallVolumeRatio": 1.311,
+          "callOpenInterest": 3841,
+          "putOpenInterest": 2812,
+          "putCallOiRatio": 0.7321,
+          "approxIvPct": 39.84,
           "callWall": {
-            "strike": 40.0,
-            "openInterest": 530
+            "strike": 38.0,
+            "openInterest": 766
           },
           "putWall": {
-            "strike": 32.5,
-            "openInterest": 433
+            "strike": 33.0,
+            "openInterest": 641
           }
         },
         "CCJ": {
@@ -37522,59 +37543,17 @@
           "callVolume": 885,
           "putVolume": 796,
           "putCallVolumeRatio": 0.8994,
-          "callOpenInterest": 2038,
-          "putOpenInterest": 2207,
-          "putCallOiRatio": 1.0829,
-          "approxIvPct": 43.21,
+          "callOpenInterest": 2862,
+          "putOpenInterest": 2502,
+          "putCallOiRatio": 0.8742,
+          "approxIvPct": 47.32,
           "callWall": {
             "strike": 75.0,
-            "openInterest": 471
+            "openInterest": 497
           },
           "putWall": {
             "strike": 53.0,
             "openInterest": 600
-          }
-        },
-        "FSLR": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 149.78,
-          "callVolume": 2502,
-          "putVolume": 1008,
-          "putCallVolumeRatio": 0.4029,
-          "callOpenInterest": 2467,
-          "putOpenInterest": 1268,
-          "putCallOiRatio": 0.514,
-          "approxIvPct": 43.36,
-          "callWall": {
-            "strike": 185.0,
-            "openInterest": 558
-          },
-          "putWall": {
-            "strike": 130.0,
-            "openInterest": 380
-          }
-        },
-        "BABA": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 85.29,
-          "callVolume": 12409,
-          "putVolume": 11237,
-          "putCallVolumeRatio": 0.9056,
-          "callOpenInterest": 14339,
-          "putOpenInterest": 6415,
-          "putCallOiRatio": 0.4474,
-          "approxIvPct": 34.45,
-          "callWall": {
-            "strike": 88.0,
-            "openInterest": 1464
-          },
-          "putWall": {
-            "strike": 85.0,
-            "openInterest": 1408
           }
         },
         "ENPH": {
@@ -37583,19 +37562,19 @@
           "expirationDate": "2026-12-31",
           "spotPrice": 21.76,
           "callVolume": 1494,
-          "putVolume": 518,
-          "putCallVolumeRatio": 0.3467,
-          "callOpenInterest": 6335,
-          "putOpenInterest": 1054,
-          "putCallOiRatio": 0.1664,
-          "approxIvPct": 51.95,
+          "putVolume": 523,
+          "putCallVolumeRatio": 0.3501,
+          "callOpenInterest": 7201,
+          "putOpenInterest": 2137,
+          "putCallOiRatio": 0.2968,
+          "approxIvPct": 56.74,
           "callWall": {
             "strike": 40.0,
             "openInterest": 2336
           },
           "putWall": {
-            "strike": 19.0,
-            "openInterest": 230
+            "strike": 21.0,
+            "openInterest": 838
           }
         },
         "PDD": {
@@ -37604,19 +37583,40 @@
           "expirationDate": "2026-12-31",
           "spotPrice": 90.13,
           "callVolume": 1402,
-          "putVolume": 1137,
-          "putCallVolumeRatio": 0.811,
-          "callOpenInterest": 8105,
-          "putOpenInterest": 5435,
-          "putCallOiRatio": 0.6706,
-          "approxIvPct": 26.56,
+          "putVolume": 1194,
+          "putCallVolumeRatio": 0.8516,
+          "callOpenInterest": 9019,
+          "putOpenInterest": 6397,
+          "putCallOiRatio": 0.7093,
+          "approxIvPct": 30.3,
           "callWall": {
-            "strike": 100.0,
-            "openInterest": 1424
+            "strike": 93.0,
+            "openInterest": 1809
           },
           "putWall": {
             "strike": 86.0,
-            "openInterest": 1055
+            "openInterest": 1051
+          }
+        },
+        "BABA": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 85.29,
+          "callVolume": 12419,
+          "putVolume": 11418,
+          "putCallVolumeRatio": 0.9194,
+          "callOpenInterest": 23840,
+          "putOpenInterest": 12104,
+          "putCallOiRatio": 0.5077,
+          "approxIvPct": 37.74,
+          "callWall": {
+            "strike": 85.0,
+            "openInterest": 3233
+          },
+          "putWall": {
+            "strike": 85.0,
+            "openInterest": 2043
           }
         },
         "JD": {
@@ -37625,40 +37625,19 @@
           "expirationDate": "2026-12-31",
           "spotPrice": 27.32,
           "callVolume": 1218,
-          "putVolume": 329,
-          "putCallVolumeRatio": 0.2701,
-          "callOpenInterest": 5728,
-          "putOpenInterest": 2292,
-          "putCallOiRatio": 0.4001,
-          "approxIvPct": 25.1,
+          "putVolume": 392,
+          "putCallVolumeRatio": 0.3218,
+          "callOpenInterest": 8278,
+          "putOpenInterest": 3738,
+          "putCallOiRatio": 0.4516,
+          "approxIvPct": 28.71,
           "callWall": {
-            "strike": 27.0,
-            "openInterest": 1273
+            "strike": 27.5,
+            "openInterest": 1613
           },
           "putWall": {
             "strike": 25.5,
-            "openInterest": 720
-          }
-        },
-        "FUTU": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 91.78,
-          "callVolume": 365,
-          "putVolume": 440,
-          "putCallVolumeRatio": 1.2055,
-          "callOpenInterest": 574,
-          "putOpenInterest": 681,
-          "putCallOiRatio": 1.1864,
-          "approxIvPct": 44.12,
-          "callWall": {
-            "strike": 100.0,
-            "openInterest": 101
-          },
-          "putWall": {
-            "strike": 80.0,
-            "openInterest": 118
+            "openInterest": 1759
           }
         },
         "BIDU": {
@@ -37669,38 +37648,38 @@
           "callVolume": 2229,
           "putVolume": 1529,
           "putCallVolumeRatio": 0.686,
-          "callOpenInterest": 3453,
-          "putOpenInterest": 2775,
-          "putCallOiRatio": 0.8036,
-          "approxIvPct": 40.36,
+          "callOpenInterest": 6813,
+          "putOpenInterest": 3569,
+          "putCallOiRatio": 0.5239,
+          "approxIvPct": 44.19,
           "callWall": {
-            "strike": 78.0,
-            "openInterest": 786
+            "strike": 65.0,
+            "openInterest": 1333
           },
           "putWall": {
             "strike": 66.0,
-            "openInterest": 298
+            "openInterest": 348
           }
         },
-        "SE": {
+        "FUTU": {
           "status": "ok",
           "reason": null,
           "expirationDate": "2026-12-31",
-          "spotPrice": 76.81,
-          "callVolume": 289,
-          "putVolume": 267,
-          "putCallVolumeRatio": 0.9239,
-          "callOpenInterest": 1359,
-          "putOpenInterest": 703,
-          "putCallOiRatio": 0.5173,
-          "approxIvPct": 40.48,
+          "spotPrice": 91.78,
+          "callVolume": 367,
+          "putVolume": 441,
+          "putCallVolumeRatio": 1.2016,
+          "callOpenInterest": 1184,
+          "putOpenInterest": 941,
+          "putCallOiRatio": 0.7948,
+          "approxIvPct": 48.32,
           "callWall": {
-            "strike": 80.0,
-            "openInterest": 574
+            "strike": 100.0,
+            "openInterest": 333
           },
           "putWall": {
-            "strike": 65.0,
-            "openInterest": 160
+            "strike": 84.0,
+            "openInterest": 215
           }
         },
         "MELI": {
@@ -37708,41 +37687,20 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 1529.8,
-          "callVolume": 427,
+          "callVolume": 429,
           "putVolume": 649,
-          "putCallVolumeRatio": 1.5199,
-          "callOpenInterest": 971,
-          "putOpenInterest": 714,
-          "putCallOiRatio": 0.7353,
-          "approxIvPct": 33.87,
+          "putCallVolumeRatio": 1.5128,
+          "callOpenInterest": 1386,
+          "putOpenInterest": 1300,
+          "putCallOiRatio": 0.938,
+          "approxIvPct": 37.1,
           "callWall": {
             "strike": 1700.0,
-            "openInterest": 215
+            "openInterest": 214
           },
           "putWall": {
-            "strike": 1400.0,
-            "openInterest": 64
-          }
-        },
-        "T": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 24.44,
-          "callVolume": 4103,
-          "putVolume": 9413,
-          "putCallVolumeRatio": 2.2942,
-          "callOpenInterest": 7829,
-          "putOpenInterest": 4177,
-          "putCallOiRatio": 0.5335,
-          "approxIvPct": 20.7,
-          "callWall": {
-            "strike": 23.5,
-            "openInterest": 2228
-          },
-          "putWall": {
-            "strike": 23.0,
-            "openInterest": 1761
+            "strike": 1445.0,
+            "openInterest": 316
           }
         },
         "CPNG": {
@@ -37750,20 +37708,83 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 18.44,
-          "callVolume": 163,
-          "putVolume": 101,
-          "putCallVolumeRatio": 0.6196,
-          "callOpenInterest": 1971,
-          "putOpenInterest": 1153,
-          "putCallOiRatio": 0.585,
-          "approxIvPct": 36.52,
+          "callVolume": 165,
+          "putVolume": 131,
+          "putCallVolumeRatio": 0.7939,
+          "callOpenInterest": 2295,
+          "putOpenInterest": 1505,
+          "putCallOiRatio": 0.6558,
+          "approxIvPct": 44.53,
           "callWall": {
             "strike": 17.0,
-            "openInterest": 914
+            "openInterest": 673
           },
           "putWall": {
             "strike": 16.5,
             "openInterest": 589
+          }
+        },
+        "T": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 24.44,
+          "callVolume": 4158,
+          "putVolume": 9413,
+          "putCallVolumeRatio": 2.2638,
+          "callOpenInterest": 13540,
+          "putOpenInterest": 6245,
+          "putCallOiRatio": 0.4612,
+          "approxIvPct": 22.66,
+          "callWall": {
+            "strike": 24.0,
+            "openInterest": 3089
+          },
+          "putWall": {
+            "strike": 23.0,
+            "openInterest": 1703
+          }
+        },
+        "SE": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 76.81,
+          "callVolume": 400,
+          "putVolume": 354,
+          "putCallVolumeRatio": 0.885,
+          "callOpenInterest": 1790,
+          "putOpenInterest": 987,
+          "putCallOiRatio": 0.5514,
+          "approxIvPct": 45.75,
+          "callWall": {
+            "strike": 80.0,
+            "openInterest": 529
+          },
+          "putWall": {
+            "strike": 72.0,
+            "openInterest": 136
+          }
+        },
+        "TMUS": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 172.89,
+          "callVolume": 338,
+          "putVolume": 278,
+          "putCallVolumeRatio": 0.8225,
+          "callOpenInterest": 1774,
+          "putOpenInterest": 1953,
+          "putCallOiRatio": 1.1009,
+          "approxIvPct": 28.46,
+          "callWall": {
+            "strike": 170.0,
+            "openInterest": 771
+          },
+          "putWall": {
+            "strike": 167.5,
+            "openInterest": 735
           }
         },
         "VZ": {
@@ -37771,20 +37792,41 @@
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 51.29,
-          "callVolume": 2451,
-          "putVolume": 4386,
-          "putCallVolumeRatio": 1.7895,
-          "callOpenInterest": 8283,
-          "putOpenInterest": 3642,
-          "putCallOiRatio": 0.4397,
-          "approxIvPct": 17.97,
+          "callVolume": 2452,
+          "putVolume": 4395,
+          "putCallVolumeRatio": 1.7924,
+          "callOpenInterest": 10578,
+          "putOpenInterest": 11420,
+          "putCallOiRatio": 1.0796,
+          "approxIvPct": 19.7,
           "callWall": {
             "strike": 50.0,
-            "openInterest": 2108
+            "openInterest": 2529
           },
           "putWall": {
-            "strike": 46.0,
-            "openInterest": 835
+            "strike": 51.0,
+            "openInterest": 2995
+          }
+        },
+        "CMCSA": {
+          "status": "ok",
+          "reason": null,
+          "expirationDate": "2026-12-31",
+          "spotPrice": 27.36,
+          "callVolume": 841,
+          "putVolume": 581,
+          "putCallVolumeRatio": 0.6908,
+          "callOpenInterest": 5865,
+          "putOpenInterest": 3041,
+          "putCallOiRatio": 0.5185,
+          "approxIvPct": 27.74,
+          "callWall": {
+            "strike": 25.0,
+            "openInterest": 3253
+          },
+          "putWall": {
+            "strike": 25.0,
+            "openInterest": 581
           }
         },
         "WBD": {
@@ -37802,63 +37844,21 @@
           "callWall": null,
           "putWall": null
         },
-        "TMUS": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 172.89,
-          "callVolume": 288,
-          "putVolume": 253,
-          "putCallVolumeRatio": 0.8785,
-          "callOpenInterest": 838,
-          "putOpenInterest": 923,
-          "putCallOiRatio": 1.1014,
-          "approxIvPct": 27.01,
-          "callWall": {
-            "strike": 165.0,
-            "openInterest": 223
-          },
-          "putWall": {
-            "strike": 150.0,
-            "openInterest": 305
-          }
-        },
-        "CMCSA": {
-          "status": "ok",
-          "reason": null,
-          "expirationDate": "2026-12-31",
-          "spotPrice": 27.36,
-          "callVolume": 835,
-          "putVolume": 581,
-          "putCallVolumeRatio": 0.6958,
-          "callOpenInterest": 6072,
-          "putOpenInterest": 2260,
-          "putCallOiRatio": 0.3722,
-          "approxIvPct": 25.0,
-          "callWall": {
-            "strike": 25.0,
-            "openInterest": 4038
-          },
-          "putWall": {
-            "strike": 25.0,
-            "openInterest": 552
-          }
-        },
         "TTWO": {
           "status": "ok",
           "reason": null,
           "expirationDate": "2026-12-31",
           "spotPrice": 211.25,
           "callVolume": 2052,
-          "putVolume": 3649,
-          "putCallVolumeRatio": 1.7783,
-          "callOpenInterest": 3106,
-          "putOpenInterest": 48835,
-          "putCallOiRatio": 15.7228,
-          "approxIvPct": 37.31,
+          "putVolume": 3723,
+          "putCallVolumeRatio": 1.8143,
+          "callOpenInterest": 3577,
+          "putOpenInterest": 49866,
+          "putCallOiRatio": 13.9407,
+          "approxIvPct": 40.88,
           "callWall": {
             "strike": 220.0,
-            "openInterest": 315
+            "openInterest": 362
           },
           "putWall": {
             "strike": 160.0,
