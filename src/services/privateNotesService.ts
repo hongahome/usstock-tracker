@@ -3,6 +3,7 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDocs,
   onSnapshot,
   orderBy,
   query,
@@ -30,25 +31,43 @@ export function subscribePrivateNotes(
   return onSnapshot(
     q,
     (snapshot) => {
-      const items: PrivateTrackNote[] = snapshot.docs.map((d) => {
-        const raw = d.data();
-        return {
-          id: d.id,
-          uid: String(raw.uid ?? uid),
-          track: raw.track === 'short_term' ? 'short_term' : 'long_term',
-          symbol: String(raw.symbol ?? ''),
-          holdingRule: String(raw.holdingRule ?? ''),
-          memo: String(raw.memo ?? ''),
-          createdAt: String(raw.createdAt ?? ''),
-          updatedAt: String(raw.updatedAt ?? ''),
-        };
-      });
+      const items: PrivateTrackNote[] = snapshot.docs.map((d) => mapPrivateNoteDoc(d.id, d.data(), uid));
       onData(items);
     },
     (err) => {
       onError(`讀取私密集合失敗：${err.message}`);
     },
   );
+}
+
+function mapPrivateNoteDoc(
+  id: string,
+  raw: Record<string, unknown>,
+  fallbackUid: string,
+): PrivateTrackNote {
+  return {
+    id,
+    uid: String(raw.uid ?? fallbackUid),
+    track: raw.track === 'short_term' ? 'short_term' : 'long_term',
+    symbol: String(raw.symbol ?? ''),
+    holdingRule: String(raw.holdingRule ?? ''),
+    memo: String(raw.memo ?? ''),
+    createdAt: String(raw.createdAt ?? ''),
+    updatedAt: String(raw.updatedAt ?? ''),
+  };
+}
+
+export async function fetchAllPrivateNotes(uid: string): Promise<PrivateTrackNote[]> {
+  const clients = getFirebaseClients();
+  if (!clients) {
+    throw new Error('Firebase 尚未設定環境變數，無法讀取私密集合。');
+  }
+
+  const notesRef = collection(clients.db, PRIVATE_ROOT_COLLECTION, uid, 'notes');
+  const q = query(notesRef, orderBy('updatedAt', 'desc'));
+  const snapshot = await getDocs(q);
+
+  return snapshot.docs.map((d) => mapPrivateNoteDoc(d.id, d.data(), uid));
 }
 
 export async function createPrivateNote(

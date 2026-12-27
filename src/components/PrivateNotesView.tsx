@@ -6,10 +6,11 @@ import {
   signOut,
   type User,
 } from 'firebase/auth';
-import { Lock, LogOut, Trash2 } from 'lucide-react';
+import { Download, Lock, LogOut, Trash2 } from 'lucide-react';
 import { getFirebaseClients, getFirebaseEnvStatus } from '../lib/firebase';
 import {
   createPrivateNote,
+  fetchAllPrivateNotes,
   removePrivateNote,
   subscribePrivateNotes,
 } from '../services/privateNotesService';
@@ -33,6 +34,9 @@ export function PrivateNotesView() {
   const [memo, setMemo] = useState('');
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const [exporting, setExporting] = useState(false);
+  const [exportStatus, setExportStatus] = useState<{ count: number; filename: string } | null>(null);
+  const [exportError, setExportError] = useState<string | null>(null);
 
   useEffect(() => {
     const clients = getFirebaseClients();
@@ -48,6 +52,8 @@ export function PrivateNotesView() {
   }, []);
 
   useEffect(() => {
+    setExportStatus(null);
+    setExportError(null);
     if (!user) {
       setNotes([]);
       setNotesError(null);
@@ -122,6 +128,57 @@ export function PrivateNotesView() {
       await removePrivateNote(user.uid, noteId);
     } catch (err) {
       setNotesError(err instanceof Error ? err.message : '刪除筆記失敗');
+    }
+  };
+
+  const handleExportBackup = async () => {
+    if (!user || exporting) return;
+    setExporting(true);
+    setExportError(null);
+    try {
+      const allNotes = await fetchAllPrivateNotes(user.uid);
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const filename = `usstock-backup-${yyyy}-${mm}-${dd}.json`;
+
+      const sanitizedNotes = allNotes.map((n) => ({
+        id: n.id,
+        track: n.track,
+        symbol: n.symbol,
+        holdingRule: n.holdingRule,
+        memo: n.memo,
+        createdAt: n.createdAt,
+        updatedAt: n.updatedAt,
+      }));
+
+      const backupPayload = {
+        schemaVersion: '1.0.0',
+        collection: 'usstock_private',
+        exportedAt: now.toISOString(),
+        count: sanitizedNotes.length,
+        notes: sanitizedNotes,
+      };
+
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], {
+        type: 'application/json;charset=utf-8',
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      setExportStatus({ count: sanitizedNotes.length, filename });
+    } catch (err) {
+      setExportStatus(null);
+      setExportError(err instanceof Error ? err.message : '匯出備份失敗');
+    } finally {
+      setExporting(false);
     }
   };
 
@@ -230,18 +287,41 @@ export function PrivateNotesView() {
       ) : (
         <div className="space-y-8">
           {/* Authenticated User Bar */}
-          <section className="flex flex-wrap items-center justify-between gap-4 border border-slate-200 bg-slate-50/70 px-5 py-3 text-xs text-slate-700">
-            <div>
-              已登入私密空間 · 帳號：<span className="font-mono-tabular font-medium text-slate-900">{user.email ?? user.uid}</span>
+          <section className="space-y-2 border border-slate-200 bg-slate-50/70 px-5 py-3 text-xs text-slate-700">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                已登入私密空間 · 帳號：<span className="font-mono-tabular font-medium text-slate-900">{user.email ?? user.uid}</span>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => void handleExportBackup()}
+                  disabled={exporting}
+                  className="inline-flex items-center gap-1.5 border border-slate-900 bg-white px-3 py-1.5 text-xs font-medium text-slate-900 hover:bg-slate-100 disabled:opacity-50 whitespace-nowrap shrink-0"
+                >
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  {exporting ? '匯出中...' : '匯出備份'}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  className="inline-flex items-center gap-1.5 border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 whitespace-nowrap shrink-0"
+                >
+                  <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                  登出
+                </button>
+              </div>
             </div>
-            <button
-              type="button"
-              onClick={handleSignOut}
-              className="inline-flex items-center gap-1.5 border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 whitespace-nowrap shrink-0"
-            >
-              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-              登出
-            </button>
+            {exportStatus && (
+              <div className="border-t border-slate-200 pt-2 font-mono-tabular text-xs text-emerald-800">
+                已匯出 {exportStatus.count} 筆私密筆記（{exportStatus.filename}）
+              </div>
+            )}
+            {exportError && (
+              <div className="border-t border-slate-200 pt-2 text-xs text-rose-700">
+                匯出備份失敗：{exportError}
+              </div>
+            )}
           </section>
 
           {/* Add Private Note Form */}
